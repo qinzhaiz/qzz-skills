@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate qzz-c-exam
+        run: python3 scripts/validate_c.py
+
+      - name: Smoke-test packaging
+        run: python3 scripts/package.py qzz-c-exam
+
+  release:
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package qzz-c-exam
+        run: python3 scripts/package.py qzz-c-exam
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qzz-c-exam-dist
+          path: dist/qzz-c-exam.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/qzz-c-exam.zip
+          generate_release_notes: true

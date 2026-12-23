@@ -1,0 +1,1677 @@
+[
+  {
+    "id": "c_ident_const_001",
+    "subject": "c",
+    "topic": "c-identifiers-constants",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "下列四个名字中，可以作为合法 C 语言用户标识符的是？ A. 3_total  B. float  C. my-var  D. count_2",
+    "answer_steps": "标识符只能由字母、数字、下划线组成，且首字符不能是数字，不能是关键字。A 以数字 3 开头，违规；B 是关键字 float，违规；C 含连字符 '-'，违规；D 只含字母、数字和下划线且不以数字开头，不是关键字，合法。选 D。",
+    "common_mistake": "把连字符 '-' 当成下划线，误选 C；或忘记 float 是关键字，误选 B。",
+    "score_points": [
+      "选D",
+      "指出A以数字开头",
+      "指出B是关键字、C含非法字符-"
+    ]
+  },
+  {
+    "id": "c_ident_const_002",
+    "subject": "c",
+    "topic": "c-identifiers-constants",
+    "frequency": "medium",
+    "type": "true_false",
+    "stem": "判断正误：在 C 语言中，字符常量 'K' 与字符串字面量 \"K\" 都只占 1 个字节。",
+    "answer_steps": "错误。在 C 语言中，字符常量 'K' 的类型是 int，sizeof('K') == sizeof(int)（常见平台为 4 字节，只有 char 变量占 1 字节）；字符串字面量 \"K\" 是字符数组，内容为 'K' 和结束符 '\\0'，共 2 个字节（sizeof(\"K\") == 2）。",
+    "common_mistake": "把单引号字符常量与双引号字符串字面量混为一谈，误以为 sizeof('K') 为 1 或忽略字符串末尾的 '\\0'。",
+    "score_points": [
+      "判断为错误",
+      "指出'K'是int类型、sizeof('K')==sizeof(int)（常见平台4字节）",
+      "说明字符串字面量含'\\0'占2字节"
+    ]
+  },
+  {
+    "id": "c_data_types_001",
+    "subject": "c",
+    "topic": "c-data-types",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "在 8 位补码表示下，signed char 类型能表示的最小值和最大值分别是？ A. -127 和 127  B. -128 和 127  C. -128 和 128  D. 0 和 255",
+    "answer_steps": "n 位有符号补码的范围是 -2^(n-1) 到 2^(n-1)-1。n=8 时为 -2^7 到 2^7-1，即 -128 到 127。选 B。",
+    "common_mistake": "混淆原码/反码与补码，把最小值写成 -127；或把无符号 char 的 0~255 套到 signed char 上。",
+    "score_points": [
+      "选B",
+      "最小值-128",
+      "最大值127"
+    ]
+  },
+  {
+    "id": "c_data_types_002",
+    "subject": "c",
+    "topic": "c-data-types",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "已知 unsigned char 占 8 位，执行 `unsigned char v = 300;` 后，v 的值是 ___；执行 `unsigned char w = 250; w += 20;` 后，w 的值是 ___。",
+    "answer_steps": "无符号 8 位整数的取值范围是 0~255，超出范围按模 256 回绕（C 标准保证）。300 mod 256 = 44，所以 v = 44；250 + 20 = 270，270 mod 256 = 14，所以 w = 14。",
+    "common_mistake": "用有符号数的想法认为溢出得到负数，或把 300 直接截成十进制的 30。",
+    "score_points": [
+      "v==44",
+      "w==14",
+      "说明无符号按模256回绕"
+    ]
+  },
+  {
+    "id": "c_data_types_003",
+    "subject": "c",
+    "topic": "c-data-types",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "设 unsigned char 占 8 位，写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    unsigned char c = 200;\n    c += 100;\n    printf(\"%d\", c);\n    return 0;\n}\n```",
+    "answer_steps": "c 是 8 位无符号字符，赋值 200 合法。c += 100 先做整数加法得 300，再转换回 unsigned char，按模 256 取余：300 - 256 = 44。printf 用 %d 输出提升后的 int 值 44。输出：44。",
+    "common_mistake": "以为 300 直接输出或变成 -212；忘记 unsigned char 赋值/复合运算会回绕到 0~255。",
+    "score_points": [
+      "300 mod 256 == 44",
+      "输出44"
+    ]
+  },
+  {
+    "id": "c_type_conv_001",
+    "subject": "c",
+    "topic": "c-type-conversion",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    double r = 7 / 2 + 1.0 * 5 / 2;\n    printf(\"%.1f\", r);\n    return 0;\n}\n```",
+    "answer_steps": "按优先级先算乘除：7 / 2 两边都是 int，做整数除法得 3；1.0 * 5 因 1.0 是 double，把 5 提升后得 5.0，再除以 2 得 2.5。r = 3 + 2.5 = 5.5。%.1f 输出一位小数：5.5。",
+    "common_mistake": "把 7/2 算成 3.5，最终误答 6.0；或以为后面有 1.0 就会把整个表达式都变成浮点运算。",
+    "score_points": [
+      "7/2==3",
+      "1.0*5/2==2.5",
+      "输出5.5"
+    ]
+  },
+  {
+    "id": "c_type_conv_002",
+    "subject": "c",
+    "topic": "c-type-conversion",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行 `int a = 7, b = 2; double x = a / b; printf(\"%.1f\", x);` 的输出是？ A. 3.5  B. 3.0  C. 3  D. 4.0",
+    "answer_steps": "先计算赋值号右边 a / b：a、b 都是 int，做整数除法 7/2 = 3；再把 int 值 3 转成 double 存入 x，得 3.0。%.1f 输出 3.0。选 B。",
+    "common_mistake": "看到 x 是 double 就以为右边按浮点除法计算，误选 A（3.5）。",
+    "score_points": [
+      "先做整数除法7/2==3",
+      "选B",
+      "输出3.0"
+    ]
+  },
+  {
+    "id": "c_type_conv_003",
+    "subject": "c",
+    "topic": "c-type-conversion",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "写出下列两个表达式的值：`9 / 4` = ___；`(double)9 / 4` = ___。",
+    "answer_steps": "9 / 4 两边都是 int，整数除法向零截断，得 2。(double)9 先把 9 转成 9.0，再与 4 相除时 4 被提升为 double，得 2.25。",
+    "common_mistake": "把 9/4 写成 2.25；或以为 (double)(9/4) 与 (double)9/4 结果相同。",
+    "score_points": [
+      "9/4==2",
+      "(double)9/4==2.25"
+    ]
+  },
+  {
+    "id": "c_operators_001",
+    "subject": "c",
+    "topic": "c-operators",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int x = 3, y = 5, z;\n    z = (x > y) && ++x;\n    printf(\"%d,%d,%d\", x, y, z);\n    return 0;\n}\n```",
+    "answer_steps": "x > y 即 3 > 5 为假（0）。&& 左操作数为 0 时发生短路，右侧 ++x 不再求值，所以 x 仍为 3。整个 && 表达式的值为 0，z = 0。y 从未改变。输出：3,5,0。",
+    "common_mistake": "忽略 && 的短路特性，以为 ++x 一定执行，把 x 算成 4。",
+    "score_points": [
+      "x>y为假",
+      "短路不执行++x",
+      "输出3,5,0"
+    ]
+  },
+  {
+    "id": "c_operators_002",
+    "subject": "c",
+    "topic": "c-operators",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int i = 4, j = 5, k;\n    k = i++ + ++j;\n    printf(\"%d,%d,%d\", i, j, k);\n    return 0;\n}\n```",
+    "answer_steps": "i++ 是后置自增：参与加法的是旧值 4，之后 i 变为 5。++j 是前置自增：j 先变为 6，参与加法的是 6。k = 4 + 6 = 10。i 与 j 是不同变量，不存在同一变量未排序多次修改的问题。最终 i=5，j=6，k=10。输出：5,6,10。",
+    "common_mistake": "把 i++ 的表达式值也当成自增后的 5，算出 k=11；或把 ++j 当成旧值 5。",
+    "score_points": [
+      "i++表达式值为4",
+      "++j表达式值为6",
+      "k==10且i==5,j==6",
+      "输出5,6,10"
+    ]
+  },
+  {
+    "id": "c_operators_003",
+    "subject": "c",
+    "topic": "c-operators",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码段后输出什么？\n```c\nint n = 5;\nif (n = 0) printf(\"YES\");\nelse printf(\"NO\");\n```\nA. YES  B. NO  C. 编译错误  D. 不确定",
+    "answer_steps": "if 的条件是赋值表达式 n = 0，它把 0 赋给 n，同时整个表达式的值为 0（假）。因此走 else 分支输出 NO。注意这不是比较 n == 0。选 B。",
+    "common_mistake": "把 n = 0 看成 n == 0 的比较；或以为赋值表达式不能作条件会编译报错。",
+    "score_points": [
+      "识别n=0是赋值",
+      "赋值表达式值为0为假",
+      "选B输出NO"
+    ]
+  },
+  {
+    "id": "c_io_format_001",
+    "subject": "c",
+    "topic": "c-io-format",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码想读入两个整数，但用户输入 `4 9` 后程序运行异常。指出问题并给出两种修改方法。\n```c\nint a, b;\nscanf(\"%d,%d\", &a, &b);\n```",
+    "answer_steps": "格式串 \"%d,%d\" 中间的逗号是普通字符，scanf 要求用户原样输入逗号。用户输入的是空格分隔的 `4 9`，读入 a=4 后，格式串期待匹配 ','，但输入流中下一字符是空格，匹配失败，b 没有被赋值，值不确定（后续读取未初始化的 b 属于未定义行为）。修改方法一：把格式串改为 \"%d %d\"（空格可匹配任意空白）；修改方法二：保持格式串不变，要求用户输入 `4,9`。",
+    "common_mistake": "以为 scanf 会自动忽略格式串中的逗号；或认为读取失败时 b 会被自动置 0。",
+    "score_points": [
+      "指出格式串逗号需原样匹配",
+      "说明b读取失败/未赋值",
+      "给出改格式串或改输入两种修法"
+    ]
+  },
+  {
+    "id": "c_io_format_002",
+    "subject": "c",
+    "topic": "c-io-format",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "要用 scanf 读入一个 double 变量 x，并用 printf 输出它的两位小数，下列写法正确的是？ A. `scanf(\"%f\", &x); printf(\"%.2f\", x);` B. `scanf(\"%lf\", &x); printf(\"%.2f\", x);` C. `scanf(\"%lf\", x); printf(\"%.2f\", &x);` D. `scanf(\"%d\", &x); printf(\"%.2f\", x);`",
+    "answer_steps": "scanf 读 double 必须用 %lf（%f 用于 float），且变量前要加取地址符 &；printf 输出 double 用 %f 即可，%.2f 表示保留两位小数。A 的 %f 类型不匹配，C 漏写 & 且多写 &，D 的 %d 类型错误。选 B。",
+    "common_mistake": "把 scanf 读 double 也写成 %f；或把 printf 的 & 漏掉/多加。",
+    "score_points": [
+      "scanf用%lf且带&",
+      "printf用%.2f且不带&",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_io_format_003",
+    "subject": "c",
+    "topic": "c-io-format",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "（按常见 ASCII 编码平台）写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 12;\n    double b = 3.456;\n    printf(\"%d,%.2f,%c\", a, b, 'A' + 1);\n    return 0;\n}\n```",
+    "answer_steps": "%d 输出 12；%.2f 对 3.456 四舍五入保留两位小数得 3.46；'A' 的编码是 65，加 1 得 66，%c 按字符输出为 'B'。输出：12,3.46,B。",
+    "common_mistake": "把 3.456 保留两位写成 3.45（截断而非四舍五入）；或把 'A'+1 当成字符串。",
+    "score_points": [
+      "输出12",
+      "%.2f得3.46",
+      "'A'+1为'B'",
+      "输出12,3.46,B"
+    ]
+  },
+  {
+    "id": "c_branch_switch_001",
+    "subject": "c",
+    "topic": "c-branch-switch",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int k = 2, s = 0;\n    switch (k) {\n        case 1: s += 1;\n        case 2: s += 2;\n        case 3: s += 4; break;\n        default: s += 8;\n    }\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "switch 匹配 case 2 作为入口，执行 s += 2 得 s=2；case 2 后没有 break，继续穿透执行 case 3：s += 4 得 s=6；遇到 break 跳出 switch。default 不执行。输出：6。",
+    "common_mistake": "以为执行完 case 2 就自动跳出，算出 2；或以为从 case 1 开始顺序执行，算出 15。",
+    "score_points": [
+      "匹配case 2",
+      "穿透执行case 3",
+      "遇break跳出",
+      "输出6"
+    ]
+  },
+  {
+    "id": "c_branch_switch_002",
+    "subject": "c",
+    "topic": "c-branch-switch",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码的意图是：x>10 输出 big，0<x<=10 输出 small，x<=0 输出 nonpos。找出错误并改正。\n```c\nif (x > 0)\n    if (x > 10) printf(\"big\");\nelse printf(\"nonpos\");\n```",
+    "answer_steps": "C 语言的 else 总是与最近的未配对 if 结合，所以这里的 else 属于内层的 `if (x > 10)`，而不是外层的 `if (x > 0)`。当 x = 5 时，外层为真，内层 x>10 为假，执行 else 输出 nonpos，结果错误；当 x <= 0 时外层 if 为假，整个语句没有任何输出，也违背题意。修正：改用 else if 重写分支（或给外层 if 加花括号并补上 small 分支），例如：\n```c\nif (x > 10) printf(\"big\");\nelse if (x > 0) printf(\"small\");\nelse printf(\"nonpos\");\n```\n",
+    "common_mistake": "忽略 else 的就近配对规则，以为 else 对应外层 if；或漏掉 small 分支。",
+    "score_points": [
+      "指出else与最近的内层if配对",
+      "说明x=5或x<=0时的错误表现",
+      "给出正确分支结构"
+    ]
+  },
+  {
+    "id": "c_branch_switch_003",
+    "subject": "c",
+    "topic": "c-branch-switch",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "关于 switch 语句，下列说法正确的是？ A. switch 的控制表达式可以是 double 类型 B. case 后的标号可以是变量 C. case 标号必须是整型常量表达式 D. 每个 case 后必须写 break 才能通过编译",
+    "answer_steps": "switch 的控制表达式必须为整数类型（int、char、枚举等，经整型提升后仍为整数类型），不能是 double，所以 A 错；case 后必须是整型常量表达式，不能是变量，C 对 B 错；break 不是语法必需，漏写只会导致穿透，所以 D 错；C 正确。",
+    "common_mistake": "以为漏写 break 会编译失败；或以为 switch 可以判断浮点数。",
+    "score_points": [
+      "选C",
+      "说明switch表达式不能为double",
+      "说明case后不能是变量且break非必需"
+    ]
+  },
+  {
+    "id": "c_loops_001",
+    "subject": "c",
+    "topic": "c-loops",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int i, s = 0;\n    for (i = 1; i <= 6; i++) {\n        if (i == 3) continue;\n        if (i == 5) break;\n        s += i;\n    }\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "i=1：不满足条件，s=1；i=2：s=1+2=3；i=3：continue 跳过本轮剩余语句（不加 3），进入 i=4；i=4：s=3+4=7；i=5：break 立即结束循环，5 不加。输出：7。",
+    "common_mistake": "把 continue 当成 break 提前结束；或在 continue 时仍把 i 累加进去，算出 10。",
+    "score_points": [
+      "i=3被continue跳过",
+      "i=5被break终止",
+      "s==7",
+      "输出7"
+    ]
+  },
+  {
+    "id": "c_loops_002",
+    "subject": "c",
+    "topic": "c-loops",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 2, b = 0;\n    do {\n        b += a;\n        a++;\n    } while (a < 2);\n    printf(\"%d,%d\", a, b);\n    return 0;\n}\n```",
+    "answer_steps": "do-while 先执行一次循环体：b = 0 + 2 = 2，a 自增为 3；然后判断条件 a < 2 即 3 < 2，为假，循环结束。输出：3,2。",
+    "common_mistake": "因为初始 a=2 不满足 a<2 就以为循环体一次也不执行；或误以为 a++ 不执行。",
+    "score_points": [
+      "do-while至少执行一次",
+      "b==2",
+      "a==3",
+      "输出3,2"
+    ]
+  },
+  {
+    "id": "c_loops_003",
+    "subject": "c",
+    "topic": "c-loops",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码想统计 1~5 中奇数的个数（结果存入 cnt），但运行后程序卡住不结束。找出原因并修正。\n```c\nint i = 1, cnt = 0;\nwhile (i <= 5) {\n    if (i % 2 == 0) continue;\n    cnt++;\n    i++;\n}\n```",
+    "answer_steps": "continue 会跳过本轮循环体的剩余部分，直接回到 while 条件判断。当 i=1 时正常 cnt++、i 变为 2；下一轮 i=2 满足 i%2==0，执行 continue，跳过了 i++，于是 i 永远保持 2，条件 i<=5 永真，形成死循环。修正：在 continue 之前先自增，或改用 for 循环让调整表达式每轮执行，例如：\n```c\nwhile (i <= 5) {\n    if (i % 2 == 0) { i++; continue; }\n    cnt++;\n    i++;\n}\n```\n或：\n```c\nfor (i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    cnt++;\n}\n```\n修正后统计 1、3、5，cnt 为 3。",
+    "common_mistake": "把 continue 当作会继续执行后面的 i++；或把循环变量更新放在 continue 之后。",
+    "score_points": [
+      "指出i=2时continue跳过i++",
+      "说明导致死循环",
+      "给出先自增或改用for循环的修正",
+      "修正后cnt==3"
+    ]
+  },
+  {
+    "id": "c_loop_trace_001",
+    "subject": "c",
+    "topic": "c-loop-trace",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int i, j, s = 0;\n    for (i = 1; i <= 3; i++)\n        for (j = 1; j <= i; j++)\n            s += i * j;\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "外层 i=1：内层 j=1，s += 1*1 = 1；外层 i=2：j=1 加 2，s=3，j=2 加 4，s=7；外层 i=3：j=1 加 3，s=10，j=2 加 6，s=16，j=3 加 9，s=25。输出：25。",
+    "common_mistake": "把内层循环次数固定为 3，或漏掉某个 j 的累积；只算外层步骤不做中间轨迹。",
+    "score_points": [
+      "i=1贡献1",
+      "i=2贡献6累计7",
+      "i=3贡献18累计25",
+      "输出25"
+    ]
+  },
+  {
+    "id": "c_loop_trace_002",
+    "subject": "c",
+    "topic": "c-loop-trace",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int i, j, c = 0;\n    for (i = 0; i < 2; i++)\n        for (j = 0; j < 3; j++) {\n            if (i == j) continue;\n            c++;\n        }\n    printf(\"%d\", c);\n    return 0;\n}\n```",
+    "answer_steps": "内层共 2*3=6 次迭代。i=0 时 j=0 满足 i==j 被 continue，j=1、j=2 各计一次，c=2；i=1 时 j=0 计一次 c=3，j=1 满足 i==j 跳过，j=2 计一次 c=4。输出：4。",
+    "common_mistake": "忘记内层循环变量 j 在每次外层循环开始时重新从 0 开始；或漏掉 i==j 的 continue。",
+    "score_points": [
+      "i=0时计2次",
+      "i=1时计2次",
+      "c==4",
+      "输出4"
+    ]
+  },
+  {
+    "id": "c_loop_trace_003",
+    "subject": "c",
+    "topic": "c-loop-trace",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "阅读下列程序，写出输出结果：\n```c\nint i, s = 0;\nfor (i = 1; i <= 4; i++) {\n    if (i % 2 == 0) continue;\n    s += i;\n}\nprintf(\"%d\", s);\n```\n输出：___",
+    "answer_steps": "i=1 是奇数，s=1；i=2 偶数，continue 跳过；i=3 奇数，s=4；i=4 偶数跳过。最终 s=4。",
+    "common_mistake": "把 continue 当成 break 在 i=2 结束循环，只算出 1；或把偶数也加进去得到 10。",
+    "score_points": [
+      "偶数continue跳过",
+      "只累加1和3",
+      "输出4"
+    ]
+  },
+  {
+    "id": "c_array_basics_001",
+    "subject": "c",
+    "topic": "c-array-basics",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：定义 `int a[6];` 后，合法下标范围是 0 到 6，访问 a[6] 是最后一个元素。",
+    "answer_steps": "错误。长度为 6 的数组下标范围是 0 到 5，共 6 个元素。a[6] 已经越界，访问它属于未定义行为，不能当作最后一个元素。最后一个元素是 a[5]。",
+    "common_mistake": "把数组长度 6 错误地当成最大下标，忽略下标从 0 开始。",
+    "score_points": [
+      "判断为错误",
+      "合法范围0到5",
+      "指出a[6]越界"
+    ]
+  },
+  {
+    "id": "c_array_basics_002",
+    "subject": "c",
+    "topic": "c-array-basics",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[5] = {1, 2};\n    int i, s = 0;\n    for (i = 0; i < 5; i++)\n        s += a[i];\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "部分初始化时，未显式给出的元素自动初始化为 0，所以 a 的值为 {1, 2, 0, 0, 0}。求和 s = 1 + 2 + 0 + 0 + 0 = 3。输出：3。",
+    "common_mistake": "误以为未初始化的元素是随机值/垃圾值；其实有花括号部分初始化时剩余元素一定为 0。",
+    "score_points": [
+      "未给出元素补0",
+      "a=={1,2,0,0,0}",
+      "输出3"
+    ]
+  },
+  {
+    "id": "c_array_basics_003",
+    "subject": "c",
+    "topic": "c-array-basics",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "已知 int 占 4 字节，阅读代码：\n```c\nint a[4] = {5, 6};\nint n = sizeof(a) / sizeof(a[0]);\n```\nn = ___，a[3] = ___。",
+    "answer_steps": "sizeof(a) 是整个数组的字节数 4 * 4 = 16；sizeof(a[0]) 是单个元素字节数 4；n = 16 / 4 = 4（数组元素个数）。部分初始化 a[2]、a[3] 自动为 0，所以 a[3] = 0。",
+    "common_mistake": "把 sizeof(a) 当成指针大小或单个元素大小；或忘记部分初始化的剩余元素为 0。",
+    "score_points": [
+      "n==4",
+      "a[3]==0",
+      "说明sizeof(a)/sizeof(a[0])求元素个数"
+    ]
+  },
+  {
+    "id": "c_array_algo_001",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[6] = {5, 2, 8, 1, 9, 3};\n    int i, j, t;\n    for (i = 0; i < 2; i++) {\n        for (j = i + 1; j < 6; j++)\n            if (a[j] < a[i]) {\n                t = a[i]; a[i] = a[j]; a[j] = t;\n            }\n    }\n    printf(\"%d,%d,%d\", a[0], a[1], a[2]);\n    return 0;\n}\n```",
+    "answer_steps": "i=0 时用 a[0] 与后面逐个比较，遇到更小的就交换：与 2 交换得 [2,5,8,1,9,3]，再与 1 交换得 [1,5,8,2,9,3]，此后没有更小的；i=1 时 a[1]=5 与后面比较，与 2 交换得 [1,2,8,5,9,3]，此后没有更小的。循环结束，a[0]=1，a[1]=2，a[2]=8。输出：1,2,8。",
+    "common_mistake": "误以为每轮只比较不交换，或直接排完全部元素后误答 1,2,3；忽略交换会改变后续用于比较的 a[i]。",
+    "score_points": [
+      "i=0后数组为1,5,8,2,9,3",
+      "i=1后数组为1,2,8,5,9,3",
+      "输出1,2,8"
+    ]
+  },
+  {
+    "id": "c_array_algo_002",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码想求数组 a 中的最大值，但数组元素全为负数时结果总是 0。找出问题并修正，并写出修正后的输出。\n```c\nint a[4] = {-5, -2, -9, -1};\nint i, max = 0;\nfor (i = 0; i < 4; i++)\n    if (a[i] > max) max = a[i];\nprintf(\"%d\", max);\n```",
+    "answer_steps": "max 初值设为 0，而数组元素全是负数，没有任何元素满足 a[i] > 0，max 一直是 0，输出错误。求最大值时应把初值设为数组第一个元素 a[0]，或设为最小可能值（如 INT_MIN）；循环从 i=1 或 i=0 开始均可（从 i=0 开始多比较一次，结果不变）。修正示例：`int max = a[0]; for (i = 1; i < 4; i++) if (a[i] > max) max = a[i];`，本例输出 -1。",
+    "common_mistake": "习惯性把最大值初值写成 0，没想到数组元素全为负数；或初始化 max 时写错下标、漏写首元素比较。",
+    "score_points": [
+      "指出max初值0在全负数时错误",
+      "改为max=a[0]（或INT_MIN），不再用0",
+      "循环从0或1开始均可",
+      "说明本例输出-1"
+    ]
+  },
+  {
+    "id": "c_array_algo_003",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写函数 `int find_max_index(int a[], int n)`，返回数组 a 中最大元素的下标；若最大值有多个，返回第一次出现的下标（n>=1）。",
+    "answer_steps": "思路：先假设最大值下标 max_idx = 0；从 i = 1 到 n-1 遍历（从 i = 0 开始结果相同），若 a[i] > a[max_idx]，则更新 max_idx = i。由于用的是严格大于 '>'，相等时不会更新，因此多个最大值时保留第一次出现的下标。参考代码：\n```c\nint find_max_index(int a[], int n) {\n    int max_idx = 0, i;\n    for (i = 1; i < n; i++)\n        if (a[i] > a[max_idx]) max_idx = i;\n    return max_idx;\n}\n```\n得分点：初值 0、遍历全部元素、严格大于（保留首次出现）、返回下标。",
+    "common_mistake": "把最大值初值设为 0 而不是 a[0]（若另设数值变量作比较基准）；用 >= 导致返回最后一次出现的下标；返回最大值而不是下标。",
+    "score_points": [
+      "正确初始化max_idx（通常为0）",
+      "遍历全部元素（正序从1、从0或倒序均可）",
+      "用严格大于/倒序>=等等价写法保留首次最大值下标",
+      "返回下标而非元素值"
+    ]
+  },
+  {
+    "id": "c_2d_array_001",
+    "subject": "c",
+    "topic": "c-2d-array",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int i, j, s = 0;\n    for (i = 0; i < 2; i++)\n        for (j = 0; j < 3; j++)\n            if (i == j) s += a[i][j];\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "i==j 时取行列下标相同的元素：i=0,j=0 时 a[0][0]=1；i=1,j=1 时 a[1][1]=5；i=1,j 最大到 2，没有更多 i==j。s = 1 + 5 = 6。输出：6。",
+    "common_mistake": "把二维数组当成正方形，误取 a[0][0]、a[1][1]、a[2][2] 导致越界；或把 a[1][0] 也加进去。",
+    "score_points": [
+      "取a[0][0]==1",
+      "取a[1][1]==5",
+      "输出6"
+    ]
+  },
+  {
+    "id": "c_2d_array_002",
+    "subject": "c",
+    "topic": "c-2d-array",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写函数 `void transpose(int a[3][3])`，将 3×3 矩阵 a 原地转置（行列互换）。",
+    "answer_steps": "原地转置只需处理上三角：对 i 从 0 到 2，j 从 i+1 到 2，交换 a[i][j] 与 a[j][i]。对角线元素 i==j 不需要动。参考代码：\n```c\nvoid transpose(int a[3][3]) {\n    int i, j, t;\n    for (i = 0; i < 3; i++)\n        for (j = i + 1; j < 3; j++) {\n            t = a[i][j];\n            a[i][j] = a[j][i];\n            a[j][i] = t;\n        }\n}\n```\n注意形参第二维必须写 [3]。",
+    "common_mistake": "循环 j 从 0 开始，交换两次把矩阵又换回去；或形参写成 int a[][] 导致编译失败。",
+    "score_points": [
+      "形参第二维为3，如int a[3][3]或int a[][3]",
+      "只处理上三角（j从i+1开始或显式跳过i==j）",
+      "正确使用临时变量交换",
+      "原地转置结果正确（行列互换）"
+    ]
+  },
+  {
+    "id": "c_func_scope_001",
+    "subject": "c",
+    "topic": "c-function-scope",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint f(void) {\n    static int s = 2;\n    s += 3;\n    return s;\n}\nint main(void) {\n    int x = f();\n    int y = f();\n    printf(\"%d,%d\", x, y);\n    return 0;\n}\n```",
+    "answer_steps": "static 局部变量 s 只在程序开始时初始化一次（而非每次调用时），之后调用保留上次的值。第一次调用 f()：s = 2 + 3 = 5，返回 5，x=5；第二次调用：s 仍为 5，s = 5 + 3 = 8，返回 8，y=8。输出：5,8。",
+    "common_mistake": "以为每次调用 f() 都会重新把 s 初始化为 2，算出 x=5,y=5；或把 static 与自动变量混淆。",
+    "score_points": [
+      "static只初始化一次",
+      "第一次返回5",
+      "第二次返回8",
+      "输出5,8"
+    ]
+  },
+  {
+    "id": "c_func_scope_002",
+    "subject": "c",
+    "topic": "c-function-scope",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nvoid change(int x) {\n    x = x * 2;\n}\nint main(void) {\n    int a = 6;\n    change(a);\n    printf(\"%d\", a);\n    return 0;\n}\n```",
+    "answer_steps": "C 语言函数参数按值传递，调用 change(a) 时把 a 的值 6 复制给形参 x。函数内 x = 12 只修改了这份副本，return 后副本销毁，main 中的 a 仍是 6。输出：6。",
+    "common_mistake": "把形参 x 当成实参 a 的别名，认为函数内修改会影响 main 中的 a，误答 12。",
+    "score_points": [
+      "指出按值传递复制副本",
+      "函数内修改不影响a",
+      "输出6"
+    ]
+  },
+  {
+    "id": "c_func_scope_003",
+    "subject": "c",
+    "topic": "c-function-scope",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面的 swap 函数不能交换 main 中的 x 和 y。指出原因并写出正确版本与调用方式。\n```c\nvoid swap(int a, int b) {\n    int t = a; a = b; b = t;\n}\nint main(void) {\n    int x = 3, y = 8;\n    swap(x, y);\n    printf(\"%d,%d\", x, y);\n    return 0;\n}\n```",
+    "answer_steps": "形参 a、b 是 x、y 的副本，函数内交换的只是两个副本，main 中的 x、y 不变，输出仍为 3,8。要真正交换需传地址，形参改为指针并在函数内解引用：\n```c\nvoid swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\n```\n调用时必须传地址：`swap(&x, &y);`，此后输出 8,3。",
+    "common_mistake": "只把形参改成指针但仍写成 a = b 而忘记解引用 *；或调用时漏写 &。",
+    "score_points": [
+      "指出值传递只交换副本",
+      "形参改为int *a,int *b",
+      "函数内用*a/*b解引用交换",
+      "调用写swap(&x,&y)"
+    ]
+  },
+  {
+    "id": "c_recursion_001",
+    "subject": "c",
+    "topic": "c-recursion",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 1);\n}\nint main(void) {\n    printf(\"%d\", f(4));\n    return 0;\n}\n```",
+    "answer_steps": "展开递归：f(4) = 4 * f(3)；f(3) = 3 * f(2)；f(2) = 2 * f(1)；f(1) 命中 n<=1 返回 1。回代得 f(2)=2，f(3)=6，f(4)=24。输出：24。",
+    "common_mistake": "漏写基准情况导致无限递归；把基准写成 n==1 时 f(0) 会无限递归；或基准返回值写成 0 导致结果全为 0；展开时漏掉某一层的乘法。",
+    "score_points": [
+      "基准f(1)==1",
+      "展开f(4)=4*3*2*1",
+      "输出24"
+    ]
+  },
+  {
+    "id": "c_recursion_002",
+    "subject": "c",
+    "topic": "c-recursion",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nvoid g(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n);\n    g(n - 1);\n    printf(\"%d \", n);\n}\nint main(void) {\n    g(3);\n    return 0;\n}\n```",
+    "answer_steps": "g(3) 先输出 3，再调用 g(2)；g(2) 先输出 2，再调用 g(1)；g(1) 先输出 1，再调用 g(0) 直接返回；随后 g(1) 执行调用后的 printf 输出 1，返回 g(2) 输出 2，返回 g(3) 输出 3。输出：3 2 1 1 2 3（每个 %d 后带一个空格，严格输出末尾也有一个空格；通常作答写 3 2 1 1 2 3 即可）。",
+    "common_mistake": "只追踪递归调用前的输出，得到 3 2 1；忽略递归返回后继续执行剩余 printf 的逆序输出。",
+    "score_points": [
+      "递归前依次输出3 2 1",
+      "递归返回后再输出1 2 3",
+      "完整输出3 2 1 1 2 3"
+    ]
+  },
+  {
+    "id": "c_ptr_basics_001",
+    "subject": "c",
+    "topic": "c-pointer-basics",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a;\n    int x = *p++;\n    printf(\"%d,%d\", x, *p);\n    return 0;\n}\n```",
+    "answer_steps": "p 初始指向 a[0]。表达式 *p++ 先取 *p 的旧值 10 赋给 x，然后 p 自增指向 a[1]。所以 x=10，此后 *p 是 a[1] 的值 20。输出：10,20。",
+    "common_mistake": "把 *p++ 理解为先移动指针再取值，认为 x=20；或把它与 (*p)++（元素值加一）混淆。",
+    "score_points": [
+      "*p++取旧值10赋给x",
+      "p自增指向a[1]",
+      "输出10,20"
+    ]
+  },
+  {
+    "id": "c_ptr_basics_002",
+    "subject": "c",
+    "topic": "c-pointer-basics",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "若有 `int a[5] = {1, 2, 3, 4, 5}; int *p = a;`，则 p + 1 指向哪里？ A. a[1]  B. a[0] 的第二个字节  C. a[2]  D. 编译错误",
+    "answer_steps": "指针加法的单位是它所指向类型的元素大小：p 的类型是 int*，p + 1 使地址增加 sizeof(int) 字节，在数组中正好指向下一个元素 a[1]。选 A。",
+    "common_mistake": "以为 p+1 只移动 1 个字节；或误以为要写 *(p+1) 才指向下一元素。",
+    "score_points": [
+      "指针加法步长为sizeof(*p)",
+      "p+1指向a[1]",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_ptr_basics_003",
+    "subject": "c",
+    "topic": "c-pointer-basics",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面函数想通过指针形参把数组最大值写回调用方的 m，但 m 始终是 0。找出问题并修正。\n```c\nvoid find_max(int a[], int n, int *pmax) {\n    int i;\n    pmax = &a[0];\n    for (i = 1; i < n; i++)\n        if (a[i] > *pmax) pmax = &a[i];\n}\nint main(void) {\n    int a[3] = {2, 9, 4}, m = 0;\n    find_max(a, 3, &m);\n    printf(\"%d\", m);\n    return 0;\n}\n```",
+    "answer_steps": "函数内执行 pmax = &a[0] 只是把形参 pmax 这个局部指针重新指向 a[0]，并没有向上层变量 m 写入任何东西；之后 pmax 改变指向同样不影响调用方。应通过解引用 *pmax 把最大值写入 m 所指向的变量：\n```c\nvoid find_max(int a[], int n, int *pmax) {\n    int i;\n    *pmax = a[0];\n    for (i = 1; i < n; i++)\n        if (a[i] > *pmax) *pmax = a[i];\n}\n```\n修正后 m = 9，输出 9。",
+    "common_mistake": "混淆“修改指针形参的指向”和“通过指针修改调用方变量”，以为 pmax = &a[i] 能改变实参 m。",
+    "score_points": [
+      "指出pmax重定向不影响调用方",
+      "改为通过*pmax写回",
+      "用a[0]初始化*pmax",
+      "修正后输出9"
+    ]
+  },
+  {
+    "id": "c_ptr_array_001",
+    "subject": "c",
+    "topic": "c-pointer-array",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[4] = {2, 4, 6, 8};\n    int *p = a, s = 0;\n    while (p < a + 4) {\n        s += *p;\n        p += 2;\n    }\n    printf(\"%d\", s);\n    return 0;\n}\n```",
+    "answer_steps": "p 初始指向 a[0]，循环条件 p < a+4 表示还没越过数组末尾。第 1 轮取 *p = a[0] = 2，s=2，p 加 2 指向 a[2]；仍满足 a+2 < a+4，第 2 轮取 a[2] = 6，s=8，p 指向 a+4；条件为假结束。输出：8。",
+    "common_mistake": "以为 p += 2 只移动 2 字节；或误把 p < a+4 当作会访问 a[3]；挨个累加得到 20。",
+    "score_points": [
+      "p指向a[0]取2",
+      "p+=2后指向a[2]取6",
+      "s==8",
+      "输出8"
+    ]
+  },
+  {
+    "id": "c_ptr_array_002",
+    "subject": "c",
+    "topic": "c-pointer-array",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "定义 `int a[5] = {1, 3, 5, 7, 9}; int *p = a + 2;`。下列表达式与 a[2] 等价的是？ A. *p  B. p  C. &p  D. *(a + 1)",
+    "answer_steps": "a 可看作首元素地址，a + 2 指向 a[2]，p = a + 2 即 p 指向 a[2]，解引用 *p 得到 a[2] 的值 5。p 本身是地址，&p 是指针的地址，*(a+1) 是 a[1]。选 A。",
+    "common_mistake": "把指针变量 p 本身当成元素值；或误以为 a+2 需要再乘 sizeof(int)。",
+    "score_points": [
+      "p==a+2指向a[2]",
+      "*p等价a[2]",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_ptr_array_003",
+    "subject": "c",
+    "topic": "c-pointer-array",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写函数 `int count_even(const int *a, int n)`，用指针遍历数组，返回数组 a 中偶数的个数。",
+    "answer_steps": "思路：用一个指针 p 从 a 开始，循环条件是 p < a + n；每次检查 *p % 2 == 0，是则计数加一；然后 p++。参考代码：\n```c\nint count_even(const int *a, int n) {\n    const int *p;\n    int cnt = 0;\n    for (p = a; p < a + n; p++)\n        if (*p % 2 == 0) cnt++;\n    return cnt;\n}\n```\n注意：const int * 表示不能通过 p 修改元素，但 p 本身可以移动；循环边界用 p < a + n。",
+    "common_mistake": "循环条件写成 p <= a + n 导致越界；把 const 理解成指针不能移动（其实是指向的值只读）；忘记初始化 cnt=0。",
+    "score_points": [
+      "cnt初始化为0",
+      "指针p从a遍历到a+n",
+      "用*p%2==0判断偶数",
+      "返回cnt"
+    ]
+  },
+  {
+    "id": "c_str_basics_001",
+    "subject": "c",
+    "topic": "c-string-basics",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行 `char s[] = \"hello\";` 后，sizeof(s) 的值是？ A. 4  B. 5  C. 6  D. 7",
+    "answer_steps": "用字符串字面量初始化字符数组时，数组大小由字面量内容加上结束符 '\\0' 决定：\"hello\" 有 5 个字符，再加 1 个 '\\0'，共 6 字节。所以 sizeof(s) = 6。选 C。",
+    "common_mistake": "只数字符个数得到 5；或把 sizeof 与 strlen 混淆（strlen(s) 才是 5）。",
+    "score_points": [
+      "字符串含5个字符",
+      "自动补'\\0'",
+      "sizeof(s)==6",
+      "选C"
+    ]
+  },
+  {
+    "id": "c_str_basics_002",
+    "subject": "c",
+    "topic": "c-string-basics",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：执行 `char s[3] = \"abc\";` 后，s 是一个合法的 C 字符串，strlen(s) 的值一定为 3。",
+    "answer_steps": "错误。s 只有 3 个字节，恰好装下 a、b、c 三个字符，没有空间存放结束符 '\\0'。这样 s 只是字符数组，不是以 '\\0' 结尾的字符串，调用 strlen(s) 会越过数组边界继续查找，属于未定义行为，结果不确定。",
+    "common_mistake": "看到 char s[3]=\"abc\" 能通过编译就以为它是合法字符串，忽略缺少 '\\0'。",
+    "score_points": [
+      "判断为错误",
+      "指出缺少结束符'\\0'",
+      "说明strlen会越界/未定义"
+    ]
+  },
+  {
+    "id": "c_str_basics_003",
+    "subject": "c",
+    "topic": "c-string-basics",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = \"C100\";\n    printf(\"%d,%d\", (int)sizeof(s), (int)strlen(s));\n    return 0;\n}\n```",
+    "answer_steps": "s 用 \"C100\" 初始化，数组大小自动为 4 个字符 + 1 个 '\\0' = 5，所以 sizeof(s) = 5；strlen(s) 统计到 '\\0' 之前的字符个数，即 C、1、0、0 共 4 个，所以 strlen(s) = 4。输出：5,4。",
+    "common_mistake": "把 sizeof(s) 也算成 4，或把 strlen 算成 5（错误地把 '\\0' 计入长度）。",
+    "score_points": [
+      "sizeof(s)==5",
+      "strlen(s)==4",
+      "输出5,4"
+    ]
+  },
+  {
+    "id": "c_str_lib_001",
+    "subject": "c",
+    "topic": "c-string-library",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "（按常见 ASCII 编码平台）写出下列程序的输出结果：\n```c\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[10] = \"cat\", b[10] = \"car\";\n    printf(\"%d,%d\", strcmp(a, b) > 0, strcmp(a, b) < 0);\n    return 0;\n}\n```",
+    "answer_steps": "strcmp 从第一个字符开始逐位比较字符编码：c 与 c 相等，a 与 a 相等，第三个字符 t 与 r 比较，'t' > 'r'，所以 a 大于 b，strcmp(a,b) 返回正数。于是 strcmp(a,b) > 0 为 1，strcmp(a,b) < 0 为 0。输出：1,0。",
+    "common_mistake": "以为 strcmp 相等时返回 1、不相等返回 0，或按字符串长度比较；实际只关心返回值的正负/零。",
+    "score_points": [
+      "逐字符比较到第3位t>r",
+      "strcmp返回正数",
+      "输出1,0"
+    ]
+  },
+  {
+    "id": "c_str_lib_002",
+    "subject": "c",
+    "topic": "c-string-library",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码段后输出什么？\n```c\nchar s[10] = \"abc\";\nstrcat(s, \"de\");\nprintf(\"%d\", (int)strlen(s));\n```\nA. 3  B. 4  C. 5  D. 6",
+    "answer_steps": "初始 s = \"abc\"，有效字符 3 个。strcat 把 \"de\" 连同结束符追加到 s 后面，得到 \"abcde\"，strlen 统计有效字符数（不含 '\\0'）为 5。选 C。",
+    "common_mistake": "把 '\\0' 计入 strlen 得到 6；或以为 strcat 不会改变字符串长度，误选 3。",
+    "score_points": [
+      "strcat后为abcde",
+      "strlen不含'\\0'",
+      "结果5",
+      "选C"
+    ]
+  },
+  {
+    "id": "c_str_lib_003",
+    "subject": "c",
+    "topic": "c-string-library",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "不调用 strlen，编写函数 `int my_strlen(const char *s)`，用指针遍历返回字符串长度。",
+    "answer_steps": "思路：定义指针 p 从 s 开始，计数器 n=0；只要 *p != '\\0' 就 n++、p++；遇到 '\\0' 停止并返回 n。参考代码：\n```c\nint my_strlen(const char *s) {\n    const char *p = s;\n    int n = 0;\n    while (*p != '\\0') {\n        n++;\n        p++;\n    }\n    return n;\n}\n```\n得分点：形参 const char *、循环判断 *p != '\\0'、指针后移、返回计数且不含结束符。",
+    "common_mistake": "把 '\\0' 也算进长度；或把循环条件写成 while (p) 而不是 while (*p)，以及写了 while (*p) 却忘记在循环中 p++ 导致死循环。",
+    "score_points": [
+      "形参为const char *s",
+      "用*p != '\\0'或等价while(*p)作循环条件",
+      "每轮n++并p++",
+      "不含结束符计数"
+    ]
+  },
+  {
+    "id": "c_struct_001",
+    "subject": "c",
+    "topic": "c-struct",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nstruct Book {\n    char name[10];\n    int price;\n};\nint main(void) {\n    struct Book b = {\"C\", 35};\n    struct Book *p = &b;\n    printf(\"%d,%c\", p->price, (*p).name[0]);\n    return 0;\n}\n```",
+    "answer_steps": "p 指向结构体 b。p->price 访问成员 price 得 35；(*p).name 先解引用得到结构体，再取 name 数组，name[0] 是第一个字符 'C'。输出：35,C。",
+    "common_mistake": "把 (*p).name[0] 的优先级写错理解为 *p.name；或对结构体指针误用 . 访问。",
+    "score_points": [
+      "p->price==35",
+      "(*p).name[0]=='C'",
+      "输出35,C"
+    ]
+  },
+  {
+    "id": "c_struct_002",
+    "subject": "c",
+    "topic": "c-struct",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "已知 `struct Point { int x, y; }; struct Point p; struct Point *q = &p;`，下列表达式与 p.x 等价的是？ A. q.x  B. (*q).x  C. *q.x  D. &q.x",
+    "answer_steps": "q 是指向 p 的结构体指针。通过指针访问成员可用 q->x，等价写法是 (*q).x：先对 q 解引用得到结构体 p，再用 . 访问 x。q.x 非法（q 是指针，不能用 .，应写 q->x）；*q.x 等价于 *(q.x)，因 q.x 本身非法且优先级/类型都不对；&q.x 同样因 q 是指针而非法（取成员地址应写 &q->x 或 &(*q).x）。选 B。",
+    "common_mistake": "对结构体指针误用 .；或把 (*q).x 的括号省掉写成 *q.x。",
+    "score_points": [
+      "q->x与(*q).x等价",
+      "(*q)先解引用得到结构体",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_struct_003",
+    "subject": "c",
+    "topic": "c-struct",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "定义学生结构体 `struct Student { char name[20]; int score; };`，编写函数 `int best(const struct Student s[], int n)`，返回成绩最高的学生在数组中的下标（n>=1，成绩最高者唯一）。",
+    "answer_steps": "思路：假设下标 best_i = 0；从 i=1 遍历到 n-1（从 i=0 开始结果相同），若 s[i].score > s[best_i].score，则 best_i = i；返回 best_i。参考代码：\n```c\nint best(const struct Student s[], int n) {\n    int i, best_i = 0;\n    for (i = 1; i < n; i++)\n        if (s[i].score > s[best_i].score)\n            best_i = i;\n    return best_i;\n}\n```\n注意数组元素是结构体，用 . 访问字段；形参可写 const struct Student s[]。",
+    "common_mistake": "把结构体数组元素误当指针用 -> 访问；初值从 0 分/0 开始比较；返回成绩而不是下标。",
+    "score_points": [
+      "best_i初始化为0",
+      "遍历全部元素（i从0或1开始均可）",
+      "比较score并更新最高分下标（可用s[best_i].score或单独max_score）",
+      "返回下标best_i"
+    ]
+  },
+  {
+    "id": "c_file_io_001",
+    "subject": "c",
+    "topic": "c-file-io",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "用 `fopen(\"log.txt\", \"a\")` 打开文件时，如果 log.txt 不存在，会发生什么？ A. 返回 NULL，打开失败 B. 创建一个新的空文件，写入位置在末尾 C. 创建一个新文件，但每次运行都会清空 D. 自动改为只读模式",
+    "answer_steps": "fopen 模式 \"a\" 表示追加写：若文件存在，写入位置在文件末尾，不会清空原内容；若文件不存在，则创建一个新的空文件用于写入。所以 B 正确。只有 \"r\"（以及 \"r+\"）在文件不存在时返回 NULL；\"w\" 会在文件存在时清空内容。选 B。",
+    "common_mistake": "把 \"a\" 与 \"r\" 混淆，以为文件不存在就失败返回 NULL；或把 \"a\" 与 \"w\" 混淆，以为会清空文件。",
+    "score_points": [
+      "a模式为追加",
+      "文件不存在时创建空文件",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_file_io_002",
+    "subject": "c",
+    "topic": "c-file-io",
+    "frequency": "medium",
+    "type": "debug",
+    "stem": "下面代码在 in.txt 不存在时可能崩溃。找出问题并给出修正后的写法（要求失败时输出提示并结束程序）。\n```c\nFILE *fp = fopen(\"in.txt\", \"r\");\nint x;\nfscanf(fp, \"%d\", &x);\nprintf(\"%d\", x);\nfclose(fp);\n```",
+    "answer_steps": "fopen 打开失败时返回 NULL，代码没有检查就直接把 fp 传给 fscanf，对 NULL 解引用属于未定义行为，通常表现为空指针崩溃。修正：打开后立即判断 fp == NULL，失败时输出提示并 return 1（或 exit）；正常流程再读写并关闭：\n```c\nFILE *fp = fopen(\"in.txt\", \"r\");\nif (fp == NULL) {\n    printf(\"open failed\\n\");\n    return 1;\n}\nint x;\nif (fscanf(fp, \"%d\", &x) == 1)\n    printf(\"%d\", x);\nfclose(fp);\n```\n另外检查 fscanf 返回值可确认是否成功读入 1 个整数。",
+    "common_mistake": "不检查 fopen 返回值是否为 NULL 就直接使用；或对 NULL 解引用后仍继续读写。",
+    "score_points": [
+      "指出fopen失败返回NULL",
+      "fscanf前必须判空",
+      "失败时提示并return/exit",
+      "正常路径fclose"
+    ]
+  },
+  {
+    "id": "c_preproc_001",
+    "subject": "c",
+    "topic": "c-preprocessor-macro",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\n#define MUL(a, b) a * b\nint main(void) {\n    printf(\"%d\", MUL(2 + 3, 4));\n    return 0;\n}\n```",
+    "answer_steps": "#define 是预处理阶段的文本替换，MUL(2 + 3, 4) 直接展开为 `2 + 3 * 4`，而不是 (2+3)*4。按乘法优先计算：3*4=12，再加 2 得 14。输出：14。",
+    "common_mistake": "把宏当成函数调用，先算 2+3=5 再乘 4 得 20；忽略宏参数缺少括号导致优先级错误。",
+    "score_points": [
+      "宏是文本替换",
+      "展开为2 + 3 * 4",
+      "结果为14"
+    ]
+  },
+  {
+    "id": "c_preproc_002",
+    "subject": "c",
+    "topic": "c-preprocessor-macro",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "下列宏定义中，书写最稳妥、能在任意不含副作用的表达式中正确计算平方的是？ A. `#define SQ(x) x*x` B. `#define SQ(x) (x)*(x)` C. `#define SQ(x) ((x)*(x))` D. `#define SQ(x) ((x*x))`",
+    "answer_steps": "宏参数 x 会被实参原样替换，所以参数和整体都要加括号。A 展开 SQ(1+2) 为 1 + 2*1 + 2 = 5，错误；B 在 SQ(1+2) 中碰巧得 9，但整体缺少外层括号，例如 `10 / SQ(1+2)` 展开为 `10 / (1+2) * (1+2)` = 9，而带整体括号时应为 `10 / ((1+2)*(1+2))`，按整数除法得 1（按数学除法为 10/9），两者不同；D 只加了外层括号，`SQ(1+2)` 展开为 `((1+2*1+2))` = 5，错误。C 展开为 `((1+2)*(1+2))`，参数与整体均有括号，最稳妥。选 C。",
+    "common_mistake": "只给参数加括号而漏掉整体括号，或只给整体加括号而参数没加括号，导致在复合表达式中出错。",
+    "score_points": [
+      "说明宏是文本替换",
+      "参数x必须加括号",
+      "整体表达式还要再加一层括号",
+      "选C"
+    ]
+  },
+  {
+    "id": "c_data_types_004",
+    "subject": "c",
+    "topic": "c-data-types",
+    "frequency": "high",
+    "type": "multi_choice",
+    "stem": "在 8 位补码表示下，下列关于 C 语言整数类型的说法，正确的有（多选）？ A. 8 位无符号 char 的取值范围是 0~255 B. 8 位有符号 char 的取值范围是 -127~127 C. unsigned int 与 int 混合运算时可能发生隐式类型转换 D. 有符号整数溢出在 C 标准中定义为按模回绕",
+    "answer_steps": "在 8 位补码表示下，A 正确：8 位无符号数为 0~2^8-1=0~255；B 错误：8 位有符号补码为 -128~127；C 正确：混合运算时 int 可能被转换为 unsigned int（usual arithmetic conversions）；D 错误：无符号溢出才按模回绕，有符号整数溢出是未定义行为。选 A、C。",
+    "common_mistake": "把有符号整数溢出也当成标准保证的模回绕；把 8 位有符号最小值 -128 误记成 -127。",
+    "score_points": [
+      "选A",
+      "选C",
+      "排除B（最小值是-128）",
+      "排除D（有符号溢出是UB）"
+    ]
+  },
+  {
+    "id": "c_type_conv_004",
+    "subject": "c",
+    "topic": "c-type-conversion",
+    "frequency": "high",
+    "type": "short_answer",
+    "stem": "说明下列两个初始化语句的计算过程与结果，并解释差别：\n```c\ndouble a = (double)(5 / 2);\ndouble b = (double)5 / 2;\n```",
+    "answer_steps": "a：先计算括号内的 5 / 2，两边都是 int，做整数除法得 2；再 (double) 把 2 转成 2.0，赋给 a，结果 2.0。b：(double)5 先把 5 转换为 5.0；再除以 2 时，2 被提升为 double，做浮点除法 5.0 / 2 得 2.5，赋给 b，结果 2.5。差别在于强制转换作用于整个括号表达式还是只作用于 5，且除法是否发生浮点提升。",
+    "common_mistake": "认为两式结果相同都是 2.5；忽略整数除法在括号内先完成，或忽略 / 运算时操作数会被提升为 double。",
+    "score_points": [
+      "a先算5/2得2再转double，结果2.0",
+      "b先把5转5.0再浮点除法，结果2.5",
+      "说明强制转换作用范围与类型提升是差别来源"
+    ]
+  },
+  {
+    "id": "c_operators_004",
+    "subject": "c",
+    "topic": "c-operators",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码段后，a、b、c 的值分别是？\n```c\nint a = 0, b = 3;\nint c = a++ || ++b;\n```\nA. 1, 4, 1  B. 1, 3, 1  C. 0, 4, 1  D. 1, 4, 0",
+    "answer_steps": "计算 a++：表达式值取旧值 0（假），之后 a 自增为 1。|| 左操作数为 0，不能决定结果，因此继续计算右侧 ++b：b 先自增为 4，表达式值为 4（真）。整式结果为 1，赋给 c。最终 a=1, b=4, c=1。选 A。",
+    "common_mistake": "忽略 a++ 是先用后自增，或误以为 || 和 && 一样在左侧为 0 时短路；把 c 当成 b 的值 4。",
+    "score_points": [
+      "a++表达式值为0且a变为1",
+      "||左侧为假继续求右侧",
+      "++b使b为4且c=1",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_io_format_004",
+    "subject": "c",
+    "topic": "c-io-format",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "（按常见 ASCII 编码平台）执行下列代码的输出是？\n```c\nchar ch = 'A';\nprintf(\"%d,%c\", ch + 1, ch + 1);\n```\nA. 66,B  B. 65,A  C. B,66  D. 66,66",
+    "answer_steps": "'A' 的字符编码是 65，ch + 1 的值为 int 66。%d 按整数输出 66；%c 把 66 当作字符编码输出字符 'B'。输出 66,B。选 A。",
+    "common_mistake": "把 %d 与 %c 的输出顺序看反；或把 ch+1 仍当作 char 只输出 B 给 %d。",
+    "score_points": [
+      "'A'编码为65",
+      "ch+1==66",
+      "输出66,B",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_branch_switch_004",
+    "subject": "c",
+    "topic": "c-branch-switch",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "写出下列程序的输出结果：___\n```c\nint x = 3, s = 0;\nswitch (x) {\n    case 1:\n    case 2: s += 2; break;\n    case 3:\n    case 4: s += 4;\n    default: s += 1;\n}\nprintf(\"%d\", s);\n```",
+    "answer_steps": "x=3 匹配 case 3。case 3 后没有语句也没有 break，继续穿透到 case 4：s += 4 得 s=4；case 4 后仍无 break，继续穿透到 default：s += 1 得 s=5；switch 结束。输出 5。",
+    "common_mistake": "以为空的 case 3 会直接结束；或以为 case 4 后会自动 break，只算出 4。",
+    "score_points": [
+      "匹配case 3",
+      "穿透case 4得s==4",
+      "再穿透default得s==5",
+      "输出5"
+    ]
+  },
+  {
+    "id": "c_loops_004",
+    "subject": "c",
+    "topic": "c-loops",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写程序段：读入一个正整数 n（n>=1），用循环计算并输出 1~n 中所有偶数的和（包含 n），要求用 continue 跳过奇数。例如 n=6 时输出 12。",
+    "answer_steps": "思路：累加器 sum 初始化为 0；循环 i 从 1 到 n；若 i 为奇数则 continue 跳过，否则 sum += i；循环结束后输出 sum。参考代码：\n```c\nint n, i, sum = 0;\nscanf(\"%d\", &n);\nfor (i = 1; i <= n; i++) {\n    if (i % 2 != 0) continue;\n    sum += i;\n}\nprintf(\"%d\", sum);\n```\nn=6 时累加 2+4+6=12。",
+    "common_mistake": "sum 未初始化为 0；循环条件写成 i < n 漏掉 n；把 continue 条件写反（跳过偶数）。",
+    "score_points": [
+      "读入n",
+      "sum初始化为0",
+      "循环覆盖1~n并用continue跳过奇数",
+      "输出累加和"
+    ]
+  },
+  {
+    "id": "c_loop_trace_004",
+    "subject": "c",
+    "topic": "c-loop-trace",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码想统计满足 0<=i<=2 且 i<=j<=2 的数对 (i,j) 个数（应为 6），但运行后程序死循环。找出原因并修正。\n```c\nint i, j, cnt = 0;\nfor (i = 0; i < 3; i++) {\n    j = i;\n    while (j < 3)\n        cnt++;\n}\n```",
+    "answer_steps": "内层 while 循环体中只写了 cnt++，没有更新循环变量 j，于是 j 始终等于 i，条件 j < 3 一直成立，形成死循环。修正：在循环体中补上 j++，例如：\n```c\nfor (i = 0; i < 3; i++) {\n    j = i;\n    while (j < 3) {\n        cnt++;\n        j++;\n    }\n}\n```\n修正后 i=0 计 3 次、i=1 计 2 次、i=2 计 1 次，共 6。",
+    "common_mistake": "嵌套循环只检查外层变量，漏看内层 while 的循环变量 j 没有自增；或误以为 cnt++ 会顺带改变 j。",
+    "score_points": [
+      "指出while循环体缺少j++",
+      "说明j始终等于i导致死循环",
+      "补上j++",
+      "修正后cnt==6"
+    ]
+  },
+  {
+    "id": "c_array_basics_004",
+    "subject": "c",
+    "topic": "c-array-basics",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "已知 int 占 4 字节，定义 `int a[5] = {3, 1, 4};`，下列说法正确的是？ A. sizeof(a) 等于 20，a[3] 和 a[4] 自动为 0 B. sizeof(a) 等于 12，因为只初始化了 3 个元素 C. a[3] 和 a[4] 的值是未初始化的随机值 D. 以上都不对",
+    "answer_steps": "数组长度由声明 int a[5] 决定，不会因为只写 3 个初值而缩短，所以 sizeof(a) = 5 * 4 = 20。带花括号的初始化中，未明确给出的元素自动初始化为 0，所以 a[3]=0、a[4]=0。选 A。",
+    "common_mistake": "以为数组大小由初值个数决定得到 12；或把部分初始化与完全不初始化混淆，认为剩余元素是随机值。",
+    "score_points": [
+      "sizeof(a)==20",
+      "剩余元素自动为0",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_array_algo_004",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "对数组 `{4, 1, 3, 2}` 用冒泡排序（升序，每趟从左到右相邻比较、较大者后移）执行第一趟完整比较后，数组变为 ___，这一趟共发生 ___ 次交换。",
+    "answer_steps": "冒泡排序第一趟从第 0 个元素开始相邻比较：4 与 1 比较，4>1 交换得 {1,4,3,2}（1 次）；4 与 3 比较，交换得 {1,3,4,2}（2 次）；4 与 2 比较，交换得 {1,3,2,4}（3 次）。第一趟把最大值 4 冒到末尾。数组变为 1,3,2,4，共交换 3 次。",
+    "common_mistake": "把第一趟误当作完整排序直接输出 1,2,3,4；或漏算第一次交换。",
+    "score_points": [
+      "第一趟后数组为1,3,2,4",
+      "交换次数为3"
+    ]
+  },
+  {
+    "id": "c_func_scope_004",
+    "subject": "c",
+    "topic": "c-function-scope",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列程序的输出是？\n```c\nint x = 10;\nvoid f(void) {\n    int x = 20;\n    printf(\"%d \", x);\n}\nint main(void) {\n    f();\n    printf(\"%d\", x);\n    return 0;\n}\n```\nA. 20 10  B. 10 10  C. 20 20  D. 10 20",
+    "answer_steps": "f 内部定义了局部变量 x=20，它屏蔽了全局变量 x，所以 f 中 printf 输出 20；main 中没有局部 x，访问的是全局变量 x=10，输出 10。合成输出 20 10。选 A。",
+    "common_mistake": "以为 f 中 int x = 20 修改的是全局变量；或认为 main 中也能看到 f 的局部变量。",
+    "score_points": [
+      "f内局部x屏蔽全局",
+      "f输出20",
+      "main输出全局x=10",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_ptr_basics_004",
+    "subject": "c",
+    "topic": "c-pointer-basics",
+    "frequency": "high",
+    "type": "short_answer",
+    "stem": "下面函数想修改调用方变量 x 的值，但没有成功：\n```c\nvoid set(int *p) {\n    int y = 9;\n    p = &y;\n}\nint main(void) {\n    int x = 1;\n    set(&x);\n    return 0;\n}\n```\n说明为什么 x 仍是 1，写出正确做法，并说明如果改为返回局部变量 y 的地址会有什么问题。",
+    "answer_steps": "调用 set(&x) 时，形参 p 是实参 &x 的一份副本，p 初始确实指向 x。函数内执行 p = &y 只是把这个局部副本重新指向局部变量 y，并没有通过 *p 修改 x，所以 x 保持 1。此外 y 是局部变量，函数返回后生命周期结束，不能把 &y 带回给调用方使用（会变成悬空指针）。正确做法是直接通过解引用写入：`*p = 9;`，这样 x 被改为 9。",
+    "common_mistake": "以为修改指针形参 p 的指向就等于修改了 main 中的 x；或试图 return &y 把局部变量地址带回（悬空指针）。",
+    "score_points": [
+      "指出p是&x的副本",
+      "p=&y只改局部副本未写x",
+      "正确写法为*p=9",
+      "指出返回局部变量地址会成为悬空指针"
+    ]
+  },
+  {
+    "id": "c_ptr_array_004",
+    "subject": "c",
+    "topic": "c-pointer-array",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码想对数组 a 的 4 个元素求和（应为 10），但存在越界读取。找出问题并修正。\n```c\nint a[4] = {1, 2, 3, 4};\nint *p;\nint sum = 0;\nfor (p = a; p <= a + 4; p++)\n    sum += *p;\n```",
+    "answer_steps": "循环条件写成 p <= a + 4，当 p 走到 a + 4 时仍满足条件，解引用 *p 访问数组最后一个元素之后的位置（a[4]），属于越界读取，是未定义行为，结果不确定（可能偏大，也可能碰巧仍为 10）。指向数组末元素后一位的指针可以用于比较，但不能解引用；且最后一次 p++ 会使 p 从 a+4 变为 a+5，超出合法指针算术范围（最多到 a+4）。修正：把条件改为 p < a + 4，循环恰好访问 a[0]~a[3] 四个元素，sum=10。",
+    "common_mistake": "把 a+4（尾后指针）也当作有效元素访问；或把循环条件写成 <= 而忽略数组下标范围。",
+    "score_points": [
+      "指出p<=a+4导致解引用尾后位置",
+      "说明尾后指针不能解引用，越界读取是未定义行为",
+      "改为p<a+4",
+      "修正后sum==10"
+    ]
+  },
+  {
+    "id": "c_string_basics_004",
+    "subject": "c",
+    "topic": "c-string-basics",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "执行 `char s[10] = \"abc\";` 后（字符编码为 ASCII），sizeof(s) = ___，strlen(s) = ___，s[4] 的数值 = ___。",
+    "answer_steps": "sizeof(s) 是数组总字节数，由声明长度决定，为 10。用 \"abc\" 初始化时，前 4 个字节依次为 'a'、'b'、'c'、'\\0'，其余按规则补 0，所以 strlen(s) 统计到 '\\0' 前为 3，s[4] 也是 0。",
+    "common_mistake": "把 sizeof(s) 也算成 4 或 3；忘记数组剩余部分补 0，认为 s[4] 是随机值。",
+    "score_points": [
+      "sizeof(s)==10",
+      "strlen(s)==3",
+      "s[4]==0"
+    ]
+  },
+  {
+    "id": "c_string_library_004",
+    "subject": "c",
+    "topic": "c-string-library",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面代码试图把 \"hello\" 复制到 dst 并打印，但运行结果可能异常或崩溃。指出问题并修正。\n```c\nchar dst[5];\nstrcpy(dst, \"hello\");\nprintf(\"%s\", dst);\n```",
+    "answer_steps": "\"hello\" 有 5 个有效字符，strcpy 会连同结束符 '\\0' 一起复制，共需 6 个字节。dst 只有 5 个字节，没有空间放 '\\0'，strcpy 会越界写入相邻内存，属于未定义行为。修正：把目标数组至少定义为 char dst[6];（或更大，如 char dst[16];），再 strcpy。",
+    "common_mistake": "只数字符个数 5 就以为 char dst[5] 足够，忘记 strcpy 还会写入结束符 '\\0'。",
+    "score_points": [
+      "指出strcpy复制结束符共需6字节",
+      "说明dst[5]越界/未定义",
+      "改为dst至少6字节"
+    ]
+  },
+  {
+    "id": "c_struct_004",
+    "subject": "c",
+    "topic": "c-struct",
+    "frequency": "high",
+    "type": "multi_choice",
+    "stem": "已知在函数体内且已包含 `<stddef.h>`，定义：\n```c\nstruct Node { int data; struct Node *next; };\nstruct Node n1;\nstruct Node *p = &n1;\n```\n下列语句/声明中合法的有（多选）？ A. `n1.data = 5;` B. `p->next = NULL;` C. `(*p).data = 5;` D. `p.data = 5;` E. `struct Node n2 = {1, NULL};`",
+    "answer_steps": "n1 是结构体变量，用 . 访问成员，A 合法；p 是结构体指针，用 -> 访问成员，B 合法；(*p) 得到结构体对象，再 .data，C 合法；p 是指针不能用 . 访问成员，D 非法（应写 p->data 或 (*p).data）；E 用花括号初始化结构体，依次给 data 和 next 赋值，合法。选 A、B、C、E。",
+    "common_mistake": "对结构体指针使用点运算符（p.data）；或把 (*p).data 的括号省掉写成 *p.data。",
+    "score_points": [
+      "选A（n1.data合法）",
+      "选B（p->next合法）",
+      "选C（(*p).data等价p->data）",
+      "选E（聚合初始化合法）",
+      "排除D（指针不能用.）"
+    ]
+  },
+  {
+    "id": "c_ident_const_003",
+    "subject": "c",
+    "topic": "c-identifiers-constants",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "（按常见 ASCII 编码平台）写出下列常量的十进制值：字符常量 '\\x41' = ___；十六进制常量 0x1F = ___；八进制常量 017 = ___。",
+    "answer_steps": "'\\x41' 是十六进制转义的字符常量，0x41 = 65，对应字符 'A'，作为字符常量其值为 65；0x1F = 1*16 + 15 = 31；八进制 017 = 1*8 + 7 = 15。",
+    "common_mistake": "把 '\\x41' 当成字符串 \"x41\" 或十进制 41；把 0x 前缀误当十进制，把 0 开头的八进制当十进制。",
+    "score_points": [
+      "'\\x41'==65",
+      "0x1F==31",
+      "017==15"
+    ]
+  },
+  {
+    "id": "c_2d_array_003",
+    "subject": "c",
+    "topic": "c-2d-array",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "定义 `int a[3][4];` 后，下列说法正确的是？ A. 数组共有 12 个整型元素，行下标 1、列下标 2 的元素写作 a[1][2] B. 数组共有 7 个元素 C. 数组共有 12 个元素，行下标 1、列下标 2 的元素写作 a[2][1] D. 数组共有 9 个元素，a[3][4] 合法",
+    "answer_steps": "二维数组 a[3][4] 共有 3*4=12 个元素；行下标范围 0~2，列下标范围 0~3。行下标 1、列下标 2 的元素写作 a[1][2]（即从 1 计数的第 2 行第 3 列）。a[3][4] 两个下标都越界。选 A。",
+    "common_mistake": "把元素个数算成 3+4=7；把行、列下标写反成 a[2][1]；或忘记下标从 0 开始而误认为 a[3][4] 合法。",
+    "score_points": [
+      "元素个数12",
+      "行下标1列下标2写作a[1][2]",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_recursion_003",
+    "subject": "c",
+    "topic": "c-recursion",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写递归函数 `int sum_digits(int n)`，返回非负整数 n 的各位数字之和。例如 sum_digits(123) 返回 6，sum_digits(0) 返回 0。",
+    "answer_steps": "思路：基准情况 n < 10 时直接返回 n（包括 n=0）；否则返回 n % 10（个位）加上 sum_digits(n / 10)（去掉个位后的数字和）。也可写成 n == 0 返回 0、否则返回 n % 10 + sum_digits(n / 10)，两者等价。参考代码：\n```c\nint sum_digits(int n) {\n    if (n < 10) return n;\n    return n % 10 + sum_digits(n / 10);\n}\n```\n验证：123 -> 3 + sum_digits(12) -> 3 + 2 + sum_digits(1) = 6。",
+    "common_mistake": "忘记基准情况 n<10；递归调用写成 sum_digits(n - 1) 或漏写 n % 10；n=0 时未覆盖基准导致无限递归。",
+    "score_points": [
+      "有正确基准（n<10返回n，或n==0返回0）",
+      "返回n%10",
+      "递归调用sum_digits(n/10)",
+      "能正确处理n=0"
+    ]
+  },
+  {
+    "id": "c_file_io_003",
+    "subject": "c",
+    "topic": "c-file-io",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写程序段：以只读方式打开当前目录下的 nums.txt，用 fscanf 逐个读取其中的整数并求和，输出总和后关闭文件；若打开失败输出 open failed。",
+    "answer_steps": "思路：fopen 后先检查 NULL；用 while (fscanf(fp, \"%d\", &x) == 1) 循环读取并累加，读取返回 1 表示成功读到一个整数，遇到文件结束或非数字停止；最后 fclose。参考代码：\n```c\nFILE *fp = fopen(\"nums.txt\", \"r\");\nif (fp == NULL) {\n    printf(\"open failed\");\n    return 1;\n}\nint x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x) == 1)\n    sum += x;\nprintf(\"%d\", sum);\nfclose(fp);\n```",
+    "common_mistake": "用 while (!feof(fp)) 作为循环条件导致末尾重复处理；fopen 后不判断 NULL；用 fscanf 时忘记取地址 &。",
+    "score_points": [
+      "只读模式fopen",
+      "检查fp==NULL",
+      "打开失败输出open failed",
+      "while(fscanf(...)==1)读取",
+      "输出总和",
+      "fclose关闭"
+    ]
+  },
+  {
+    "id": "c_preprocessor_003",
+    "subject": "c",
+    "topic": "c-preprocessor-macro",
+    "frequency": "medium",
+    "type": "short_answer",
+    "stem": "简述带参宏与函数的主要区别，并写出一个安全的求两数较大值的宏 `MAX(a, b)`，说明为什么需要括号。",
+    "answer_steps": "主要区别：宏在预处理阶段做文本替换，不进行类型检查、没有函数调用开销；函数在运行期调用，有参数类型检查与返回值。宏的实参可能被多次求值（如 MAX(i++, j) 中实参可能被求值两次，应避免副作用实参）。安全写法：`#define MAX(a, b) ((a) > (b) ? (a) : (b))`。若参数两侧不加括号（如 `#define MAX(a, b) a > b ? a : b`），`MAX(x & 1, y)` 会展开为 `x & 1 > y ? x & 1 : y`，因 > 优先级高于 & 导致判断错误（`MAX(x == 0, y)` 同理）；整体外层括号防止宏被放进更大表达式（如 `2 * MAX(a, b)`）时结合错误。",
+    "common_mistake": "只给参数加括号漏掉整体括号；把宏当成函数以为参数只求值一次、会做类型检查。",
+    "score_points": [
+      "说明宏是预处理文本替换、无类型检查",
+      "说明函数运行期调用",
+      "指出实参可能多次求值",
+      "写出#define MAX(a,b) ((a)>(b)?(a):(b))",
+      "解释参数与整体括号的作用"
+    ]
+  },
+  {
+    "id": "c_dynamic_memory_001",
+    "subject": "c",
+    "topic": "c-dynamic-memory",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行 `int *p = (int *)malloc(10 * sizeof(int));` 后，下列做法最恰当的是？ A. 不检查 p 是否为 NULL 就直接用 p[0] B. 先检查 p != NULL，使用完后执行 free(p); p = NULL; C. free(p) 之后继续通过 p 访问元素 D. 使用 delete p; 释放内存",
+    "answer_steps": "malloc 失败时返回 NULL，使用前应检查（A 不检查 NULL 直接使用不恰当）；使用完毕后应 free(p)，并把 p 置为 NULL 以避免悬空指针，B 同时包含判空与释放，最恰当；free 之后不能再解引用 p（C 错误）；delete 是 C++ 运算符，C 语言用 free（D 错误）。选 B。",
+    "common_mistake": "忘记检查 malloc 返回值；或 free 后继续访问指针（悬空指针）；或把 C++ 的 delete 用到 C 中。",
+    "score_points": [
+      "选B",
+      "指出malloc可能返回NULL需检查",
+      "指出free后指针置NULL防悬空",
+      "排除C和D"
+    ]
+  },
+  {
+    "id": "c_dynamic_memory_002",
+    "subject": "c",
+    "topic": "c-dynamic-memory",
+    "frequency": "high",
+    "type": "multi_choice",
+    "stem": "关于 malloc/calloc/realloc/free，下列说法正确的有（多选）？ A. malloc 返回 void*，分配失败时返回 NULL B. calloc 会把分配的内存全部初始化为 0 C. free(NULL) 是安全的，什么也不做 D. realloc 调整内存大小时若失败返回 NULL，原指针仍有效 E. malloc 分配的内存若忘记 free，程序会产生编译错误",
+    "answer_steps": "A 正确：malloc 原型 void *malloc(size_t)，失败返回 NULL；B 正确：calloc 分配 n*size 字节并清零；C 正确：C 标准保证 free(NULL) 无操作；D 正确：realloc 失败返回 NULL 且不释放原指针，因此应先存入临时指针再赋值；E 错误：忘记 free 是运行期内存泄漏，不会导致编译错误。选 A、B、C、D。",
+    "common_mistake": "认为忘记 free 会编译报错；或误以为 realloc 失败会释放原内存；把 calloc 当成不清零。",
+    "score_points": [
+      "选A",
+      "选B",
+      "选C",
+      "选D",
+      "排除E（内存泄漏不是编译错误）"
+    ]
+  },
+  {
+    "id": "c_dynamic_memory_003",
+    "subject": "c",
+    "topic": "c-dynamic-memory",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *a = (int *)malloc(4 * sizeof(int));\n    if (a == NULL) return 1;\n    int i, s = 0;\n    for (i = 0; i < 4; i++) a[i] = (i + 1) * 2;\n    for (i = 0; i < 4; i++) s += a[i];\n    printf(\"%d\", s);\n    free(a);\n    return 0;\n}\n```",
+    "answer_steps": "malloc 分配了 4 个 int 的连续空间，a 可像数组一样用下标访问。第一个循环赋值：a[0]=2、a[1]=4、a[2]=6、a[3]=8；第二个循环求和 s = 2+4+6+8 = 20；输出 20，最后 free 释放。输出：20。",
+    "common_mistake": "把 (i+1)*2 算错或漏掉某个元素；误以为 malloc 分配的内存自动为 0（只有 calloc 清零）。",
+    "score_points": [
+      "a元素为2,4,6,8",
+      "求和s==20",
+      "输出20"
+    ]
+  },
+  {
+    "id": "c_dynamic_memory_004",
+    "subject": "c",
+    "topic": "c-dynamic-memory",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写函数 `int *make_squares(int n)`（约定 n >= 1）：用 malloc 动态分配长度为 n 的 int 数组，令 a[i] = i * i（0<=i<n），返回该指针；若分配失败返回 NULL。再写出 main 中调用、输出元素并释放内存的关键代码。",
+    "answer_steps": "参考代码：\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint *make_squares(int n) {\n    int i;\n    int *a = (int *)malloc((size_t)n * sizeof(int));\n    if (a == NULL) return NULL;\n    for (i = 0; i < n; i++) a[i] = i * i;\n    return a;\n}\n/* main 中 */\nint *arr = make_squares(5);\nif (arr == NULL) return 1;\nfor (int i = 0; i < 5; i++) printf(\"%d \", arr[i]);\nfree(arr);\narr = NULL;\n```\n关键点：malloc 参数为 n * sizeof(int)，检查 NULL，返回指针由调用方 free。",
+    "common_mistake": "malloc 写成 malloc(n) 只分配 n 字节；忘记检查 NULL；调用方忘记 free 或 return 局部数组地址（错误做法）。",
+    "score_points": [
+      "malloc分配n*sizeof(int)",
+      "检查NULL并返回NULL",
+      "循环赋值a[i]=i*i",
+      "返回堆指针",
+      "main调用并输出元素",
+      "调用方free释放（置NULL为佳）"
+    ]
+  },
+  {
+    "id": "c_typedef_enum_union_001",
+    "subject": "c",
+    "topic": "c-typedef-enum-union",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "关于 typedef、enum、union，下列说法正确的是？ A. typedef 会创建一种全新的类型，与原类型不兼容 B. enum 的成员是整型常量，默认从 0 开始依次递增 C. union 的多个成员可以同时独立保存各自的值 D. 用 typedef 定义的别名与 #define 宏的替换语义完全相同",
+    "answer_steps": "typedef 只是已有类型的别名，不是新类型，A 错；enum 成员是整型常量，默认从 0 开始依次加 1，B 对；union 所有成员共享同一块内存，同一时刻只能有效保存一个成员，C 错；typedef 由编译器处理类型别名，而 #define 是预处理文本替换，语义不同，D 错。选 B。",
+    "common_mistake": "认为 typedef 创建了新类型；把 union 当作结构体以为各成员有独立空间；把 typedef 与 #define 混为一谈。",
+    "score_points": [
+      "选B",
+      "说明typedef只是别名",
+      "说明union成员共享内存",
+      "说明typedef与#define不同"
+    ]
+  },
+  {
+    "id": "c_typedef_enum_union_002",
+    "subject": "c",
+    "topic": "c-typedef-enum-union",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "阅读枚举定义：\n```c\nenum Color { RED, GREEN = 5, BLUE };\n```\nRED 的值是 ___，GREEN 的值是 ___，BLUE 的值是 ___。",
+    "answer_steps": "枚举成员默认从 0 开始，RED 未显式赋值，所以 RED = 0；GREEN 显式指定为 5；其后的 BLUE 在 GREEN 基础上加 1，得 BLUE = 6。",
+    "common_mistake": "忽略 RED 默认从 0 开始；或以为 BLUE 仍按序号为 2，忽略 GREEN 的显式赋值会影响后续成员。",
+    "score_points": [
+      "RED==0",
+      "GREEN==5",
+      "BLUE==6"
+    ]
+  },
+  {
+    "id": "c_typedef_enum_union_003",
+    "subject": "c",
+    "topic": "c-typedef-enum-union",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\ntypedef struct { int x; int y; } Point;\nint main(void) {\n    Point p = {3, 4};\n    Point *q = &p;\n    printf(\"%d,%d\", p.x, q->y);\n    return 0;\n}\n```",
+    "answer_steps": "typedef 给匿名结构体起名为 Point，之后可直接用 Point 定义变量，不必写 struct。Point p = {3, 4}; 按成员顺序初始化 x=3、y=4；q 指向 p；p.x 得 3，q->y 得 4。输出：3,4。",
+    "common_mistake": "以为 typedef 后还需要写 struct Point；或对结构体指针 q 使用 q.y 而不是 q->y。",
+    "score_points": [
+      "typedef后可直接用Point",
+      "p.x==3",
+      "q->y==4",
+      "输出3,4"
+    ]
+  },
+  {
+    "id": "c_bitwise_001",
+    "subject": "c",
+    "topic": "c-bitwise-operators",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 6, b = 3;\n    printf(\"%d,%d,%d\", a & b, a | b, a ^ b);\n    return 0;\n}\n```",
+    "answer_steps": "转成二进制：a=6 即 110，b=3 即 011。按位与 &: 110 & 011 = 010 = 2；按位或 |: 110 | 011 = 111 = 7；按位异或 ^: 110 ^ 011 = 101 = 5。输出：2,7,5。",
+    "common_mistake": "把 & 当作逻辑与 &&（得到 1）；或异或 ^ 写成同或，算错位。",
+    "score_points": [
+      "6&3==2",
+      "6|3==7",
+      "6^3==5",
+      "输出2,7,5"
+    ]
+  },
+  {
+    "id": "c_bitwise_002",
+    "subject": "c",
+    "topic": "c-bitwise-operators",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "在补码平台下，能正确判断非负整型变量 x 为奇数的表达式是？ A. x & 1  B. x | 1  C. x ^ 1  D. ~x",
+    "answer_steps": "在补码表示下，非负整数的最低二进制位为 1 当且仅当它是奇数。x & 1 取 x 的最低位，奇数得 1（真）、偶数得 0（假），A 正确。x | 1 会把最低位置 1，结果恒为奇数不为判断；x ^ 1 翻转最低位，结果与奇偶判断无关；~x 按位取反，不用于判断奇偶。选 A。",
+    "common_mistake": "把按位与 & 和逻辑与 && 混淆；或误用 | 1 把最低位置 1 当作判断。",
+    "score_points": [
+      "判断奇数看最低位",
+      "x&1奇数得1偶数得0",
+      "选A"
+    ]
+  },
+  {
+    "id": "c_bitwise_003",
+    "subject": "c",
+    "topic": "c-bitwise-operators",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "设整型常量按二进制位运算：5 & 3 = ___，5 | 3 = ___，5 ^ 3 = ___。",
+    "answer_steps": "5 = 101，3 = 011（二进制）。按位与：101 & 011 = 001 = 1；按位或：101 | 011 = 111 = 7；按位异或：101 ^ 011 = 110 = 6。",
+    "common_mistake": "把 5 & 3 当作逻辑与 && 得到 1 虽然是巧合但原理不懂；或把 | 与 ^ 的结果算反。",
+    "score_points": [
+      "5&3==1",
+      "5|3==7",
+      "5^3==6"
+    ]
+  },
+  {
+    "id": "c_storage_001",
+    "subject": "c",
+    "topic": "c-storage-class",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列关于 static 局部变量的说法，正确的是？ A. 每次进入函数都重新初始化为初值 B. 作用域限于所在函数/块，但生命周期贯穿程序运行 C. 其他文件可直接通过 extern 访问它 D. 函数返回后其值被销毁",
+    "answer_steps": "static 局部变量在程序开始时初始化一次，之后不再重新初始化（A 错）；它只能在定义它的函数/块内按名字访问，作用域限于该块（C 错）；但存储期是静态的，函数返回后值仍保留，直到程序结束（B 对、D 错）。选 B。",
+    "common_mistake": "把 static 局部变量当成每次调用重新创建的自动变量，或误以为它的作用域扩展到整个文件。",
+    "score_points": [
+      "指出static只初始化一次",
+      "作用域限于所在块",
+      "生命周期贯穿程序",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_storage_002",
+    "subject": "c",
+    "topic": "c-storage-class",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint count(void) {\n    static int c;\n    c++;\n    return c;\n}\nint main(void) {\n    int i, sum = 0;\n    for (i = 0; i < 4; i++)\n        sum += count();\n    printf(\"%d,%d\", sum, count());\n    return 0;\n}\n```",
+    "answer_steps": "static 局部变量 c 未显式初始化，作为静态存储期变量自动初始化为 0。四次循环调用 count() 依次返回 1、2、3、4，sum = 1+2+3+4 = 10。随后 printf 再次调用 count()，c 从 4 增到 5，返回 5。输出：10,5。",
+    "common_mistake": "以为 c 每次调用都重新初始化为 0，算出 sum=4；或漏看最后一次 count() 调用。",
+    "score_points": [
+      "static变量默认初始化为0",
+      "循环返回1,2,3,4得sum=10",
+      "最后返回5",
+      "输出10,5"
+    ]
+  },
+  {
+    "id": "c_storage_003",
+    "subject": "c",
+    "topic": "c-storage-class",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "阅读代码，填写输出：\n```c\n#include <stdio.h>\nint x = 3;\nvoid f(void) {\n    int x = 5;\n    { int x = 7; printf(\"%d \", x); }\n    printf(\"%d \", x);\n}\nint main(void) {\n    int x = 1;\n    f();\n    printf(\"%d\", x);\n    return 0;\n}\n```\n输出为 ___。",
+    "answer_steps": "块作用域就近遮蔽：f() 内层大括号的局部 x=7 先输出 7；离开内层块后访问 f() 的局部 x=5，输出 5；回到 main 输出局部 x=1（全局 x=3 被 main 局部 x 遮蔽）。输出为 7 5 1。",
+    "common_mistake": "认为每一层都访问全局变量 x=3，或混淆同名局部变量的作用域范围。",
+    "score_points": [
+      "内层输出7",
+      "f函数外层输出5",
+      "main输出1",
+      "结果7 5 1"
+    ]
+  },
+  {
+    "id": "c_storage_004",
+    "subject": "c",
+    "topic": "c-storage-class",
+    "frequency": "high",
+    "type": "short_answer",
+    "stem": "简述 auto、register、static、extern 四种存储类别的含义与适用场景，并说明为什么不能对 register 变量使用 & 取地址。",
+    "answer_steps": "auto：局部变量的默认存储类别，自动存储期，进入块创建、离开块销毁；register：建议编译器把局部变量放入寄存器以提升访问速度，仍是自动存储期；static：静态存储期，局部 static 只初始化一次并保持值，全局 static 限定本文件可见；extern：声明外部链接的对象或函数，用于引用其他文件中的定义。register 仅向编译器建议放入寄存器；按 C 标准，对 register 对象使用 & 取地址属于约束违规（通常编译报错），因为寄存器不是可按地址访问的内存对象。",
+    "common_mistake": "把 static 与 extern 混为一谈；认为 register 变量一定存放在寄存器中；忘记 auto 是局部变量的默认类别。",
+    "score_points": [
+      "auto为默认局部自动存储期",
+      "register建议放寄存器",
+      "static只初始化一次/保持值",
+      "extern引用外部定义",
+      "register变量不能取地址的原因"
+    ]
+  },
+  {
+    "id": "c_ptr_adv_001",
+    "subject": "c",
+    "topic": "c-pointer-advanced",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "下列声明中，`p` 是指针数组（元素类型为 int*）的是？ A. `int (*p)[4];` B. `int *p[4];` C. `int **p;` D. `int (*p)(int);`",
+    "answer_steps": "[ ] 的优先级高于 *，因此 `int *p[4];` 先结合为 p[4]，表示含 4 个 int* 元素的数组（B 正确）。`int (*p)[4];` 中括号使 * 先结合，表示指向含 4 个 int 的数组的指针（数组指针，A 错）；`int **p;` 是二级指针（C 错）；`int (*p)(int);` 是函数指针（D 错）。选 B。",
+    "common_mistake": "忽略括号改变结合顺序，把 `int (*p)[4]` 也当成指针数组；或把二级指针当成指针数组。",
+    "score_points": [
+      "区分[]与*优先级",
+      "int *p[4]为指针数组",
+      "排除数组指针与函数指针",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_ptr_adv_002",
+    "subject": "c",
+    "topic": "c-pointer-advanced",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 10, b = 20;\n    int *arr[2] = {&a, &b};\n    int **pp = arr;\n    **pp += 5;\n    *(*(pp + 1)) -= 3;\n    printf(\"%d,%d\", a, b);\n    return 0;\n}\n```",
+    "answer_steps": "arr 是指针数组，arr[0]=&a、arr[1]=&b；数组名 arr 退化为指向首元素的指针，类型为 int**，故 pp 指向 arr[0]。**pp 即 *arr[0] 即 a，a = 10 + 5 = 15；pp + 1 指向 arr[1]，*(*(pp + 1)) 即 *arr[1] 即 b，b = 20 - 3 = 17。输出：15,17。",
+    "common_mistake": "对二级指针只解引用一次，把 *pp 当作 int；或误以为 pp+1 按 int 大小步进。",
+    "score_points": [
+      "识别arr为int*数组",
+      "**pp访问a并得15",
+      "*(*(pp+1))访问b并得17",
+      "输出15,17"
+    ]
+  },
+  {
+    "id": "c_ptr_adv_003",
+    "subject": "c",
+    "topic": "c-pointer-advanced",
+    "frequency": "medium",
+    "type": "debug",
+    "stem": "下面函数想为调用方的指针分配内存并赋值为 7，但调用后 ptr 仍为 NULL。找出问题并修正。\n```c\nvoid create(int *p) {\n    p = (int *)malloc(sizeof(int));\n    *p = 7;\n}\nint main(void) {\n    int *ptr = NULL;\n    create(ptr);\n    return 0;\n}\n```",
+    "answer_steps": "问题有两处：形参应是指针的地址（int **p），调用时应传 &ptr；否则 p 只是 ptr 的副本，函数内重新赋值不影响 main 中的 ptr，ptr 仍为 NULL。另外应检查 malloc 是否返回 NULL。修正：\n```c\nvoid create(int **p) {\n    *p = (int *)malloc(sizeof(int));\n    if (*p != NULL) **p = 7;\n}\nint main(void) {\n    int *ptr = NULL;\n    create(&ptr);\n    return 0;\n}\n```\n（需包含 stdlib.h，调用方在使用后 free(ptr)。）",
+    "common_mistake": "以为在函数内给指针形参赋新地址就会改变调用方的指针；或使用二级指针时漏写一层解引用。",
+    "score_points": [
+      "指出形参应为int **p",
+      "调用应传&ptr",
+      "修正**p=7",
+      "检查malloc返回值"
+    ]
+  },
+  {
+    "id": "c_ptr_adv_004",
+    "subject": "c",
+    "topic": "c-pointer-advanced",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写程序片段：定义 `int add(int a, int b)` 与 `int mul(int a, int b)`，用函数指针数组 `int (*ops[2])(int, int) = {add, mul};` 依次调用并输出 `add(3, 4)` 与 `mul(3, 4)` 的结果（用空格分隔）。",
+    "answer_steps": "参考代码：\n```c\n#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint main(void) {\n    int (*ops[2])(int, int) = {add, mul};\n    int i;\n    for (i = 0; i < 2; i++)\n        printf(\"%d \", ops[i](3, 4));\n    return 0;\n}\n```\n输出 `7 12`（printf(\"%d \") 末尾带一个空格，通常作答写 7 与 12 即可）。关键点：函数名可赋给匹配类型的函数指针；ops[i](3, 4) 等价于 (*ops[i])(3, 4)。",
+    "common_mistake": "把函数指针数组写成 `int *ops[2](int, int)`；或把数组指针当函数指针调用；忘记函数指针声明的括号。",
+    "score_points": [
+      "正确定义add与mul",
+      "正确声明函数指针数组",
+      "用函数指针数组依次调用两个函数",
+      "输出7与12（空格分隔）"
+    ]
+  },
+  {
+    "id": "c_str_input_001",
+    "subject": "c",
+    "topic": "c-string-input",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "执行 `char ch; scanf(\"%c\", &ch);` 前输入缓冲区中有一个换行符 '\\n'，则 ch 得到的是？ A. 跳过换行符读下一个可见字符 B. '\\n' C. 空格 D. EOF",
+    "answer_steps": "scanf 的 %c 不会跳过前导空白字符，它直接读取输入缓冲区中的下一个字符。此刻下一个字符就是残留的换行符，因此 ch 得到 '\\n'（B 正确）。若想跳过空白再读，可写成 `scanf(\" %c\", &ch)`（格式串前加空格）。选 B。",
+    "common_mistake": "误以为 %c 会自动跳过空白；在连续读数字后紧接读字符时没有处理残留的换行符。",
+    "score_points": [
+      "%c不跳过空白",
+      "读到残留换行符'\\n'",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_str_input_002",
+    "subject": "c",
+    "topic": "c-string-input",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "输入为 `  abc   42`（abc 前有两个空格，abc 与 42 之间有多个空格），写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    char s[10];\n    int n;\n    scanf(\"%s\", s);\n    scanf(\"%d\", &n);\n    printf(\"[%s]%d\", s, n);\n    return 0;\n}\n```",
+    "answer_steps": "scanf(\"%s\", s) 跳过前导空白（两个空格），读到非空白字符 abc，遇到空格停止，s 为 \"abc\"；接着 scanf(\"%d\", &n) 跳过剩余空白（多个空格），读入 42。输出：[abc]42。",
+    "common_mistake": "以为 %s 会把空格一起读入，或以为第二个 scanf 会因空格而失败（%d 会自动跳过前导空白）。",
+    "score_points": [
+      "%s跳过前导空白并读到abc",
+      "%d跳过空白读入42",
+      "输出[abc]42"
+    ]
+  },
+  {
+    "id": "c_str_input_003",
+    "subject": "c",
+    "topic": "c-string-input",
+    "frequency": "medium",
+    "type": "short_answer",
+    "stem": "（1）简述 `gets(buf)`、`fgets(buf, n, stdin)` 与 `scanf(\"%s\", buf)` 在读入内容、安全性与标准地位上的主要区别；若输入的是一行含空格的文本，应选哪个？（2）设 buf 足够大，写出 `sprintf(buf, \"%d-%s\", 7, \"ok\")` 后 buf 的内容，并说明 `sscanf` 的用途。",
+    "answer_steps": "（1）gets(buf) 一直读到换行符并丢弃换行符、补 '\\0'，不检查缓冲区长度，容易越界，且已从 C11 标准中移除；fgets(buf, n, stdin) 最多读 n-1 个字符，若读到换行符则保留在 buf 中，并以 '\\0' 结尾，能限制长度、更安全；scanf(\"%s\", buf) 跳过前导空白，读到下一个空白字符为止，不能读入空格，且同样不限制长度。读取含空格的一整行应使用 fgets，必要时去掉末尾的 '\\n'。（2）sprintf 把格式化内容写入字符串 buf，buf 内容为 \"7-ok\"；sscanf 从字符串中按格式解析数据，用法与 scanf 对应。",
+    "common_mistake": "认为 gets 安全或仍属标准函数；以为 scanf(\"%s\") 能读入整行空格；忘记 fgets 会保留换行符。",
+    "score_points": [
+      "gets不检查长度且已移除",
+      "fgets限制长度且保留换行符",
+      "scanf%s遇空白停止",
+      "含空格行选fgets",
+      "sprintf结果7-ok",
+      "sscanf从字符串解析"
+    ]
+  },
+  {
+    "id": "c_struct_adv_001",
+    "subject": "c",
+    "topic": "c-struct-advanced",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "在常见 64 位平台（int 4 字节、指针 8 字节，成员按其大小对齐）下，`struct Node { char tag; int value; struct Node *next; };` 的 sizeof(struct Node) 最可能为？ A. 9 B. 12 C. 16 D. 24",
+    "answer_steps": "tag 占偏移 0 的 1 字节，之后填充 3 字节使 int value 对齐到偏移 4；value 占偏移 4~7；next 是指针需 8 字节对齐，放偏移 8~15；总大小 16 字节，恰好是最大对齐值 8 的整数倍。选 C。",
+    "common_mistake": "把成员大小直接相加 1+4+8=13 或误算为 9/12，忽略填充字节与指针对齐。",
+    "score_points": [
+      "tag后填充3字节",
+      "value偏移4~7",
+      "next偏移8~15",
+      "总大小16，选C"
+    ]
+  },
+  {
+    "id": "c_struct_adv_002",
+    "subject": "c",
+    "topic": "c-struct-advanced",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nstruct Date { int y, m, d; };\nstruct Student { char name[8]; struct Date birth; int score; };\nint main(void) {\n    struct Student s = {\"Lin\", {2006, 9, 1}, 88};\n    struct Student *p = &s;\n    p->birth.y += 1;\n    printf(\"%s %d %d\", s.name, s.birth.y, p->score);\n    return 0;\n}\n```",
+    "answer_steps": "p 指向 s；p->birth.y 访问嵌套结构体成员并加 1，把出生年份从 2006 改为 2007，改的是 s 本身的成员。s.name 为 \"Lin\"，s.birth.y 为 2007，p->score 为 88。输出：Lin 2007 88。",
+    "common_mistake": "嵌套结构体访问少写一级成员名（如 p->y）；或误以为通过指针修改不会影响 s。",
+    "score_points": [
+      "正确初始化嵌套结构体",
+      "p->birth.y自增为2007",
+      "输出Lin 2007 88"
+    ]
+  },
+  {
+    "id": "c_struct_adv_003",
+    "subject": "c",
+    "topic": "c-struct-advanced",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "下面链表节点定义与遍历代码的输出为 ___。\n```c\n#include <stdio.h>\nstruct Node { int val; struct Node *next; };\nint main(void) {\n    struct Node c = {3, NULL}, b = {2, &c}, a = {1, &b};\n    struct Node *p = &a;\n    int sum = 0;\n    while (p != NULL) {\n        sum += p->val;\n        p = p->next;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}\n```",
+    "answer_steps": "a->b->c 三个节点依次连接，尾节点 c 的 next 为 NULL。p 从 &a 开始，循环累加 1、2、3 后沿 next 到 NULL 停止。sum = 1+2+3 = 6。输出：6。",
+    "common_mistake": "遍历时漏看尾节点或误把 NULL 的 val 当成 0 继续循环；或先移动指针再取值导致漏掉首节点。",
+    "score_points": [
+      "识别链表a->b->c",
+      "累加1+2+3",
+      "输出6"
+    ]
+  },
+  {
+    "id": "c_file_io_004",
+    "subject": "c",
+    "topic": "c-file-io",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果（假设 data.txt 可正常创建与读写）：\n```c\n#include <stdio.h>\nint main(void) {\n    FILE *fp = fopen(\"data.txt\", \"w\");\n    if (fp == NULL) return 1;\n    fputs(\"12\\n34\\n\", fp);\n    fclose(fp);\n    fp = fopen(\"data.txt\", \"r\");\n    if (fp == NULL) return 1;\n    int x, sum = 0;\n    while (fscanf(fp, \"%d\", &x) == 1)\n        sum += x;\n    fclose(fp);\n    printf(\"%d\", sum);\n    return 0;\n}\n```",
+    "answer_steps": "先以 \"w\" 模式写入两行文本 \"12\\n34\\n\" 并关闭；再以 \"r\" 模式打开。while 循环以 fscanf 返回值是否等于 1 判断是否成功读入整数：第一次读 12，第二次读 34，第三次遇到文件末尾返回 EOF 结束循环。sum = 12 + 34 = 46。输出：46。",
+    "common_mistake": "把 while 条件写成 !feof(fp) 导致末次数据重复处理；或忘记 fclose 后再重新以读模式打开。",
+    "score_points": [
+      "fputs写入两行整数",
+      "fscanf返回1时累加",
+      "12+34=46",
+      "输出46"
+    ]
+  },
+  {
+    "id": "c_file_io_005",
+    "subject": "c",
+    "topic": "c-file-io",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "以二进制模式打开内容为两行 `abc` 和 `de` 的文件（两行之间有一个换行符 `'\\n'`，文件末尾没有其他字符），执行下列代码，则 n = ___，cnt = ___。\n```c\nFILE *fp = fopen(\"t.bin\", \"rb\");\nif (fp == NULL) return 1;\nfseek(fp, 0, SEEK_END);\nlong n = ftell(fp);\nrewind(fp);\nint ch, cnt = 0;\nwhile ((ch = fgetc(fp)) != EOF)\n    cnt++;\nfclose(fp);\n```",
+    "answer_steps": "fseek(fp, 0, SEEK_END) 把位置指示器移到文件末尾，ftell 返回当前字节偏移，即文件长度 6，所以 n = 6；rewind(fp) 回到文件开头，fgetc 逐字节读取 6 个字节后返回 EOF，循环体执行 6 次，cnt = 6。",
+    "common_mistake": "混淆 SEEK_END 与 SEEK_SET；把换行符漏算（abc、换行、de 共 6 字节）；或用 feof 控制循环导致多计一次。",
+    "score_points": [
+      "SEEK_END配合ftell得长度6",
+      "rewind回到开头",
+      "fgetc读到EOF停止",
+      "cnt=6"
+    ]
+  },
+  {
+    "id": "c_bitwise_004",
+    "subject": "c",
+    "topic": "c-bitwise-operators",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    unsigned int x = 0x5A;\n    x = (x << 2) | (x >> 6);\n    printf(\"%u %u\", x, x & 0x0F);\n    return 0;\n}\n```",
+    "answer_steps": "x = 0x5A = 90。x << 2 = 0x168（360），x >> 6 = 0x1（1），按位或得 0x169 = 361；x & 0x0F 取低 4 位，0x169 的低 4 位为 9。x 是无符号数，左移与右移均为良定义。输出：361 9。",
+    "common_mistake": "把左移 2 位当成乘 2；或把右移结果丢掉只算 x<<2；忽略 x 已经被赋值为新值。",
+    "score_points": [
+      "x=90",
+      "x<<2=360、x>>6=1",
+      "按位或得361",
+      "x&0x0F得9",
+      "输出361 9"
+    ]
+  },
+  {
+    "id": "c_bitwise_005",
+    "subject": "c",
+    "topic": "c-bitwise-operators",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "执行下列代码，输出为 ___。\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 0x3C;\n    int b = ~a & 0xFF;\n    printf(\"%d %d\", b, (a >> 2) & 0x07);\n    return 0;\n}\n```",
+    "answer_steps": "a = 0x3C = 60，二进制 0011 1100。~a 按位取反后与 0xFF 相与，只保留低 8 位：~0x3C 的低 8 位为 1100 0011 = 0xC3 = 195，所以 b = 195。a >> 2 = 0x0F = 15，再与 0x07 相与保留低 3 位得 7。输出：195 7。",
+    "common_mistake": "直接输出 ~a（得到负数 -61）而不是与 0xFF 做掩码；或把 ~a & 0xFF 的优先级算错。",
+    "score_points": [
+      "~0x3C低8位为0xC3",
+      "&0xFF得195",
+      "a>>2得15",
+      "&0x07得7",
+      "输出195 7"
+    ]
+  },
+  {
+    "id": "c_preproc_004",
+    "subject": "c",
+    "topic": "c-preprocessor-macro",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "未定义宏 DEBUG 时，下列程序输出什么？\n```c\n#include <stdio.h>\nint main(void) {\n#ifdef DEBUG\n    printf(\"debug\");\n#else\n    printf(\"release\");\n#endif\n    return 0;\n}\n```\nA. debug B. release C. 编译错误 D. 无输出",
+    "answer_steps": "#ifdef DEBUG 判断宏 DEBUG 是否已定义；未定义时条件为假，预处理阶段只保留 #else 与 #endif 之间的语句 printf(\"release\");，因此输出 release。若把 #ifdef 改成 #ifndef DEBUG，未定义时则输出 debug。选 B。",
+    "common_mistake": "把 #ifdef 与 #ifndef 的条件弄反；或以为未定义的分支仍会参与编译导致错误。",
+    "score_points": [
+      "#ifdef判断宏是否定义",
+      "未定义走#else分支",
+      "输出release",
+      "选B"
+    ]
+  },
+  {
+    "id": "c_array_algo_005",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```c\n#include <stdio.h>\nint main(void) {\n    int a[5] = {5, 2, 4, 1, 3};\n    int i, j, min, t;\n    for (i = 0; i < 4; i++) {\n        min = i;\n        for (j = i + 1; j < 5; j++)\n            if (a[j] < a[min]) min = j;\n        if (min != i) {\n            t = a[i];\n            a[i] = a[min];\n            a[min] = t;\n        }\n    }\n    for (i = 0; i < 5; i++)\n        printf(\"%d\", a[i]);\n    return 0;\n}\n```",
+    "answer_steps": "这是选择排序（升序）：每轮 i 在 a[i..4] 中找出最小元素下标 min，与 a[i] 交换。过程：i=0 选出 1，数组变 {1,2,4,5,3}；i=1 选出 2 不交换；i=2 选出 3，变 {1,2,3,5,4}；i=3 选出 4，变 {1,2,3,4,5}。最终输出：12345。",
+    "common_mistake": "把选择排序与冒泡排序的交换时机混淆；或固定 min=0 而不是每轮 min=i。",
+    "score_points": [
+      "识别选择排序",
+      "每轮选出最小元素交换",
+      "最终升序排列",
+      "输出12345"
+    ]
+  },
+  {
+    "id": "c_array_algo_006",
+    "subject": "c",
+    "topic": "c-array-algorithms",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "对有序数组 `{1, 3, 5, 7, 9, 11}` 执行下列二分查找，循环结束后 mid = ___，比较次数 cnt = ___。\n```c\nint a[6] = {1, 3, 5, 7, 9, 11};\nint low = 0, high = 5, key = 9, mid, cnt = 0;\nwhile (low <= high) {\n    mid = (low + high) / 2;\n    cnt++;\n    if (a[mid] == key) break;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\n```",
+    "answer_steps": "第一次循环：low=0、high=5，mid=(0+5)/2=2，a[2]=5 < 9，令 low=mid+1=3，cnt=1。第二次循环：low=3、high=5，mid=(3+5)/2=4，a[4]=9 等于 key，cnt=2，break。所以 mid=4，cnt=2。",
+    "common_mistake": "把 mid 加成 (low+high+1)/2 导致第一次定位不同；或比较次数漏算命中那次；更新边界写成 low=mid 导致死循环。",
+    "score_points": [
+      "第一次mid=2，a[2]=5<9",
+      "low更新为3",
+      "第二次mid=4命中",
+      "比较2次",
+      "mid=4，cnt=2"
+    ]
+  },
+  {
+    "id": "c_str_lib_005",
+    "subject": "c",
+    "topic": "c-string-library",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "已知 `char s[] = \"hello world\";`（已包含 `<string.h>`），下列表达式的说法正确的是？ A. `strchr(s, 'o')` 返回指向第一个 'o' 的指针，即 s+4 B. `strstr(s, \"world\")` 返回整数 1 C. 当源字符串长度不少于 n 时，`strncpy(dst, src, n)` 会自动在 dst 末尾补 '\\0' D. `strlen(s)` 返回 12",
+    "answer_steps": "\"hello world\" 中第一个 'o' 在下标 4，strchr 返回指向该字符的指针 s+4，A 正确；strstr 返回子串首次出现位置的指针（指向 \"world\"）而非整数 1，B 错；strncpy 最多复制 n 个字符，源串不足 n 时用 '\\0' 补齐，源串长度 >= n 时不会自动补 '\\0'，C 错；strlen(\"hello world\") 为 11（空格也是一个字符），D 错。选 A。",
+    "common_mistake": "把 strstr 的返回值当作位置下标或布尔值；误以为 strncpy 总是补 '\\0'；漏算 hello 与 world 之间的空格导致 strlen 算错。",
+    "score_points": [
+      "strchr返回首字符指针s+4",
+      "strstr返回指针不是整数",
+      "strncpy源长>=n时不补'\\0'（短源串才补齐）",
+      "strlen为11",
+      "选A"
+    ]
+  }
+]

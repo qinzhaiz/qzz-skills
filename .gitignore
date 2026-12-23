@@ -1,0 +1,34 @@
+# Research & local drafts
+research/
+docs/research/
+
+# Raw copyrighted materials (keep out of public repo)
+raw/
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+
+# Local agent/test working dirs
+.claude/
+
+# Build, eval & packaging outputs
+dist/
+*.zip
+tmp/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

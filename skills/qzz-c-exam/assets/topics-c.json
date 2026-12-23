@@ -1,0 +1,594 @@
+[
+  {
+    "topic_id": "c-identifiers-constants",
+    "subject": "c",
+    "name": "标识符、关键字与常量",
+    "frequency": "medium",
+    "core_rules": [
+      "标识符只能由字母、数字、下划线组成，且不能以数字开头，不能是 C 关键字",
+      "整型常量可用十进制、八进制（0 开头）、十六进制（0x 开头）书写；字符常量用单引号，字符串字面量用双引号",
+      "转义字符如 '\\n'、'\\0'、'\\101'（八进制）、'\\x41'（十六进制）各代表一个字符；字符编码通常按常见 ASCII 平台理解"
+    ],
+    "classic_traps": [
+      "把连字符 '-'、$ 等非法字符当成合法标识符字符",
+      "把 'a'（字符常量）与 \"a\"（字符串，实际占 2 字节含 '\\0'）混为一谈",
+      "把 0 开头的数当作十进制，如 018、09 不是合法八进制常量"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "true_false",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-data-types",
+    "subject": "c",
+    "name": "基本数据类型与补码范围",
+    "frequency": "high",
+    "core_rules": [
+      "signed char/short/int/long（或明确 char 为有符号的平台上）的有符号范围由位数决定：常见补码平台下 n 位有符号范围为 -2^(n-1) 到 2^(n-1)-1",
+      "无符号转换按模 2^n 回绕；超出范围的值赋给有符号整数属于实现定义（常见补码平台表现为截断）；有符号整数运算溢出是未定义行为",
+      "unsigned 类型的范围是 0 到 2^n - 1；混用 unsigned 与 signed 时可能发生隐式类型转换（如 int 转换为 unsigned int）"
+    ],
+    "classic_traps": [
+      "把 8 位有符号最小值记成 -127 而不是 -128",
+      "以为 char 一定是 0~255，忽略 char 是否有符号由实现决定",
+      "把 0x123FFF 这类超范围常量赋给 char 时，误以为标准保证按数值截断：赋给 unsigned char 按模 256 得 255，赋给 signed char 属实现定义（常见补码平台得 -1）"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "blank_fill",
+      "code_trace",
+      "multi_choice"
+    ]
+  },
+  {
+    "topic_id": "c-type-conversion",
+    "subject": "c",
+    "name": "类型转换与整数除法",
+    "frequency": "high",
+    "core_rules": [
+      "两个 int 相除执行整数除法，向零截断，如 5/2 == 2、-5/2 == -2",
+      "只要有一个操作数为浮点类型，另一个会被提升为浮点，如 1.0*3/2 == 1.5",
+      "强制类型转换只作用于紧邻操作数、不改变表达式分组：如 (double)j/k 先把 j 转为 double 再做浮点除法，而 (double)(j/k) 先做整数除法再转换"
+    ],
+    "classic_traps": [
+      "把 5/2 算成 2.5，或在 printf 中用 %f 输出 int 表达式",
+      "误以为 (float)j/k 与 (float)(j/k) 相同，后者先做整数除法再转换",
+      "把 int 与 float 混算后忘记结果精度/类型"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "single_choice",
+      "blank_fill",
+      "short_answer"
+    ]
+  },
+  {
+    "topic_id": "c-operators",
+    "subject": "c",
+    "name": "运算符优先级、自增与短路求值",
+    "frequency": "high",
+    "core_rules": [
+      "优先级从高到低：算术 > 移位 > 关系 > 相等 > 位与 & > 位异或 ^ > 位或 | > 逻辑 && > 逻辑 || > 条件 ?: > 赋值；&& 与 || 低于关系运算符，容易把 a<b<c 误解为区间判断",
+      "&& 和 || 会短路：左操作数已决定结果时，右操作数不求值",
+      "i++ 表达式值是旧值后自增，++i 是先自增再取值；赋值表达式 a = b 的值是经左操作数类型转换后的 b"
+    ],
+    "classic_traps": [
+      "忽略 && 短路导致右侧 ++b 未执行",
+      "把 j>3<k 当成 (j>3)&&(3<k)，或误判链式比较",
+      "在条件中写 if (a = b) 把比较写成赋值，或把 & 与 && 混用",
+      "对同一变量在一条表达式中进行未排序的多次自增（如 i++ + i++，未定义行为）；经逗号、&&、|| 等排序的写法则合法"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "single_choice"
+    ]
+  },
+  {
+    "topic_id": "c-io-format",
+    "subject": "c",
+    "name": "scanf/printf 格式串与字符输入输出",
+    "frequency": "high",
+    "core_rules": [
+      "scanf 读普通变量要带 &（数组名/字符串名除外），%d/%f/%lf/%c/%s 必须与变量类型匹配；scanf 中 %f 对应 float*、%lf 对应 double*",
+      "printf 中 %d 输出 int，%f 的实参为 double（float 会经默认实参提升为 double），%.2f 控制小数位，%% 输出百分号本身",
+      "格式串中的非空白普通字符（如逗号）必须原样匹配；格式串中的空白是空白指令，匹配输入中任意数量（含 0 个）的空白；%c 不会跳过前导空白，而 %s 会跳过前导空白"
+    ],
+    "classic_traps": [
+      "scanf(\"%d,%d\", &a, &b) 时用户输入空格分隔导致第二个数读取失败",
+      "double 变量用 %f 读入而不是 %lf",
+      "在 scanf 中对 int 变量漏写 &，或在 printf 里对 double 误用 %d"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "debug",
+      "single_choice"
+    ]
+  },
+  {
+    "topic_id": "c-branch-switch",
+    "subject": "c",
+    "name": "分支结构与 switch 穿透",
+    "frequency": "high",
+    "core_rules": [
+      "if/else 依据条件表达式是否为 0 判断真值，非 0 即真",
+      "switch 的 case 只是入口标记，执行后会继续向下穿透，直到遇到 break 或 switch 结束",
+      "switch 括号内表达式必须是整数类型（char/int/enum 等），case 后必须是整型常量表达式"
+    ],
+    "classic_traps": [
+      "以为执行完匹配的 case 会自动跳出，忽略漏写 break 导致的穿透",
+      "case 后写变量或范围、或对浮点表达式用 switch",
+      "把 else 与错误的 if 配对（悬挂 else），或把 else if 写成独立 if"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "single_choice",
+      "debug",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-loops",
+    "subject": "c",
+    "name": "循环结构与 break/continue",
+    "frequency": "high",
+    "core_rules": [
+      "for(初始化; 条件; 调整) 的调整表达式在每次循环体之后执行；条件为 0 时结束",
+      "while 先判条件后执行；do-while 至少执行一次，并把分号放在 while(条件) 之后",
+      "break 结束其所在的最内层循环（或 switch）；continue 跳过本层本轮剩余语句进入下一次迭代，for 循环仍会执行调整表达式"
+    ],
+    "classic_traps": [
+      "把循环条件写成 while(a=5) 常量赋值，误以为是比较",
+      "continue 放在计数语句之前导致计数器不更新或死循环",
+      "do-while 漏写末尾分号，或误判 break 后的执行次数"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template",
+      "debug"
+    ]
+  },
+  {
+    "topic_id": "c-loop-trace",
+    "subject": "c",
+    "name": "嵌套循环与变量追踪",
+    "frequency": "high",
+    "core_rules": [
+      "常见嵌套 for 循环中，内层初始化子句在外层每轮迭代都会执行，内层完整跑完再进入外层下一轮",
+      "循环变量、累加器、计数器应在每轮迭代开始时记录当前值，再执行循环体",
+      "循环内的 if/continue/break 会改变实际执行次数，不能只看循环头估算"
+    ],
+    "classic_traps": [
+      "只算总次数而不追踪每轮中间变量，导致输出值算错",
+      "忘记内层循环变量在每轮外层循环中被重新赋值",
+      "把内层 break 当作能跳出整个嵌套循环（实际只跳出 break 所在的那一层循环）"
+    ],
+    "recommended_types": [
+      "blank_fill",
+      "code_trace",
+      "debug"
+    ]
+  },
+  {
+    "topic_id": "c-array-basics",
+    "subject": "c",
+    "name": "一维数组与下标边界",
+    "frequency": "high",
+    "core_rules": [
+      "int a[n]; 的合法下标是 0 到 n-1，访问 a[n] 是越界",
+      "数组名在大多数表达式中退化为指向首元素的指针，但 sizeof(a) 返回整个数组字节数、&a 类型是数组指针",
+      "带花括号的部分初始化（如 int a[5]={1,2};）中未显式给出的元素自动为 0；完全未初始化的局部数组元素值不确定；字符数组用字符串初始化时，若数组空间足够会自动补 '\\0'（如 char s[3]=\"abc\"; 无空间则不含结束符）"
+    ],
+    "classic_traps": [
+      "把 a[5] 当作长度为 5 的数组最后一个元素",
+      "在函数形参 int a[] 上求 sizeof(a)，误以为是整个数组大小",
+      "循环条件写 i<=n 导致越界，或访问未初始化的数组元素"
+    ],
+    "recommended_types": [
+      "true_false",
+      "code_trace",
+      "blank_fill",
+      "single_choice"
+    ]
+  },
+  {
+    "topic_id": "c-array-algorithms",
+    "subject": "c",
+    "name": "数组排序、查找与极值",
+    "frequency": "high",
+    "core_rules": [
+      "求最值时应先假设首元素为最值，再把最值初值的下标/数值记录正确",
+      "冒泡排序相邻比较交换，每轮把当前最大值冒到末尾；选择排序每轮选出最小值放到前面",
+      "二分查找要求数组有序，循环条件与中点更新（low=mid+1/high=mid-1）决定能否正确结束"
+    ],
+    "classic_traps": [
+      "最值初值取 0，导致全负数数组中求出的最大值错误",
+      "交换时忘记用临时变量，或循环边界多比较/少比较一轮",
+      "二分查找用 low<=high 但中点更新写成 low=mid 导致死循环"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template",
+      "debug",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-2d-array",
+    "subject": "c",
+    "name": "二维数组与矩阵",
+    "frequency": "medium",
+    "core_rules": [
+      "二维数组 a[m][n] 按行存储，下标范围分别 0~m-1 与 0~n-1，a[i] 可看作第 i 行首地址",
+      "矩阵遍历用双层循环；转置/行列互换时下标对应为 a[i][j] 与 a[j][i]",
+      "二维数组作为函数参数需指定列数，如 void f(int a[][4], int m)"
+    ],
+    "classic_traps": [
+      "行列下标写反，或把 a[i][j] 与 a[j][i] 混淆导致转置错位",
+      "认为 a[i] 是单个元素而不是一行",
+      "函数形参漏写第二维大小或写成 int a[][] 编译失败"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template",
+      "single_choice"
+    ]
+  },
+  {
+    "topic_id": "c-function-scope",
+    "subject": "c",
+    "name": "函数、值传递与作用域",
+    "frequency": "high",
+    "core_rules": [
+      "C 函数参数默认按值传递，形参是实参的副本，函数内修改形参不影响实参",
+      "要修改调用方变量必须传地址，如 void swap(int *a, int *b) 并用 swap(&x, &y) 调用",
+      "自动局部变量每次调用重新创建；static 局部变量只初始化一次，生命周期贯穿程序运行；全局变量默认初始化为 0"
+    ],
+    "classic_traps": [
+      "在值传递函数里交换形参就以为交换了实参",
+      "每次调用都以为 static 局部变量重新初始化为初值",
+      "函数内定义的局部变量与外部同名变量混淆作用域"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "debug",
+      "single_choice"
+    ]
+  },
+  {
+    "topic_id": "c-storage-class",
+    "subject": "c",
+    "name": "存储类别、作用域与生命周期",
+    "frequency": "high",
+    "core_rules": [
+      "auto/register 局部变量自动存储期：进入块创建、离开块销毁；register 仅建议放入寄存器，不能取地址",
+      "static 局部变量静态存储期，只初始化一次，函数多次调用间保持值，作用域仍限于所在块",
+      "static 全局变量/函数仅在本文件可见；extern 声明引用其他文件定义的外部变量或函数",
+      "全局变量和 static 变量在程序开始前初始化（未显式初始化则置 0），局部自动变量未初始化时值不确定"
+    ],
+    "classic_traps": [
+      "以为 static 局部变量每次调用都重新初始化为初值",
+      "以为 static 局部变量离开函数后即销毁，或把它的作用域当成整个文件",
+      "在函数内对 register 变量使用 & 取地址，或把局部自动变量默认当成 0",
+      "忽略块作用域遮蔽：内层同名变量会屏蔽外层变量，离开块后外层变量恢复可见"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "code_trace",
+      "blank_fill",
+      "short_answer"
+    ]
+  },
+  {
+    "topic_id": "c-recursion",
+    "subject": "c",
+    "name": "递归函数与调用追踪",
+    "frequency": "medium",
+    "core_rules": [
+      "递归函数必须有终止条件（基准情况），否则无限递归导致栈溢出",
+      "递归调用在返回后会继续执行调用后的剩余语句，追踪时要画出调用栈与返回顺序",
+      "函数实参在进入被调函数前完成求值，如 f(a += 2) 会先把 a 加 2 再传参；追踪递归时要注意实参副作用"
+    ],
+    "classic_traps": [
+      "只展开一层递归就下结论，漏掉返回阶段继续输出的语句",
+      "忘记在递归调用中传入变化后的参数，导致死递归",
+      "把递归展开顺序与输出顺序混为一谈（先递归后输出 vs 先输出后递归）"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template"
+    ]
+  },
+  {
+    "topic_id": "c-pointer-basics",
+    "subject": "c",
+    "name": "指针基础与指针参数",
+    "frequency": "high",
+    "core_rules": [
+      "int *p 中 p 存放地址，*p 是解引用访问该地址上的变量，&x 取变量地址",
+      "指针 p+1 前进的字节数是 sizeof(*p)，并非固定 1 字节（对 char* 恰好为 1 字节）",
+      "函数通过指针形参可修改调用方变量，但修改指针形参本身的指向不会影响调用方指针"
+    ],
+    "classic_traps": [
+      "混淆 *p++（取 *p 的值后移动指针）与 (*p)++（元素值自增）",
+      "在函数中把指针形参重新赋值就以为改变了实参指针的指向",
+      "解引用未初始化或已失效的指针（野指针）"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "single_choice",
+      "debug",
+      "short_answer"
+    ]
+  },
+  {
+    "topic_id": "c-pointer-array",
+    "subject": "c",
+    "name": "指针与数组遍历",
+    "frequency": "high",
+    "core_rules": [
+      "除 sizeof、& 等少数场合外，表达式中的数组名 a 退化为 &a[0]，*(a+i) 等价于 a[i]；同一数组内（或尾后）两指针相减得到相隔元素个数（sizeof(a) 与 sizeof(&a[0]) 不同）",
+      "用指针遍历数组/字符串时，要注意前置 --p 与后置 p++ 对访问位置的影响",
+      "指针形参 int *p 接收数组名后，函数内无法直接求数组长度，需要额外传 n"
+    ],
+    "classic_traps": [
+      "循环中 --p 与 p-- 混用导致首元素漏访或越界",
+      "对指针做 sizeof(p) 误当成数组总大小",
+      "指针指向数组尾后位置仍解引用（越界）"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template",
+      "single_choice",
+      "debug"
+    ]
+  },
+  {
+    "topic_id": "c-pointer-advanced",
+    "subject": "c",
+    "name": "指针进阶（多级指针、指针数组与函数指针）",
+    "frequency": "medium",
+    "core_rules": [
+      "二级指针 int **pp 指向 int* 变量；*pp 得到一级指针，**pp 才访问最终 int",
+      "int *p[4] 是指针数组（4 个 int* 元素）；int (*p)[4] 是数组指针（指向含 4 个 int 的数组），括号改变结合顺序",
+      "函数指针 int (*fp)(int, int) 指向参数与返回类型匹配的函数，可用 fp(...) 或 (*fp)(...) 调用",
+      "指针数组可保存多个字符串首地址；数组指针常用于二维数组行指针（如 int (*row)[3] = a;）"
+    ],
+    "classic_traps": [
+      "把 int *p[4] 与 int (*p)[4] 混为一谈，误判 sizeof",
+      "函数指针与返回指针的函数混淆，如 int (*f)(void) 与 int *f(void)",
+      "对二级指针只解引用一次就当作最终值，或传参时漏掉 &"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "code_trace",
+      "debug",
+      "coding_template"
+    ]
+  },
+  {
+    "topic_id": "c-string-basics",
+    "subject": "c",
+    "name": "字符串与结束符",
+    "frequency": "high",
+    "core_rules": [
+      "C 字符串以 '\\0' 作为结束标志；若作为 C 字符串使用，字符数组容量必须至少为有效字符数 + 1",
+      "char s[] = \"abc\"; 占 4 字节（含 '\\0'）；char s[10] = \"abc\"; 剩余字节补 0",
+      "字符串输出 %s 从给定地址开始打印直到遇到 '\\0'；字符数组未被 '\\0' 终止时输出会越界"
+    ],
+    "classic_traps": [
+      "误以为 char s[3] = \"abc\"; 构成字符串（它合法但不含 '\\0'，不能当字符串使用）",
+      "把字符 'a' 与字符串 \"a\" 混用，sizeof 结果不同",
+      "用 %c 输出整个字符串或用 %s 输出单个字符"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "true_false",
+      "code_trace",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-string-input",
+    "subject": "c",
+    "name": "字符与字符串输入与格式化",
+    "frequency": "medium",
+    "core_rules": [
+      "getchar() 每次读入一个字符（含空白），putchar(c) 输出一个字符；scanf(\"%c\", &ch) 不跳过前导空白",
+      "scanf(\"%s\", buf) 跳过前导空白，读到下一个空白字符为止，不会读入空格，且不检查缓冲区长度",
+      "fgets(buf, n, stdin) 最多读 n-1 个字符并在末尾补 '\\0'，若读到换行符则保留在 buf 中；gets(buf) 不检查长度且已从 C11 移除",
+      "sscanf/sprintf 在字符串上做格式化解析/输出，用法与 scanf/printf 对应"
+    ],
+    "classic_traps": [
+      "scanf(\"%c\") 读到上一个输入残留的换行符，误以为没读到输入",
+      "用 scanf(\"%s\") 读含空格的整行，结果只读到第一个单词",
+      "fgets 读入后换行符仍在字符数组 buf 中，与字符串比较时漏掉 '\\n'；或继续使用已废弃的 gets"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "code_trace",
+      "short_answer"
+    ]
+  },
+  {
+    "topic_id": "c-string-library",
+    "subject": "c",
+    "name": "字符串库函数（strlen/strcpy/strcmp/strcat 等）",
+    "frequency": "high",
+    "core_rules": [
+      "strlen 统计到第一个 '\\0' 之前的字符数，不含 '\\0'；sizeof 返回数组/对象总字节数",
+      "strcmp 按 unsigned char 编码逐字符比较，相等返回 0，s1>s2 返回正数，s1<s2 返回负数",
+      "strcpy/strcat 把源字符串连同 '\\0' 复制/追加到目标，目标空间必须足够，且不能直接对字符串字面量写入",
+      "strchr/strstr 返回首次匹配位置的指针，未找到返回 NULL；strncpy 最多复制 n 个字符，源串不足 n 时用 '\\0' 补齐，源串长度 >= n 时不会自动补 '\\0'"
+    ],
+    "classic_traps": [
+      "把 strlen(s) 与 sizeof(s) 混为一谈，或把 sizeof 结果算成字符数",
+      "认为 strcmp 相等时返回 1 而不是 0",
+      "目标数组空间不足导致 strcpy/strcat 越界；忘记 #include <string.h>",
+      "误以为 strncpy 总会补 '\\0'，或把 strstr 返回值当成整数下标"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "single_choice",
+      "coding_template",
+      "debug"
+    ]
+  },
+  {
+    "topic_id": "c-struct",
+    "subject": "c",
+    "name": "结构体与结构体数组",
+    "frequency": "high",
+    "core_rules": [
+      "结构体变量用 . 访问成员，结构体指针用 -> 访问成员（p->name 等价于 (*p).name）",
+      "typedef struct { ... } Name; 可以省略后续每次写的 struct 关键字",
+      "结构体数组元素连续存放，可对结构体数组按某字段求最值、排序或统计"
+    ],
+    "classic_traps": [
+      "对结构体指针误用 . 而不是 ->，或混用 (*p).x 与 p->x 的写法",
+      "定义结构体时漏写末尾分号",
+      "结构体数组传参时漏传元素个数或下标越界"
+    ],
+    "recommended_types": [
+      "code_trace",
+      "coding_template",
+      "single_choice",
+      "multi_choice"
+    ]
+  },
+  {
+    "topic_id": "c-struct-advanced",
+    "subject": "c",
+    "name": "结构体进阶（嵌套、对齐与链表基础）",
+    "frequency": "medium",
+    "core_rules": [
+      "嵌套结构体成员逐级用 . 或 -> 访问，如 s.info.age、p->info.age",
+      "常见平台/ABI 下，结构体大小可能因成员对齐出现填充字节：成员按自身对齐要求放置，结构体总大小通常为最大对齐值的整数倍，sizeof(struct) 不一定等于各成员大小之和",
+      "链表节点通常含数据域与指向同类型结构体的指针域；遍历从头指针开始沿 next 前进，尾节点 next 为 NULL"
+    ],
+    "classic_traps": [
+      "把 sizeof(struct) 直接当作所有成员大小之和，忽略填充字节",
+      "嵌套结构体访问漏掉一级成员名",
+      "遍历链表时在循环体内先 p = p->next 再访问 p->data，或忘记判断 p != NULL 导致空指针解引用"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "code_trace",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-file-io",
+    "subject": "c",
+    "name": "文件操作基础",
+    "frequency": "medium",
+    "core_rules": [
+      "fopen 返回 FILE*，失败返回 NULL；打开后必须检查 NULL 并在结束时 fclose",
+      "文本模式常用 \"r\" 读、\"w\" 写（清空重建）、\"a\" 追加；fscanf/fprintf 与文件版输入输出对应",
+      "fgetc/fputc、fgets/fputs 逐字符/逐行读写；feof 不能预知文件结尾，应在读取函数返回 EOF/NULL 后再判断，不用来控制循环开头",
+      "fseek 配合 SEEK_SET/SEEK_CUR/SEEK_END 定位，二进制模式下 ftell 返回字节偏移（可用于求文件长度），rewind 回到开头；二进制模式 \"rb\"/\"wb\" 不做换行转换"
+    ],
+    "classic_traps": [
+      "fopen 后不检查 NULL 直接读写（对 NULL 解引用属于未定义行为，通常崩溃）",
+      "把 \"w\" 当成追加模式，误以为不会清空原文件内容",
+      "用 while(!feof(fp)) 作为循环条件导致最后一次数据被重复处理",
+      "混淆 SEEK_END 与 SEEK_SET，或在文本模式（如常见 Windows CRT 实现）漏算换行转换后的字节数"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "debug",
+      "coding_template",
+      "code_trace",
+      "blank_fill"
+    ]
+  },
+  {
+    "topic_id": "c-preprocessor-macro",
+    "subject": "c",
+    "name": "预处理与宏",
+    "frequency": "medium",
+    "core_rules": [
+      "#define 是文本替换，宏展开发生在编译前；带参宏参数和整体通常要加括号避免优先级问题",
+      "#include 的搜索路径由实现定义；常见实现中 <stdio.h> 先搜系统目录，\"my.h\" 先搜包含该指令的源文件所在目录，再搜系统目录",
+      "#ifdef/#ifndef/#else/#endif 按宏是否定义在预处理阶段取舍代码；常见用 #ifndef/#define/#endif 做头文件保护，防止同一头文件被重复包含"
+    ],
+    "classic_traps": [
+      "写 #define SQ(x) x*x，展开 SQ(a+1) 变成 a+1*a+1",
+      "宏定义末尾多余分号导致展开出语法错误",
+      "误以为带参宏是函数调用（会先计算实参并按值传递）",
+      "把 #ifdef 与 #ifndef 条件弄反，或忘记写配对的 #endif"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "short_answer",
+      "code_trace"
+    ]
+  },
+  {
+    "topic_id": "c-dynamic-memory",
+    "subject": "c",
+    "name": "动态内存分配与释放",
+    "frequency": "high",
+    "core_rules": [
+      "malloc(n) 在堆上分配 n 字节并返回 void*，未初始化；calloc(n, size) 分配并清零；realloc 调整已分配块大小",
+      "使用前必须检查 malloc/calloc 的返回值是否为 NULL；可显式强转为目标指针类型（标准 C 中 void* 可隐式转换，强转可省略，国内教材常写）",
+      "动态内存生命周期由程序员管理，使用完必须 free，且同一块内存不能重复释放；释放后指针置 NULL 避免悬空指针"
+    ],
+    "classic_traps": [
+      "忘记检查 malloc/calloc 返回 NULL 就直接解引用",
+      "只分配 n 字节却当作 n 个 int 使用，或忘记乘 sizeof(int)",
+      "free 后继续使用该指针（悬空指针），或忘记 free 造成内存泄漏",
+      "对同一指针重复 free 导致未定义行为"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "multi_choice",
+      "code_trace",
+      "coding_template"
+    ]
+  },
+  {
+    "topic_id": "c-typedef-enum-union",
+    "subject": "c",
+    "name": "typedef、枚举与联合体",
+    "frequency": "medium",
+    "core_rules": [
+      "typedef 为已有类型起别名，如 typedef int Score; 或配合 struct 使用，本质仍是原类型",
+      "枚举 enum 的成员是整型常量，默认从 0 开始依次加 1；可显式指定某个成员的值，之后的成员在此基础上递增",
+      "联合体 union 的所有成员共用同一块内存，大小至少为最大成员大小（常见平台按最大对齐取整）；同一时刻只应读写最近一次写入的成员"
+    ],
+    "classic_traps": [
+      "把 typedef 当成 #define 宏替换或认为它创建了新类型",
+      "误以为 enum 成员是变量可以赋新值，或漏算显式初始化后成员的序号",
+      "以为 union 各成员占用独立内存，或同时使用 union 中多个成员导致结果不可预期"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "blank_fill",
+      "code_trace"
+    ]
+  },
+  {
+    "topic_id": "c-bitwise-operators",
+    "subject": "c",
+    "name": "位运算与移位",
+    "frequency": "medium",
+    "core_rules": [
+      "按位与 &、按位或 |、按位异或 ^、按位取反 ~ 对操作数的每个二进制位分别运算；~ 翻转整数的全部位，对 int 取反后常需用掩码（如 & 0xFF）只保留低位",
+      "左移 << 对非负/无符号数低位补 0（无符号左移按模 2^N）；有符号左移仅当左操作数非负且结果可表示时有定义，否则是未定义行为；右移 >> 对无符号数高位补 0，有符号负数右移实现定义，考试按常见算术右移理解；移位位数为负或 >= 类型位宽也是未定义行为",
+      "&、|、^ 的优先级低于关系/相等运算符，但高于 &&；对非负整数判断奇偶常用 x & 1（x & 1 == 0 因 == 优先级高于 & 会按 x & (1 == 0) 解析），& 与 && 不能混用"
+    ],
+    "classic_traps": [
+      "把按位与 & 当成逻辑与 &&，或把按位或 | 当成逻辑或 ||",
+      "把 1 << n 误当成 1 乘以 n（应为 2^n）；另 x << 1 不改变 x 本身，需赋值如 x <<= 1",
+      "对负数做左移属于未定义行为，或依赖负数右移结果（实现定义）；对负数判奇偶不能依赖 x & 1（反码等非补码表示下不成立）",
+      "直接输出 ~a 得到负数，忘记与掩码相与只保留所需低位"
+    ],
+    "recommended_types": [
+      "single_choice",
+      "blank_fill",
+      "code_trace"
+    ]
+  }
+]
