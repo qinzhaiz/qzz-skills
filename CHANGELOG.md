@@ -5,6 +5,22 @@ All notable changes to `qzz-skills` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+- 新增独立技能 `qzz-python-exam`（`skills/qzz-python-exam/`）：收录 24 个考点（16 高频 + 8 中频）与 88 道母题（16 个高频考点各 4 题、8 个中频考点各 3 题，共 64 + 24 道；覆盖 8 种题型、`code_trace` 34 题），并附 `assets/topics-python.json` 与 `assets/atoms-python.json`。
+- 新增 `scripts/validate_python.py`，对 Python 技能 frontmatter 与两份资产执行与 C 同级的严格校验（含 `recommended_types` 双向一致、`frequency` 与 `subject` 对齐）。
+- 新增 `tests/qzz_python_exam_evals.md`（15 条回归用例 T01–T15）与 `tests/reports/qzz_python_exam_evals_report_2026-12-25.md`。
+
+### Changed
+- `qzz-python-exam` 的 `SKILL.md` 与 `references/` 对齐 `qzz-c-exam` 增强版并升级至 `v0.2.0`：补计分口径、徽章门槛、`从这里继续` 指令、完整断点续学状态块（`version: 1`/`plan`/`stats`/`wrong_questions`/`good`）、错题表与考前 30 分钟警报规则、按题型自检门禁，以及覆盖 24 个考点的高频 Gotchas 与 `short_answer` 踩分口径。
+- `README.md`、`CONTRIBUTING.md`、`docs/schema.md` 更新为多技能说明：安装与使用示例、校验/打包命令、Python 3.9+ 实跑口径、双 Artifact 与双发布产物。
+- 两个技能的 `SKILL.md` §1 新增“未指明科目时先确认”规则：用户只说“期末冲刺 / 刷题”而未指明课程时先问要复习哪一门（如 C 语言还是 Python），多技能同时安装时不默认开考。
+- CI（`.github/workflows/ci.yml`）：`validate` 在 Python 3.9 / 3.12 矩阵下校验并打包两个技能（`package.py` 全局执行所有 `validate_*.py`）；`release` 同时上传 `qzz-c-exam-dist` / `qzz-python-exam-dist`，标签发布附带 `dist/qzz-c-exam.zip` 与 `dist/qzz-python-exam.zip`。
+
+### Fixed
+- 根据 `qzz-python-exam` 首轮验收测试暴露的问题：`quiz-rules.md` 输出前自检门禁新增“选择题必须先把正确结果完整算出并与 A–D 逐项比对（负步长切片/负数整除等先逐步推导），禁止先写选项再倒推”；`SKILL.md` §1 将模糊意图路由升级为硬门禁（用户只说“有点迷/没搞懂/容易混”时先只问一句，未回复前不讲解、不摸底、不出题）。
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

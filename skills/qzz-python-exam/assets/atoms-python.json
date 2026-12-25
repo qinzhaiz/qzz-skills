@@ -1,0 +1,1330 @@
+[
+  {
+    "id": "py_div_types_001",
+    "subject": "python",
+    "topic": "py-div-types",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列表达式中，结果类型为 `int` 的是？\nA. `6 / 2`\nB. `6 // 2.0`\nC. `6 // 2`\nD. `6 ** 0.5`",
+    "answer_steps": "`/` 在 Python 3 中恒返回 float：`6 / 2` 为 `3.0`（A 错）。`//` 只要有一个操作数是 float，结果也是 float：`6 // 2.0` 为 `3.0`（B 错）。`6 // 2` 两个操作数都是 int，结果为 int 类型的 `3`（C 对）。`6 ** 0.5` 为 float（D 错）。故选 C。",
+    "common_mistake": "看到 `//` 就以为结果一定是 int，忽略 `6 // 2.0` 返回 float。",
+    "score_points": [
+      "选项 C",
+      "说明 `/` 恒返回 float",
+      "说明 `6 // 2.0` 为 float"
+    ]
+  },
+  {
+    "id": "py_div_types_002",
+    "subject": "python",
+    "topic": "py-div-types",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nprint(9 / 3)\nprint(-9 // 4)\nprint(-9 % 4)\nprint(2 ** 3 ** 2)\n```",
+    "answer_steps": "第 1 行：`/` 恒返回 float，`9 / 3` 输出 `3.0`。第 2 行：`//` 向下取整，`-9 / 4 = -2.25`，向下取整为 `-3`。第 3 行：`%` 的结果符号与除数一致，`-9 = 4 * (-3) + 3`，输出 `3`。第 4 行：`**` 右结合，先算 `3 ** 2 = 9`，再算 `2 ** 9 = 512`。",
+    "common_mistake": "第 1 行写成 `3`；第 2 行按向零截断写成 `-2`；第 4 行按左结合算成 `64`。",
+    "score_points": [
+      "输出 3.0",
+      "输出 -3",
+      "输出 3",
+      "输出 512"
+    ]
+  },
+  {
+    "id": "py_div_types_003",
+    "subject": "python",
+    "topic": "py-div-types",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nprint(True + True)\nprint(4 // 2.0)\nprint(type(1 == 1))\nx = 7\nx //= 2\nprint(x)\n```",
+    "answer_steps": "`True` 是 `int` 的子类，值为 1，`True + True` 输出 `2`。`4 // 2.0` 有 float 参与，输出 `2.0`。比较表达式 `1 == 1` 的结果是布尔值，`type(...)` 输出 `<class 'bool'>`。`x //= 2` 等价于 `x = x // 2`，`7 // 2` 为 `3`，输出 `3`。",
+    "common_mistake": "以为 `True + True` 报错；把 `4 // 2.0` 写成 `2`；把比较结果的类型写成 `<class 'int'>`。",
+    "score_points": [
+      "输出 2",
+      "输出 2.0",
+      "输出 <class 'bool'>",
+      "输出 3"
+    ]
+  },
+  {
+    "id": "py_div_types_004",
+    "subject": "python",
+    "topic": "py-div-types",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：在 Python 3 中，`divmod(-7, 2)` 的结果是 `(-4, 1)`。",
+    "answer_steps": "`divmod(a, b)` 返回 `(a // b, a % b)`。`-7 // 2` 向下取整为 `-4`，`-7 % 2` 的符号与除数 2 一致，为 `1`，且满足 `2 * (-4) + 1 = -7`。故结果为 `(-4, 1)`，判断为正确。",
+    "common_mistake": "把 `-7 // 2` 算成 `-3`、`-7 % 2` 算成 `-1`，得到 `(-3, -1)` 并判错。",
+    "score_points": [
+      "判断为正确",
+      "说明 `-7 // 2 == -4`",
+      "说明 `-7 % 2 == 1`"
+    ]
+  },
+  {
+    "id": "py_identifiers_assign_001",
+    "subject": "python",
+    "topic": "py-identifiers-assign",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列变量名中，合法的是？\nA. `2nd_score`\nB. `class`\nC. `user_name`\nD. `my-var`",
+    "answer_steps": "标识符由字母、数字、下划线组成，不能以数字开头，不能使用关键字，也不能包含连字符。`2nd_score` 以数字开头（A 错）；`class` 是关键字（B 错）；`user_name` 合法（C 对）；`my-var` 含减号（D 错）。故选 C。",
+    "common_mistake": "以为变量名可以以数字开头，或把连字符 `-` 当成合法字符。",
+    "score_points": [
+      "选项 C",
+      "说明标识符不能以数字开头",
+      "说明不能使用关键字"
+    ]
+  },
+  {
+    "id": "py_identifiers_assign_002",
+    "subject": "python",
+    "topic": "py-identifiers-assign",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：执行 `a = b = [1, 2]` 后，再执行 `a.append(3)`，变量 `b` 的值也会变成 `[1, 2, 3]`。",
+    "answer_steps": "链式赋值让 `a` 和 `b` 都指向同一个列表对象。`a.append(3)` 原地修改这个对象，所以通过 `b` 看到的也是 `[1, 2, 3]`。判断为正确。",
+    "common_mistake": "以为链式赋值会为每个变量各创建一份独立列表。",
+    "score_points": [
+      "判断为正确",
+      "说明 a、b 指向同一列表对象",
+      "说明 append 是原地修改"
+    ]
+  },
+  {
+    "id": "py_identifiers_assign_003",
+    "subject": "python",
+    "topic": "py-identifiers-assign",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\na, b = 3, 7\na, b = b, a\nfirst, *rest = [10, 20, 30, 40]\nprint(a, b)\nprint(first, rest)\n```",
+    "answer_steps": "第 2 行交换赋值先计算右侧元组 `(7, 3)`，再依次绑定，所以 `a = 7`、`b = 3`。第 3 行带星号解包：`first` 取第一个元素 `10`，`rest` 收集剩余元素得到列表 `[20, 30, 40]`。输出两行为 `7 3` 和 `10 [20, 30, 40]`。",
+    "common_mistake": "以为交换赋值会先覆盖 `a` 导致 `b` 也为 7；把 `*rest` 的结果写成元组。",
+    "score_points": [
+      "第一行输出 7 3",
+      "第二行输出 10 [20, 30, 40]"
+    ]
+  },
+  {
+    "id": "py_identifiers_assign_004",
+    "subject": "python",
+    "topic": "py-identifiers-assign",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nx = 5\ny = x\nx += 2\nprint(x, y)\np = q = 0\np = p + 1\nprint(p, q)\n```",
+    "answer_steps": "整数不可变。`y = x` 让 `y` 指向整数 5；`x += 2` 实际是让 `x` 重新绑定到新对象 7，不影响 `y`，输出 `7 5`。`p = q = 0` 让两者都指向 0；`p = p + 1` 只把 `p` 重新绑定为 1，`q` 仍为 0，输出 `1 0`。",
+    "common_mistake": "认为 `x += 2` 会同时修改 `y`（忽略 int 不可变与重新绑定），或以为链式赋值后修改 `p` 会连带修改 `q`。",
+    "score_points": [
+      "第一行输出 7 5",
+      "第二行输出 1 0",
+      "说明 += 对 int 是重新绑定"
+    ]
+  },
+  {
+    "id": "py_io_format_001",
+    "subject": "python",
+    "topic": "py-io-format",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码后，屏幕上的输出是？\n```python\nprint(\"a\", \"b\", sep=\"-\", end=\"!\")\nprint(\"c\")\n```\nA. `a-b!c`\nB. `a-b!` 换行后 `c`\nC. `a b!c`\nD. `a-b` 换行后 `c`",
+    "answer_steps": "第一个 `print` 用 `sep=\"-\"` 把两个参数用短横线连接，`end=\"!\"` 让结尾不换行而输出 `!`，得到 `a-b!`。紧接着第二个 `print(\"c\")` 在同一行继续输出 `c` 并换行，屏幕上是 `a-b!c`。故选 A。",
+    "common_mistake": "忽略 `end=\"!\"` 覆盖了默认换行符，或忽略 `sep` 只影响同一 `print` 内多个参数之间。",
+    "score_points": [
+      "选项 A",
+      "说明 sep 决定同一 print 参数间的分隔符",
+      "说明 end 覆盖结尾换行"
+    ]
+  },
+  {
+    "id": "py_io_format_002",
+    "subject": "python",
+    "topic": "py-io-format",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：已知 `n = 3.14159`，`print(f\"{n:.2f}\")` 的输出是 ____；`print(f\"{n:>8.2f}\")` 在数字前面补了 ____ 个空格。",
+    "answer_steps": "`{n:.2f}` 保留两位小数并四舍五入，得到 `3.14`。`{n:>8.2f}` 中 `>` 表示右对齐、总宽度 8，`3.14` 占 4 个字符，因此左侧补 `8 - 4 = 4` 个空格。",
+    "common_mistake": "把 `.2f` 当作截断或写成 `3.14159`；把宽度 8 误算成补 5 个空格（忽略 `3.14` 共 4 个字符，含小数点）。",
+    "score_points": [
+      "第一空填 3.14",
+      "第二空填 4"
+    ]
+  },
+  {
+    "id": "py_io_format_003",
+    "subject": "python",
+    "topic": "py-io-format",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果（输入为一行 `3 4`）：\n```python\na, b = map(int, input().split())\nprint(a + b, a * b)\nprint(\"sum={:.1f}\".format(a + b))\n```",
+    "answer_steps": "`input()` 读到字符串 `\"3 4\"`，`.split()` 按空白切分为 `[\"3\", \"4\"]`，`map(int, ...)` 转为整数后解包给 `a`、`b`，即 `a = 3`、`b = 4`。`print(a + b, a * b)` 默认用空格分隔，输出 `7 12`。`format` 把 `{:.1f}` 替换为保留一位小数的 `7.0`，输出 `sum=7.0`。",
+    "common_mistake": "忘记 `int` 转换，算成字符串拼接 `\"34\"` 和 `\"12\"`；把 `{:.1f}` 写成不带小数点的 `7`。",
+    "score_points": [
+      "第一行输出 7 12",
+      "第二行输出 sum=7.0",
+      "说明 map(int, ...) 的转换"
+    ]
+  },
+  {
+    "id": "py_io_format_004",
+    "subject": "python",
+    "topic": "py-io-format",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写程序：从键盘读入一行三个用空格分隔的整数，输出它们的和与平均值，格式为 `和=12 平均=4.00`（平均值保留两位小数）。",
+    "answer_steps": "参考实现：\n```python\nnums = list(map(int, input().split()))\ntotal = sum(nums)\navg = total / len(nums)\nprint(f\"和={total} 平均={avg:.2f}\")\n```\n踩分点：用 `input().split()` 读入并按空白切分；用 `map(int, ...)` 或列表推导式转成整数；用 `sum` 求和，除以 `len(nums)` 得平均值（真除 `/` 返回 float）；用 f-string 的 `:.2f` 保留两位小数；输出格式与要求完全一致（空格、等号、中文标签）。",
+    "common_mistake": "忘记转 `int` 导致字符串相加；用 `//` 求平均丢失小数；格式写错（如 `:.2f` 写成 `:2f`）。",
+    "score_points": [
+      "正确解析三个整数",
+      "求和与平均值计算正确",
+      "平均值保留两位小数",
+      "输出格式与标签一致"
+    ]
+  },
+  {
+    "id": "py_comparison_logic_001",
+    "subject": "python",
+    "topic": "py-comparison-logic",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "已知 `x = 5`，下列表达式的结果为 `True` 的是？\nA. `1 < x < 3`\nB. `x == 5.0`\nC. `x != 5`\nD. `not x > 3`",
+    "answer_steps": "A 是链式比较，等价于 `1 < x and x < 3`，`5 < 3` 为 False。B 中 `5 == 5.0` 比较的是数值，结果为 True。C 中 `5 != 5` 为 False。D 中 `x > 3` 为 True，`not True` 为 False。故选 B。",
+    "common_mistake": "误以为 `5 == 5.0` 是 False（混淆类型与数值比较），或把链式比较当成 `1 < x or x < 3`。",
+    "score_points": [
+      "选项 B",
+      "说明 `5 == 5.0` 为 True",
+      "说明链式比较等价于 and 连接"
+    ]
+  },
+  {
+    "id": "py_comparison_logic_002",
+    "subject": "python",
+    "topic": "py-comparison-logic",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nprint(\"\" or \"world\")\nprint(\"hi\" and \"bye\")\nprint(3 and 0)\nprint(0 or 2 or 3)\n```",
+    "answer_steps": "`or` 返回第一个为真的操作数，否则返回最后一个：`\"\"` 为假，返回 `\"world\"`，输出 `world`。`and` 返回第一个为假的操作数，全真时返回最后一个：`\"hi\"` 为真，返回 `\"bye\"`，输出 `bye`。`3 and 0` 中 3 为真，返回 `0`，输出 `0`。`0 or 2 or 3` 中 0 为假、2 为真，立刻返回 2，输出 `2`。",
+    "common_mistake": "以为 `and`/`or` 只返回布尔值 True/False，写成 True/False。",
+    "score_points": [
+      "输出 world",
+      "输出 bye",
+      "输出 0",
+      "输出 2"
+    ]
+  },
+  {
+    "id": "py_comparison_logic_003",
+    "subject": "python",
+    "topic": "py-comparison-logic",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nlog = []\n\ndef f(x):\n    log.append(x)\n    return x > 0\n\nprint(f(2) or f(-1))\nprint(log)\nprint(f(-2) and f(5))\nprint(log)\n```",
+    "answer_steps": "`or` 左侧为真时短路，右侧不求值：`f(2)` 返回 True 并记录 2，`f(-1)` 不执行，输出 `True`；此时 `log` 为 `[2]`。`and` 左侧为假时短路：`f(-2)` 返回 False 并记录 -2，`f(5)` 不执行，输出 `False`；此时 `log` 为 `[2, -2]`。",
+    "common_mistake": "忽略短路求值，认为 `f(-1)` 和 `f(5)` 也会执行，从而把 `log` 写成 `[2, -1]` 与 `[2, -1, -2, 5]`。",
+    "score_points": [
+      "输出 True",
+      "输出 [2]",
+      "输出 False",
+      "输出 [2, -2]"
+    ]
+  },
+  {
+    "id": "py_comparison_logic_004",
+    "subject": "python",
+    "topic": "py-comparison-logic",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：已知 `d = {1: \"a\", 2: \"b\", 3: \"c\"}`，`3 in d` 的结果是 `True`，`\"a\" in d` 的结果也是 `True`。",
+    "answer_steps": "`in` 对字典判断的是**键**而不是值。`3` 是键，所以 `3 in d` 为 True；`\"a\"` 是值而非键，所以 `\"a\" in d` 为 False。原说法错误。",
+    "common_mistake": "把字典的 `in` 当成同时检查键和值，误判 `\"a\" in d` 为 True。",
+    "score_points": [
+      "判断为错误",
+      "说明 in 判断字典的键",
+      "说明 `3 in d` 为 True、`\"a\" in d` 为 False"
+    ]
+  },
+  {
+    "id": "py_branch_expr_001",
+    "subject": "python",
+    "topic": "py-branch-expr",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "写出下列程序的输出结果：\n```python\nscore = 75\nif score >= 90:\n    print(\"A\")\nelif score >= 75:\n    print(\"B\")\nelif score >= 60:\n    print(\"C\")\nelse:\n    print(\"D\")\n```\nA. `A`\nB. `B` 和 `C`\nC. `C`\nD. `B`",
+    "answer_steps": "`if` 自上而下判断：`75 >= 90` 为假；`75 >= 75` 为真，执行 `print(\"B\")`；由于是 `elif`，后续分支不再判断，也不会输出 `C`。故选 D。",
+    "common_mistake": "把多个 `elif` 当成独立 `if`，以为 `score >= 60` 也会执行并输出 C；或把 `>= 75` 误算为假。",
+    "score_points": [
+      "选项 D",
+      "说明 elif 命中后不再判断后续分支"
+    ]
+  },
+  {
+    "id": "py_branch_expr_002",
+    "subject": "python",
+    "topic": "py-branch-expr",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nx = 10\nif x > 5:\n    x = x - 3\nif x > 5:\n    x = x - 3\nelse:\n    x = x + 5\nprint(x)\n```",
+    "answer_steps": "第 1 个 `if`：`10 > 5` 为真，`x` 变为 7。第 2 个 `if` 是独立的判断：`7 > 5` 为真，`x` 变为 4，`else` 不执行。最后输出 `4`。",
+    "common_mistake": "把两个 `if` 误当成链式分支，以为第 2 个条件用原始值 10 判断，得到 7 或 12。",
+    "score_points": [
+      "输出 4",
+      "说明两个 if 依次独立判断"
+    ]
+  },
+  {
+    "id": "py_branch_expr_003",
+    "subject": "python",
+    "topic": "py-branch-expr",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\na, b = 12, 9\nresult = \"大\" if a > b else \"小\"\nprint(result)\nn = 7\nflag = \"偶\" if n % 2 == 0 else (\"正\" if n > 0 else \"负\")\nprint(flag)\ngrade = 82\nlevel = \"A\" if grade >= 90 else \"B\" if grade >= 80 else \"C\"\nprint(level)\n```",
+    "answer_steps": "第 2 行条件表达式：`12 > 9` 为真，取 `\"大\"`。第 5 行：`7 % 2 == 0` 为假，进入 `else` 后的嵌套条件表达式，`7 > 0` 为真，取 `\"正\"`。第 8 行按 `else` 结合：`82 >= 90` 为假，转 `\"B\" if 82 >= 80 else \"C\"`，`82 >= 80` 为真，取 `\"B\"`。输出三行：`大`、`正`、`B`。",
+    "common_mistake": "把条件表达式的顺序写反（如把 `X if cond else Y` 当作 `cond if X else Y`）；嵌套条件重新加括号判错。",
+    "score_points": [
+      "第一行输出 大",
+      "第二行输出 正",
+      "第三行输出 B"
+    ]
+  },
+  {
+    "id": "py_branch_expr_004",
+    "subject": "python",
+    "topic": "py-branch-expr",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：执行下列代码后，输出是 ____；对于整数 x，`if x:` 与 `if x != ____:` 的判断结果等价。\n```python\nx = 0\nif x:\n    print(\"yes\")\nelif x == 0:\n    print(\"zero\")\nelse:\n    print(\"no\")\n```",
+    "answer_steps": "`x = 0` 在布尔上下文中为假，`if x:` 不执行；接着 `elif x == 0:` 为真，输出 `zero`。整数 0 为假，因此 `if x:` 与 `if x != 0:` 等价。",
+    "common_mistake": "以为 `if x:` 判断 `x` 是否存在，结果为真并输出 `yes`；或把等价条件写成 `if x == 0:`（方向相反）。",
+    "score_points": [
+      "第一空填 zero",
+      "第二空填 0",
+      "说明 0 在布尔上下文中为假"
+    ]
+  },
+  {
+    "id": "py_loops_range_001",
+    "subject": "python",
+    "topic": "py-loops-range",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "`list(range(10, 0, -3))` 的结果是？\nA. `[1, 4, 7, 10]`\nB. `[10, 7, 4]`\nC. `[10, 7, 4, 1]`\nD. `[10, 8, 6, 4, 2]`",
+    "answer_steps": "`range(start, stop, step)` 左闭右开且 `step` 为负时递减：从 10 开始每次减 3，依次得到 10、7、4、1，下一个 -2 已越过 stop=0（不包含 0），所以结果是 `[10, 7, 4, 1]`。故选 C。",
+    "common_mistake": "把 stop=0 误当成包含 0 或把 1 排除，写成 `[10, 7, 4]`；或把负步长当成递减 2。",
+    "score_points": [
+      "选项 C",
+      "说明左闭右开",
+      "说明负步长递减取数"
+    ]
+  },
+  {
+    "id": "py_loops_range_002",
+    "subject": "python",
+    "topic": "py-loops-range",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nx = 0\nout = []\nwhile x < 5:\n    x += 1\n    if x == 3:\n        continue\n    out.append(x)\nprint(out)\n```",
+    "answer_steps": "`x` 依次变为 1、2、3、4、5。为 3 时 `continue` 跳过本次 `append`，其余都加入 `out`。循环结束时 `out` 为 `[1, 2, 4, 5]`。",
+    "common_mistake": "以为 `continue` 会终止循环，写成 `[1, 2]`；或把 3 也加入，写成 `[1, 2, 3, 4, 5]`。",
+    "score_points": [
+      "输出 [1, 2, 4, 5]",
+      "说明 continue 只跳过本次迭代"
+    ]
+  },
+  {
+    "id": "py_loops_range_003",
+    "subject": "python",
+    "topic": "py-loops-range",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：执行下列代码后，`i` 的值是 ____，`total` 的值是 ____。\n```python\ntotal = 0\nfor i in range(1, 6):\n    total += i\n```",
+    "answer_steps": "`range(1, 6)` 产生 1、2、3、4、5，累加得 `total = 15`。循环结束后循环变量 `i` 仍保留最后一次的值，即 `5`。",
+    "common_mistake": "把 `range(1, 6)` 当成包含 6，算出 `total = 21`；或以为循环结束后 `i` 不再存在。",
+    "score_points": [
+      "第一空填 5",
+      "第二空填 15",
+      "说明循环变量在循环结束后仍可访问"
+    ]
+  },
+  {
+    "id": "py_loops_range_004",
+    "subject": "python",
+    "topic": "py-loops-range",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写程序：从键盘读入两个整数 m 和 n（在一行内输入，用空格分隔；保证 m ≤ n），输出 m 到 n 之间（含两端）所有奇数的和；若区间内没有奇数，输出 `0`。",
+    "answer_steps": "参考实现：\n```python\nm, n = map(int, input().split())\ntotal = 0\nfor i in range(m, n + 1):\n    if i % 2 != 0:\n        total += i\nprint(total)\n```\n踩分点：用 `map(int, input().split())` 读入两个整数；`range(m, n + 1)` 包含两端；用 `i % 2 != 0` 或 `i % 2 == 1` 筛选奇数（注意负数 `-3 % 2 == 1` 也成立）；累加后输出整数，无奇数时自然输出 0。",
+    "common_mistake": "写成 `range(m, n)` 漏掉右端点；把判断条件写成 `i % 2 == 0` 筛成偶数；忘记初始化 `total`。",
+    "score_points": [
+      "正确读入 m、n",
+      "区间包含两端",
+      "正确筛选奇数并累加",
+      "无奇数时输出 0"
+    ]
+  },
+  {
+    "id": "py_loop_else_001",
+    "subject": "python",
+    "topic": "py-loop-else",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nfor n in [4, 7, 9]:\n    for d in range(2, n):\n        if n % d == 0:\n            print(n, \"不是质数\")\n            break\n    else:\n        print(n, \"是质数\")\n```",
+    "answer_steps": "内层循环尝试用 2 到 n-1 的数整除 n。n=4 时 d=2 整除，打印 `4 不是质数` 并 `break`。n=7 时没有找到因子，内层循环正常结束，执行内层 `else`，打印 `7 是质数`。n=9 时 d=3 整除，打印 `9 不是质数` 并 `break`。",
+    "common_mistake": "误以为 `break` 后仍会执行 `else`（把 `else` 当成“循环结束后一定执行”），把 4、9 也打印成“是质数”。",
+    "score_points": [
+      "第一行输出 4 不是质数",
+      "第二行输出 7 是质数",
+      "第三行输出 9 不是质数"
+    ]
+  },
+  {
+    "id": "py_loop_else_002",
+    "subject": "python",
+    "topic": "py-loop-else",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ni = 0\nwhile i < 3:\n    i += 1\n    if i == 2:\n        break\nelse:\n    print(\"else\")\nprint(i, \"done\")\n```",
+    "answer_steps": "`i` 依次变为 1、2；当 `i == 2` 时执行 `break`，循环被中断，因此 `while...else` 的 `else` 不执行。循环结束后 `i` 仍为 2，打印 `2 done`。",
+    "common_mistake": "以为 `while` 循环总要执行 `else`，多输出一行 `else`。",
+    "score_points": [
+      "只输出 2 done",
+      "不输出 else",
+      "说明 break 会跳过循环的 else"
+    ]
+  },
+  {
+    "id": "py_loop_else_003",
+    "subject": "python",
+    "topic": "py-loop-else",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "关于 `for...else` 语句，下列说法正确的是？\nA. 循环正常结束（未执行 `break`）时执行 `else`，执行 `break` 时跳过 `else`\nB. 只要循环体执行过，结束后就会执行 `else`\nC. 只有循环一次都没有执行时才会执行 `else`\nD. 循环中执行 `continue` 时会跳过 `else`",
+    "answer_steps": "`for`/`while` 的 `else` 仅在循环未执行 `break` 而正常结束时执行。执行 `break` 会跳过 `else`（B 错）；循环一次未执行时正常结束，仍会执行 `else`（C 错）；`continue` 不影响 `else` 的执行（D 错）。故选 A。",
+    "common_mistake": "把 `else` 误当成“循环体一次都没执行才进入”的分支，或在 `continue` 与 `else` 的关系上混淆。",
+    "score_points": [
+      "选项 A",
+      "说明 break 跳过 else",
+      "说明 continue 不影响 else"
+    ]
+  },
+  {
+    "id": "py_loop_else_004",
+    "subject": "python",
+    "topic": "py-loop-else",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：执行下列程序后，输出是 ____。\n```python\nfor i in range(5):\n    if i == 2:\n        continue\n    if i == 4:\n        break\nelse:\n    print(\"完成\")\nprint(i)\n```",
+    "answer_steps": "`i` 为 0、1 时循环体无输出；`i == 2` 时 `continue` 跳过本次；`i == 3` 无输出；`i == 4` 时 `break` 中断循环，因此跳过 `else`，不输出 `完成`。之后 `print(i)` 输出 `4`。",
+    "common_mistake": "以为 `continue` 会让 `else` 不执行或循环在 2 处停止，写出多余的 `完成` 或 `2`。",
+    "score_points": [
+      "填 4",
+      "不输出“完成”",
+      "说明 break 跳过 else"
+    ]
+  },
+  {
+    "id": "py_slicing_001",
+    "subject": "python",
+    "topic": "py-slicing",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ns = \"abcdefg\"\nprint(s[1:5:2])\nprint(s[-2:1:-2])\n```",
+    "answer_steps": "下标对应 0:a、1:b、2:c、3:d、4:e、5:f、6:g。`s[1:5:2]` 从下标 1 开始到 5（不含）步长 2，取下标 1、3，输出 `bd`。`s[-2:1:-2]` 即 `s[5:1:-2]`，负步长从下标 5 向左每隔 2 个取，停在下标 1 之前（不含 1），取下标 5、3，输出 `fd`。",
+    "common_mistake": "把右边界 stop 包含进去，写成 `bdf`；负步长时把 stop=1 包含，写成 `fdb`。",
+    "score_points": [
+      "第一行输出 bd",
+      "第二行输出 fd"
+    ]
+  },
+  {
+    "id": "py_slicing_002",
+    "subject": "python",
+    "topic": "py-slicing",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nnums = [10, 20, 30, 40, 50]\nprint(nums[1:4])\nprint(nums[::-1])\nprint(nums[3:])\nprint(nums[100:])\n```",
+    "answer_steps": "`nums[1:4]` 左闭右开，取下标 1、2、3，输出 `[20, 30, 40]`。`nums[::-1]` 步长 -1 反转整个列表，输出 `[50, 40, 30, 20, 10]`。`nums[3:]` 从下标 3 到末尾，输出 `[40, 50]`。切片越界不会报错：`nums[100:]` 得到空列表 `[]`。",
+    "common_mistake": "把 `nums[1:4]` 写成 4 个元素；以为 `nums[100:]` 抛 IndexError；把 `[::-1]` 误当成 `[1:4:-1]` 一类的空切片。",
+    "score_points": [
+      "输出 [20, 30, 40]",
+      "输出 [50, 40, 30, 20, 10]",
+      "输出 [40, 50]",
+      "输出 []"
+    ]
+  },
+  {
+    "id": "py_slicing_003",
+    "subject": "python",
+    "topic": "py-slicing",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：已知 `s = \"Python\"`，`s[1:4]` 的值是 ____，`s[-3:-1]` 的值是 ____，`s[1:4:-1]` 的值是 ____。",
+    "answer_steps": "下标 0:P、1:y、2:t、3:h、4:o、5:n。`s[1:4]` 取下标 1、2、3，得 `yth`。`s[-3:-1]` 即 `s[3:5]`，取下标 3、4，得 `ho`。`s[1:4:-1]` 起止方向为从左到右但步长为负，起点 1 在停止条件方向之外，结果为空字符串 `\"\"`。",
+    "common_mistake": "把 `s[1:4]` 当成含下标 4 写成 `ytho`；把负步长按 `s[4:1:-1]` 理解，写成 `oht`。",
+    "score_points": [
+      "第一空填 yth",
+      "第二空填 ho",
+      "第三空填空字符串 \"\""
+    ]
+  },
+  {
+    "id": "py_slicing_004",
+    "subject": "python",
+    "topic": "py-slicing",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码后，输出结果是？\n```python\na = [1, 2, 3]\nb = a[:1]\nb.append(9)\nprint(a, b)\n```\nA. `[1, 2, 3] [1, 9]`\nB. `[1, 9] [1, 9]`\nC. `[9, 2, 3] [1, 9]`\nD. `[1, 2, 3] [1]`",
+    "answer_steps": "切片 `a[:1]` 返回一个新列表 `[1]`，不是 `a` 的别名。随后 `b.append(9)` 只修改新列表 `b`，`a` 保持不变。输出 `[1, 2, 3] [1, 9]`。故选 A。",
+    "common_mistake": "以为切片返回原列表的引用，认为修改 `b` 会影响 `a`（选 B 或 C）；或以为 `b.append` 返回新列表而忽略原地修改（选 D）。",
+    "score_points": [
+      "选项 A",
+      "说明切片返回新列表",
+      "说明 append 原地修改 b"
+    ]
+  },
+  {
+    "id": "py_string_methods_001",
+    "subject": "python",
+    "topic": "py-string-methods",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ns = \"a  b   c\"\nprint(s.split())\nprint(s.split(\" \"))\nprint(len(s.split()))\n```",
+    "answer_steps": "`s.split()` 按任意连续空白切分并去掉首尾空白，得到 `['a', 'b', 'c']`。`s.split(\" \")` 按单个空格严格切分：`a` 与 `b` 间两个空格产生一个空串，`b` 与 `c` 间三个空格产生两个空串，得到 `['a', '', 'b', '', '', 'c']`。`len(s.split())` 为 `3`。",
+    "common_mistake": "以为 `split()` 与 `split(\" \")` 结果相同，把第二行写成 `['a', 'b', 'c']`；或数错连续空格产生的空串个数。",
+    "score_points": [
+      "第一行输出 ['a', 'b', 'c']",
+      "第二行输出 ['a', '', 'b', '', '', 'c']",
+      "第三行输出 3"
+    ]
+  },
+  {
+    "id": "py_string_methods_002",
+    "subject": "python",
+    "topic": "py-string-methods",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ntext = \"Hello, World\"\nprint(text.replace(\"l\", \"L\"))\nprint(text.find(\"o\"))\nprint(text.find(\"z\"))\nprint(text.upper())\nprint(text)\n```",
+    "answer_steps": "`replace` 返回把全部小写 `l` 替换为 `L` 的新字符串 `HeLLo, WorLd`。`find(\"o\")` 返回首次出现的下标：H(0)e(1)l(2)l(3)o(4) → `4`。`find(\"z\")` 找不到返回 `-1`。`upper()` 返回 `HELLO, WORLD`。字符串不可变，`text` 本身仍是 `Hello, World`。",
+    "common_mistake": "以为 `replace` 原地修改 `text`，把最后一行写成 `HeLLo, WorLd`；把 `find` 找不到写成 `0` 或报错。",
+    "score_points": [
+      "输出 HeLLo, WorLd",
+      "输出 4",
+      "输出 -1",
+      "输出 HELLO, WORLD",
+      "最后一行输出 Hello, World"
+    ]
+  },
+  {
+    "id": "py_string_methods_003",
+    "subject": "python",
+    "topic": "py-string-methods",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：`s = \"  py-thon  \"`，`s.strip()` 的值是 ____；`\"-\".join([\"a\", \"b\", \"c\"])` 的值是 ____；`\"banana\".count(\"an\")` 的值是 ____。",
+    "answer_steps": "`strip()` 去掉首尾空白，得到 `py-thon`。`join` 用 `-` 连接列表元素，得到 `a-b-c`。`\"banana\"` 中 `\"an\"` 在下标 1 和下标 3 各出现一次（不重叠），`count` 返回 `2`。",
+    "common_mistake": "以为 `strip()` 删除中间字符；把 `join` 的主客体写反；把 `count(\"an\")` 数成 3（误把字母 `a` 的个数当答案）。",
+    "score_points": [
+      "第一空填 py-thon",
+      "第二空填 a-b-c",
+      "第三空填 2"
+    ]
+  },
+  {
+    "id": "py_string_methods_004",
+    "subject": "python",
+    "topic": "py-string-methods",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码后，输出结果是？\n```python\ns = \"Hello\"\nt = s.replace(\"l\", \"L\")\nprint(s, t)\n```\nA. `None HeLLo`\nB. `HeLLo HeLLo`\nC. `Hello Hello`\nD. `Hello HeLLo`",
+    "answer_steps": "字符串是不可变对象。`replace` 返回新的字符串 `HeLLo` 并赋给 `t`，原变量 `s` 不会改变。所以输出 `Hello HeLLo`。故选 D。",
+    "common_mistake": "以为 `replace` 会原地修改 `s`（选 B）；或以为 `replace` 没有返回值（选 A）。",
+    "score_points": [
+      "选项 D",
+      "说明字符串不可变",
+      "说明 replace 返回新字符串"
+    ]
+  },
+  {
+    "id": "py_list_methods_001",
+    "subject": "python",
+    "topic": "py-list-methods",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nnums = [3, 1, 4]\nres = nums.sort()\nprint(res, nums)\nnums.reverse()\nprint(nums)\nprint(sorted(nums))\n```",
+    "answer_steps": "`list.sort()` 原地升序排序并返回 `None`，所以 `res` 为 `None`、`nums` 变为 `[1, 3, 4]`，输出 `None [1, 3, 4]`。`nums.reverse()` 原地反转并返回 `None`，`nums` 变为 `[4, 3, 1]`，输出 `[4, 3, 1]`。内置 `sorted` 返回新列表 `[1, 3, 4]`，不改变 `nums`。",
+    "common_mistake": "把 `res` 写成 `[1, 3, 4]`（忽略 `sort` 返回 None）；以为 `reverse()` 返回反转后的列表。",
+    "score_points": [
+      "第一行输出 None [1, 3, 4]",
+      "第二行输出 [4, 3, 1]",
+      "第三行输出 [1, 3, 4]"
+    ]
+  },
+  {
+    "id": "py_list_methods_002",
+    "subject": "python",
+    "topic": "py-list-methods",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\na = [1, 2]\na.append([3, 4])\nprint(a)\na.extend([5, 6])\nprint(a)\na.insert(0, 0)\na.remove(2)\nprint(a.pop(), a)\n```",
+    "answer_steps": "`append([3, 4])` 把整个列表作为一个元素加入，得到 `[1, 2, [3, 4]]`。`extend([5, 6])` 把元素逐个扩展，得到 `[1, 2, [3, 4], 5, 6]`。`insert(0, 0)` 在开头插入 0，`remove(2)` 删除第一个值为 2 的元素，列表变为 `[0, 1, [3, 4], 5, 6]`。`pop()` 删除并返回末尾元素 `6`，打印 `6 [0, 1, [3, 4], 5]`。",
+    "common_mistake": "把 `append([3, 4])` 当成 `extend`，写成 `[1, 2, 3, 4]`；把 `pop()` 当成删除第一个元素。",
+    "score_points": [
+      "输出 [1, 2, [3, 4]]",
+      "输出 [1, 2, [3, 4], 5, 6]",
+      "输出 6 [0, 1, [3, 4], 5]"
+    ]
+  },
+  {
+    "id": "py_list_methods_003",
+    "subject": "python",
+    "topic": "py-list-methods",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面程序希望输出 `[1, 2, 5, 8]`，但运行结果不符合预期：\n```python\nnums = [5, 2, 8, 1]\nnums = nums.sort()\nprint(nums)\n```\n请指出错误位置、原因，并给出最小修改。",
+    "answer_steps": "定位第 2 行。`list.sort()` 是原地排序方法，返回值是 `None`，把它赋给 `nums` 后 `nums` 变成了 `None`，第 3 行输出 `None`。最小修改：删除赋值，写成 `nums.sort()`；或改用返回新列表的内置函数 `nums = sorted(nums)`。",
+    "common_mistake": "把 `sort()` 当成返回排序后列表的函数，未意识到原地方法返回 `None`。",
+    "score_points": [
+      "定位第 2 行",
+      "说明 sort() 原地排序并返回 None",
+      "最小修改为 `nums.sort()` 或 `sorted(nums)`"
+    ]
+  },
+  {
+    "id": "py_list_methods_004",
+    "subject": "python",
+    "topic": "py-list-methods",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "关于下列列表方法，下列说法正确的是？\nA. `list.sort()` 会返回排序后的新列表\nB. `list.reverse()` 原地反转列表并返回 `None`\nC. `list.append(x)` 返回添加元素后的列表长度\nD. `list.remove(x)` 返回被删除的那个元素",
+    "answer_steps": "`sort()` 原地排序并返回 `None`（A 错）。`reverse()` 原地反转并返回 `None`（B 对）。`append(x)` 原地添加并返回 `None`（C 错）。`remove(x)` 删除第一个值为 x 的元素并返回 `None`；按位置删除并返回元素的是 `pop()`（D 错）。故选 B。",
+    "common_mistake": "把 `remove` 与 `pop` 混淆，或以为 `sort`/`reverse` 会返回新列表。",
+    "score_points": [
+      "选项 B",
+      "说明 reverse 返回 None",
+      "说明 remove 返回 None、pop 返回元素"
+    ]
+  },
+  {
+    "id": "py_mutable_copy_001",
+    "subject": "python",
+    "topic": "py-mutable-copy",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\na = [[1, 2], [3, 4]]\nb = a[:]\nb[0].append(9)\nb.append([5])\nprint(a)\nprint(b)\n```",
+    "answer_steps": "`a[:]` 是浅拷贝：外层是新列表，但内层两个子列表仍与 `a` 共享引用。`b[0].append(9)` 原地修改共享的第一个子列表，因此 `a` 和 `b` 的第一个子列表都变成 `[1, 2, 9]`。`b.append([5])` 只给外层 `b` 追加元素，不影响 `a`。输出 `a = [[1, 2, 9], [3, 4]]`，`b = [[1, 2, 9], [3, 4], [5]]`。",
+    "common_mistake": "以为 `a[:]` 是完全独立的拷贝，认为 `a` 不变；或以为 `b.append` 也会影响 `a`。",
+    "score_points": [
+      "第一行输出 [[1, 2, 9], [3, 4]]",
+      "第二行输出 [[1, 2, 9], [3, 4], [5]]",
+      "说明浅拷贝共享内层列表"
+    ]
+  },
+  {
+    "id": "py_mutable_copy_002",
+    "subject": "python",
+    "topic": "py-mutable-copy",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)\nx = [1, 2]\ny = x\ny += [3]\nprint(x, y)\n```",
+    "answer_steps": "`[[0] * 2] * 2` 让两行指向同一个内层列表，修改 `grid[0][0]` 后两行同步变化，得到 `[[1, 0], [1, 0]]`。`y = x` 是别名；列表的 `+=` 调用 `extend` 原地扩展，`y` 和 `x` 指向同一列表，都变成 `[1, 2, 3]`。",
+    "common_mistake": "以为 `[[0] * 2] * 2` 创建了两行独立列表，输出 `[[1, 0], [0, 0]]`；以为 `+=` 会创建新列表，输出 `[1, 2] [1, 2, 3]`。",
+    "score_points": [
+      "第一行输出 [[1, 0], [1, 0]]",
+      "第二行输出 [1, 2, 3] [1, 2, 3]",
+      "说明 `*` 复制的是引用"
+    ]
+  },
+  {
+    "id": "py_mutable_copy_003",
+    "subject": "python",
+    "topic": "py-mutable-copy",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下面程序的调用者希望每次不传 `bag` 时都得到只包含本次元素的新列表，但实际运行不符合预期：\n```python\ndef add_item(item, bag=[]):\n    bag.append(item)\n    return bag\n\nprint(add_item(\"a\"))\nprint(add_item(\"b\"))\n```\n请指出问题、原因，并给出最小修改。",
+    "answer_steps": "问题在第 1 行的默认参数 `bag=[]`。默认参数表达式只在函数定义时求值一次，所有不传 `bag` 的调用共享同一个列表对象，因此第一次输出 `['a']`，第二次输出 `['a', 'b']`。最小修改：把默认值改为 `None`，在函数体内初始化：\n```python\ndef add_item(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag\n```",
+    "common_mistake": "把默认参数当成每次调用都会重新创建列表；或写成 `bag = []` 覆盖入参（会丢弃调用方传入的列表）。",
+    "score_points": [
+      "定位默认参数 `bag=[]`",
+      "说明默认参数只求值一次、多次调用共享对象",
+      "最小修改为 None 哨兵并在函数内初始化"
+    ]
+  },
+  {
+    "id": "py_mutable_copy_004",
+    "subject": "python",
+    "topic": "py-mutable-copy",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码后，`a` 与 `b` 的值分别是？\n```python\na = [1, 2]\nb = a\na = a + [3]\n```\nA. `[1, 2, 3]` 与 `[1, 2, 3]`\nB. `[1, 2]` 与 `[1, 2, 3]`\nC. `[1, 2, 3]` 与 `[1, 2]`\nD. `[1, 2, 3]` 与 `None`",
+    "answer_steps": "`b = a` 让两者指向同一个列表。`a = a + [3]` 中的 `+` 返回一个新列表 `[1, 2, 3]`，再让 `a` 重新绑定到新列表；原列表 `[1, 2]` 没有被修改，`b` 仍指向它。所以 `a` 为 `[1, 2, 3]`，`b` 为 `[1, 2]`。故选 C。",
+    "common_mistake": "混淆 `a + [3]` 与 `a += [3]`：以为 `+` 也会原地修改共享列表，把 `b` 写成 `[1, 2, 3]`。",
+    "score_points": [
+      "选项 C",
+      "说明 `+` 返回新列表、`a` 重新绑定",
+      "说明原列表未被修改、`b` 不变"
+    ]
+  },
+  {
+    "id": "py_tuple_001",
+    "subject": "python",
+    "topic": "py-tuple",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列赋值语句中，变量 `t` 是元组的是？\nA. `t = (5)`\nB. `t = (5,)`\nC. `t = [5]`\nD. `t = 5`",
+    "answer_steps": "元组由逗号决定，括号只起分组作用。`(5)` 只是整数 5（A 错）；`(5,)` 有逗号，是单元素元组（B 对）；`[5]` 是列表（C 错）；`5` 是整数（D 错）。故选 B。",
+    "common_mistake": "以为带括号的 `(5)` 就是元组，忽略单元素元组必须写逗号。",
+    "score_points": [
+      "选项 B",
+      "说明单元素元组必须有逗号",
+      "说明 `(5)` 是 int"
+    ]
+  },
+  {
+    "id": "py_tuple_002",
+    "subject": "python",
+    "topic": "py-tuple",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：若 `t = (1, [2, 3])`，则执行 `t[1].append(4)` 会报 `TypeError`。",
+    "answer_steps": "元组的不可变是指元组中保存的引用不能更换，而不是引用指向的对象本身不可变。`t[1]` 是列表，`append(4)` 原地修改这个列表是允许的，不会报错，执行后 `t` 变为 `(1, [2, 3, 4])`。原说法错误。",
+    "common_mistake": "以为元组内的列表也不能修改，或把 `t[1] = [2, 3, 4]`（对元组元素重新赋值，确实会 TypeError）与原地 `append` 混淆。",
+    "score_points": [
+      "判断为错误",
+      "说明元组内的列表可以原地修改",
+      "说明对 t[1] 重新赋值才会 TypeError"
+    ]
+  },
+  {
+    "id": "py_tuple_003",
+    "subject": "python",
+    "topic": "py-tuple",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nt = (10, 20, 30)\nprint(t[1], t[-1])\nprint(t[0:2])\nprint(t.count(20), t.index(30))\na, b, c = t\nprint(a + b + c)\n```",
+    "answer_steps": "`t[1]` 为 20，`t[-1]` 为最后一个元素 30，输出 `20 30`。元组切片返回新元组，`t[0:2]` 输出 `(10, 20)`。`count(20)` 为 1，`index(30)` 返回下标 2，输出 `1 2`。解包后 `a=10, b=20, c=30`，求和输出 `60`。",
+    "common_mistake": "把元组切片输出写成列表 `[10, 20]`；把 `count` 当成下标或把 `index` 当成计数。",
+    "score_points": [
+      "输出 20 30",
+      "输出 (10, 20)",
+      "输出 1 2",
+      "输出 60"
+    ]
+  },
+  {
+    "id": "py_tuple_004",
+    "subject": "python",
+    "topic": "py-tuple",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ninfo = (\"小明\", 90)\nname, score = info\nprint(name, score)\nlst = [1, 2, 3]\ntup = tuple(lst)\nlst[0] = 100\nprint(tup, type(tup))\n```",
+    "answer_steps": "第 2 行把元组解包给 `name` 和 `score`，输出 `小明 90`。`tuple(lst)` 把列表转为新元组 `(1, 2, 3)`；之后修改列表 `lst[0] = 100` 不会影响已生成的元组（元素是整数，互不共享可变容器），输出 `(1, 2, 3) <class 'tuple'>`。",
+    "common_mistake": "以为 `tuple(lst)` 与 `lst` 共享数据，认为修改 `lst` 后 `tup` 也变成 `(100, 2, 3)`；或把 `type(tup)` 写成 `<class 'list'>`。",
+    "score_points": [
+      "第一行输出 小明 90",
+      "输出 (1, 2, 3) <class 'tuple'>"
+    ]
+  },
+  {
+    "id": "py_dict_001",
+    "subject": "python",
+    "topic": "py-dict",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "执行下列代码后，输出结果是？\n```python\nd = {\"x\": 10}\nprint(d.get(\"y\"), d.get(\"x\", 0))\n```\nA. `None 10`\nB. `0 10`\nC. 抛出 `KeyError`\nD. `None 0`",
+    "answer_steps": "`d.get(\"y\")` 在键 `\"y\"` 不存在时返回默认值 `None`，不报错。`d.get(\"x\", 0)` 中键 `\"x\"` 存在，返回对应的值 10（默认值 0 不生效）。输出 `None 10`。故选 A。",
+    "common_mistake": "以为 `get` 缺少默认值时会返回 0 或报错；以为提供了默认值 `0` 就一定返回 0 而覆盖已有值。",
+    "score_points": [
+      "选项 A",
+      "说明 get 缺省返回 None",
+      "说明键存在时返回对应值"
+    ]
+  },
+  {
+    "id": "py_dict_002",
+    "subject": "python",
+    "topic": "py-dict",
+    "frequency": "high",
+    "type": "multi_choice",
+    "stem": "（多选）关于字典，下列说法正确的有？\nA. `for k in d:` 遍历得到的是字典的键\nB. `d.items()` 返回的视图可同时遍历键和值\nC. `\"v\" in d` 可以判断值 `\"v\"` 是否存在\nD. `d[k]` 访问不存在的键会抛出 `KeyError`",
+    "answer_steps": "A 正确：直接遍历字典得到键。B 正确：`items()` 视图的元素是 `(键, 值)` 二元组。C 错误：`in` 判断的是**键**，不是值。D 正确：用 `[]` 访问不存在的键抛 `KeyError`，可用 `get` 避免。故选 A、B、D。",
+    "common_mistake": "漏选 B（以为 items 返回列表）或误选 C（把 `in` 当成同时检查值）。",
+    "score_points": [
+      "选项 A、B、D",
+      "说明遍历默认得到键",
+      "说明 in 判断的是键"
+    ]
+  },
+  {
+    "id": "py_dict_003",
+    "subject": "python",
+    "topic": "py-dict",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ns = \"abac\"\ncount = {}\nfor ch in s:\n    count[ch] = count.get(ch, 0) + 1\nprint(count)\nfor k, v in count.items():\n    print(k, v)\n```",
+    "answer_steps": "逐个字符统计：`'a'` 出现 2 次，`'b'`、`'c'` 各 1 次。Python 3.7+ 字典保持插入顺序，所以第一次输出 `{'a': 2, 'b': 1, 'c': 1}`。`items()` 按插入顺序输出三行：`a 2`、`b 1`、`c 1`。",
+    "common_mistake": "把 `count.get(ch, 0)` 写成 `count[ch]` 导致 KeyError；或认为字典输出顺序随机而不敢确定顺序。",
+    "score_points": [
+      "输出 {'a': 2, 'b': 1, 'c': 1}",
+      "输出 a 2",
+      "输出 b 1",
+      "输出 c 1"
+    ]
+  },
+  {
+    "id": "py_dict_004",
+    "subject": "python",
+    "topic": "py-dict",
+    "frequency": "high",
+    "type": "coding_template",
+    "stem": "编写程序：读入一行英文句子（单词之间用空格分隔，全部为小写字母且无标点），统计每个单词出现的次数，并按出现次数从高到低输出；次数相同时按单词字典序升序输出。每行格式为 `单词 次数`。例如输入 `red blue red green blue red`，输出三行：`red 3`、`blue 2`、`green 1`。",
+    "answer_steps": "参考实现：\n```python\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nfor w, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):\n    print(w, c)\n```\n踩分点：用 `input().split()` 按空白切分单词；用字典 `get(w, 0) + 1` 完成计数；用 `sorted(..., key=lambda)` 按 `(-次数, 单词)` 排序实现次数降序、同次数字典序升序；用 `items()` 遍历并输出 `单词 次数` 格式。",
+    "common_mistake": "只按次数降序而忽略同次数的字典序；正序排序次数写成 `kv[1]` 而忘记取负；用 `counts[w] += 1` 未初始化导致 KeyError。",
+    "score_points": [
+      "正确切分并统计词频",
+      "次数降序且同次数按字典序",
+      "输出格式为 `单词 次数`",
+      "使用 get(k, 0) 计数模板"
+    ]
+  },
+  {
+    "id": "py_set_hash_001",
+    "subject": "python",
+    "topic": "py-set-hash",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列代码中，能正确创建空集合的是？\nA. `s = {}`\nB. `s = set()`\nC. `s = []`\nD. `s = ()`",
+    "answer_steps": "`{}` 创建的是空字典（A 错）；`set()` 创建空集合（B 对）；`[]` 是空列表（C 错）；`()` 是空元组（D 错）。故选 B。",
+    "common_mistake": "用 `{}` 创建空集合，之后调用 `s.add(1)` 报 AttributeError。",
+    "score_points": [
+      "选项 B",
+      "说明 `{}` 是空字典",
+      "说明空集合用 set()"
+    ]
+  },
+  {
+    "id": "py_set_hash_002",
+    "subject": "python",
+    "topic": "py-set-hash",
+    "frequency": "high",
+    "type": "multi_choice",
+    "stem": "（多选）关于集合，下列说法正确的有？\nA. 集合中的元素不重复\nB. `{1, 2} & {2, 3}` 的结果是 `{2}`\nC. 列表可以作为集合的元素\nD. `set([1, 2, 2, 3])` 的结果含 3 个元素",
+    "answer_steps": "A 正确：集合自动去重。B 正确：`&` 求交集，结果为 `{2}`。C 错误：列表是可变对象、不可哈希，不能作为集合元素（会抛 `TypeError: unhashable type`）。D 正确：重复的 2 被合并，得到 `{1, 2, 3}`，共 3 个元素。故选 A、B、D。",
+    "common_mistake": "误选 C（以为列表能放进集合）；或把 `&` 当成并集，认为 B 错。",
+    "score_points": [
+      "选项 A、B、D",
+      "说明集合自动去重",
+      "说明列表不可哈希"
+    ]
+  },
+  {
+    "id": "py_set_hash_003",
+    "subject": "python",
+    "topic": "py-set-hash",
+    "frequency": "high",
+    "type": "true_false",
+    "stem": "判断正误：集合 `{5, 5.0, 5.00}` 中一共有 3 个元素。",
+    "answer_steps": "`5 == 5.0 == 5.00` 成立，且它们的哈希值相同，集合把它们视为同一个元素，只保留先加入的一个，因此 `len({5, 5.0, 5.00}) == 1`。原说法错误。",
+    "common_mistake": "把类型不同当作不同元素，认为 `5`、`5.0` 各算一个。",
+    "score_points": [
+      "判断为错误",
+      "说明 5 == 5.0 且哈希相同",
+      "说明集合长度为 1"
+    ]
+  },
+  {
+    "id": "py_set_hash_004",
+    "subject": "python",
+    "topic": "py-set-hash",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\na = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b))\nprint(sorted(a | b))\nprint(sorted(a - b))\nprint(len({1, 1, 2, 2, 3}))\n```",
+    "answer_steps": "`a & b` 为交集 `{2, 3}`，`sorted` 后输出 `[2, 3]`。`a | b` 为并集 `{1, 2, 3, 4}`，输出 `[1, 2, 3, 4]`。`a - b` 为差集 `{1}`，输出 `[1]`。集合字面量自动去重，`{1, 1, 2, 2, 3}` 长度为 `3`。",
+    "common_mistake": "把 `a - b` 当成对称差 `{1, 4}`；忘记集合去重把最后一行的 `len` 写成 5。",
+    "score_points": [
+      "输出 [2, 3]",
+      "输出 [1, 2, 3, 4]",
+      "输出 [1]",
+      "输出 3"
+    ]
+  },
+  {
+    "id": "py_func_default_001",
+    "subject": "python",
+    "topic": "py-func-default",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\n\nprint(f(1))\nprint(f(2))\nprint(f(3, []))\nprint(f(4))\n```",
+    "answer_steps": "默认参数 `acc=[]` 只在函数定义时创建一次，所有不传 `acc` 的调用共享同一个列表。`f(1)` 后为 `[1]`；`f(2)` 追加到同一列表，为 `[1, 2]`；`f(3, [])` 显式传入新列表，返回 `[3]`，不影响默认列表；`f(4)` 又使用默认列表，为 `[1, 2, 4]`。",
+    "common_mistake": "以为每次调用都会重新创建默认列表，输出 `[1]`、`[2]`、`[3]`、`[4]`；或忘记 `f(3, [])` 不影响默认列表，把最后一行写成 `[3, 4]` 或 `[1, 2, 3, 4]`。",
+    "score_points": [
+      "输出 [1]",
+      "输出 [1, 2]",
+      "输出 [3]",
+      "输出 [1, 2, 4]"
+    ]
+  },
+  {
+    "id": "py_func_default_002",
+    "subject": "python",
+    "topic": "py-func-default",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ndef total(*args, **kwargs):\n    return sum(args), len(kwargs)\n\nprint(total(1, 2, 3))\nprint(total(a=1, b=2))\nprint(total(1, 2, x=5, y=6, z=7))\n```",
+    "answer_steps": "`*args` 把多余位置参数收集为元组，`**kwargs` 把多余关键字参数收集为字典。`total(1, 2, 3)`：`args=(1, 2, 3)`，`kwargs={}`，返回 `(6, 0)`。`total(a=1, b=2)`：`args=()`，`kwargs` 有两个键，返回 `(0, 2)`。`total(1, 2, x=5, y=6, z=7)`：`args=(1, 2)`、`kwargs` 有 3 个键，返回 `(3, 3)`。",
+    "common_mistake": "以为 `*args` 收集成列表或把关键字参数也计入 `args`；把 `len(kwargs)` 误算成 `len(args)` 或漏算关键字参数个数。",
+    "score_points": [
+      "输出 (6, 0)",
+      "输出 (0, 2)",
+      "输出 (3, 3)"
+    ]
+  },
+  {
+    "id": "py_func_default_003",
+    "subject": "python",
+    "topic": "py-func-default",
+    "frequency": "high",
+    "type": "debug",
+    "stem": "下列程序运行时报错，请指出错误位置、原因，并给出最小修改：\n```python\ncount = 0\n\ndef add():\n    count = count + 1\n    return count\n\nprint(add())\n```",
+    "answer_steps": "定位第 4 行。函数内对 `count` 赋值，Python 默认把它当作局部变量；右侧的 `count` 在赋值前被读取，因此抛出 `UnboundLocalError`。最小修改：在函数体第一行加 `global count`，声明使用全局变量：\n```python\ndef add():\n    global count\n    count = count + 1\n    return count\n```",
+    "common_mistake": "以为函数可以直接读取并修改全局变量，不知道函数内赋值会创建局部变量；或漏写 `global` 只改函数内同名变量。",
+    "score_points": [
+      "定位第 4 行 `count = count + 1`",
+      "说明函数内赋值使 count 成为局部变量导致 UnboundLocalError",
+      "最小修改为函数内加 `global count`"
+    ]
+  },
+  {
+    "id": "py_func_default_004",
+    "subject": "python",
+    "topic": "py-func-default",
+    "frequency": "high",
+    "type": "short_answer",
+    "stem": "简答：函数定义为 `def f(x, items=[]): items.append(x); return items`。写出连续调用 `f(1)`、`f(2)` 的输出，说明原因，并给出推荐的修改写法。",
+    "answer_steps": "输出：`f(1)` 得到 `[1]`，`f(2)` 得到 `[1, 2]`。原因：默认参数表达式在函数定义时只求值一次，`items` 默认指向同一个列表对象，两次调用共享它，`append` 又原地修改该列表。推荐修改：\n```python\ndef f(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n这样每次不传 `items` 都会创建一个新列表。",
+    "common_mistake": "只写输出不说明“默认参数定义时求值一次/共享同一对象”；或推荐用 `items=[]` 不做 `None` 哨兵判断。",
+    "score_points": [
+      "正确写出输出 [1] 与 [1, 2]",
+      "说明默认参数只在定义时求值一次、多次调用共享对象",
+      "给出 None 哨兵并初始化的修改写法"
+    ]
+  },
+  {
+    "id": "py_comprehension_sort_001",
+    "subject": "python",
+    "topic": "py-comprehension-sort",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nsquares = [x * x for x in range(5) if x % 2 == 1]\nprint(squares)\npairs = {x: x * 2 for x in range(1, 4)}\nprint(pairs)\nnums = [1, 2, 3, 4]\nlabels = [\"偶\" if n % 2 == 0 else \"奇\" for n in nums]\nprint(labels)\n```",
+    "answer_steps": "第一段（第 1–2 行）列表推导式筛选 `range(5)` 中的奇数 1、3，平方后输出 `[1, 9]`。第二段（第 3–4 行）字典推导式生成键 1~3，值为键的两倍，输出 `{1: 2, 2: 4, 3: 6}`。第三段（第 6–7 行）条件表达式放在 `for` 之前：2、4 为偶，1、3 为奇，输出 `['奇', '偶', '奇', '偶']`。",
+    "common_mistake": "在字典推导式里把键值写反；把条件表达式写成 `if ... else` 放在 `for` 之后导致 SyntaxError 或顺序错乱。",
+    "score_points": [
+      "输出 [1, 9]",
+      "输出 {1: 2, 2: 4, 3: 6}",
+      "输出 ['奇', '偶', '奇', '偶']"
+    ]
+  },
+  {
+    "id": "py_comprehension_sort_002",
+    "subject": "python",
+    "topic": "py-comprehension-sort",
+    "frequency": "high",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nstudents = [(\"小张\", 82), (\"小李\", 90), (\"小王\", 82)]\nresult = sorted(students, key=lambda s: s[1], reverse=True)\nprint(result)\nnums = [5, 2, 8]\nnew_nums = sorted(nums)\nprint(nums, new_nums)\n```",
+    "answer_steps": "`key=lambda s: s[1]` 按分数排序，`reverse=True` 表示降序：小李 90 排第一；小张和小王同为 82，`sorted` 是稳定排序，保持原有相对顺序，所以输出 `[('小李', 90), ('小张', 82), ('小王', 82)]`。`sorted(nums)` 返回新列表，原列表 `nums` 不变，输出 `[5, 2, 8] [2, 5, 8]`。",
+    "common_mistake": "忽略稳定排序，把同为 82 的两人顺序颠倒；以为 `sorted` 会原地修改 `nums`，把第二行写成 `[2, 5, 8] [2, 5, 8]`。",
+    "score_points": [
+      "输出 [('小李', 90), ('小张', 82), ('小王', 82)]",
+      "输出 [5, 2, 8] [2, 5, 8]",
+      "说明 sorted 返回新列表"
+    ]
+  },
+  {
+    "id": "py_comprehension_sort_003",
+    "subject": "python",
+    "topic": "py-comprehension-sort",
+    "frequency": "high",
+    "type": "single_choice",
+    "stem": "下列推导式中，语法正确的是？\nA. `[x * 2 if x > 0 for x in nums]`\nB. `[x * 2 for x in nums else 0]`\nC. `[for x in nums if x > 0: x * 2]`\nD. `[x * 2 for x in nums if x > 0]`",
+    "answer_steps": "推导式的基本结构是 `[表达式 for 变量 in 可迭代对象 if 条件]`，筛选条件 `if` 放在 `for` 之后，所以 D 正确。A 在表达式后直接写 `if` 却没有 `else`，属于语法错误；C 把 `for` 放在最前、冒号结构错误；B 的 `else` 不能直接跟在 `for` 后面（带 `else` 的条件表达式应写在最前面的表达式位置，如 `[x * 2 if x > 0 else 0 for x in nums]`）。故选 D。",
+    "common_mistake": "把带 `else` 的条件表达式与筛选 `if` 的位置混淆，误选 A 或 B。",
+    "score_points": [
+      "选项 D",
+      "说明筛选 if 位于 for 之后",
+      "说明带 else 的条件表达式位于表达式位置"
+    ]
+  },
+  {
+    "id": "py_comprehension_sort_004",
+    "subject": "python",
+    "topic": "py-comprehension-sort",
+    "frequency": "high",
+    "type": "blank_fill",
+    "stem": "填空：`words = [\"apple\", \"fig\", \"banana\", \"kiwi\"]`，`[w for w in words if len(w) > 3]` 的值是 ____；`sorted(words, key=len)[0]` 的值是 ____；`[len(w) for w in words]` 的值是 ____。",
+    "answer_steps": "长度大于 3 的单词有 apple(5)、banana(6)、kiwi(4)，按原顺序得到 `['apple', 'banana', 'kiwi']`。按长度升序排序：fig(3) 最短，`[0]` 是 `'fig'`。长度列表为 `[5, 3, 6, 4]`。",
+    "common_mistake": "把 `len(w) > 3` 当成 `>= 3` 把 fig 包含进去；排序后忘记用下标 `[0]` 取最短单词。",
+    "score_points": [
+      "第一空填 ['apple', 'banana', 'kiwi']（单双引号均可）",
+      "第二空填 'fig'（单双引号均可）",
+      "第三空填 [5, 3, 6, 4]"
+    ]
+  },
+  {
+    "id": "py_exception_001",
+    "subject": "python",
+    "topic": "py-exception",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "写出下列程序的输出结果：\n```python\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"A\")\nexcept Exception:\n    print(\"B\")\nelse:\n    print(\"C\")\nfinally:\n    print(\"D\")\n```\nA. `A` 和 `D`\nB. `B` 和 `D`\nC. `C` 和 `D`\nD. `A` 和 `C` 和 `D`",
+    "answer_steps": "`10 / 0` 抛出 `ZeroDivisionError`，按从上到下匹配，第一个 `except ZeroDivisionError` 命中并输出 `A`，后续 `except Exception` 不再检查。`try` 中发生异常，`else` 不执行，不输出 `C`。`finally` 无论是否发生异常都会执行，输出 `D`。结果为 `A` 和 `D`。故选 A。",
+    "common_mistake": "把 `else` 当成“不管有没有异常都执行”，多输出 `C`；或忽略 `finally` 一定执行而漏掉 `D`。",
+    "score_points": [
+      "选项 A",
+      "说明 else 仅在无异常时执行",
+      "说明 finally 一定执行"
+    ]
+  },
+  {
+    "id": "py_exception_002",
+    "subject": "python",
+    "topic": "py-exception",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\n\ndef g():\n    try:\n        return 1\n    finally:\n        return 2\n\nprint(f())\nprint(g())\n```",
+    "answer_steps": "`f()` 执行 `try` 中的 `return \"try\"` 前，`finally` 必先执行，打印 `finally`，随后返回 `\"try\"`，外层打印 `try`。`g()` 中 `finally` 的 `return 2` 会覆盖 `try` 中尚未返回的 `1`，最终返回 2，外层打印 `2`。输出三行：`finally`、`try`、`2`。",
+    "common_mistake": "以为 `finally` 在 `return` 之后不执行，漏掉 `finally` 一行；或以为 `g()` 返回 1，忽略 `finally` 中的 return 会覆盖。",
+    "score_points": [
+      "第一行输出 finally",
+      "第二行输出 try",
+      "第三行输出 2"
+    ]
+  },
+  {
+    "id": "py_exception_003",
+    "subject": "python",
+    "topic": "py-exception",
+    "frequency": "medium",
+    "type": "debug",
+    "stem": "下列程序希望访问越界下标时输出 `下标越界`，但实际输出不符合预期：\n```python\ntry:\n    nums = [1, 2, 3]\n    print(nums[5])\nexcept Exception:\n    print(\"出错了\")\nexcept IndexError:\n    print(\"下标越界\")\n```\n请指出问题、原因，并给出最小修改。",
+    "answer_steps": "定位第 4 行。`except` 子句自上而下匹配，`Exception` 是 `IndexError` 的父类，`nums[5]` 抛出的 `IndexError` 先被 `except Exception` 捕获，导致后面的 `except IndexError` 永远匹配不到，实际输出 `出错了`。最小修改：把 `except Exception` 移到 `except IndexError` 之后（或删掉 `except Exception` 分支）：\n```python\nexcept IndexError:\n    print(\"下标越界\")\nexcept Exception:\n    print(\"出错了\")\n```",
+    "common_mistake": "把父类 `Exception` 写在子类前面，误以为更具体的异常会被优先匹配；或把 `IndexError` 当成 `ValueError` 的子类。",
+    "score_points": [
+      "定位 except Exception 分支顺序",
+      "说明父类异常先捕获导致 IndexError 分支不可达",
+      "最小修改为把 except Exception 移到后面"
+    ]
+  },
+  {
+    "id": "py_file_io_001",
+    "subject": "python",
+    "topic": "py-file-io",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "关于 `open` 的模式，下列说法正确的是？\nA. `open(\"a.txt\", \"r\")` 在文件不存在时创建新文件\nB. `open(\"a.txt\", \"w\")` 在文件不存在时创建新文件，存在时清空内容\nC. `open(\"a.txt\", \"a\")` 打开时会清空原内容\nD. `open(\"a.txt\", \"w\")` 打开时保留原内容并在末尾追加",
+    "answer_steps": "`\"r\"` 只读，文件不存在抛 `FileNotFoundError`（A 错）。`\"w\"` 写模式：文件不存在则创建，存在则清空（B 对、D 错）。`\"a\"` 追加模式，保留原内容并在末尾写入（C 错）。故选 B。",
+    "common_mistake": "把 `\"w\"` 当追加模式，或把 `\"a\"` 当覆盖写。",
+    "score_points": [
+      "选项 B",
+      "说明 r 打开不存在文件报错",
+      "说明 w 清空、a 追加"
+    ]
+  },
+  {
+    "id": "py_file_io_002",
+    "subject": "python",
+    "topic": "py-file-io",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "填空：补全下列程序，使它能写入并读回一行 `red,green,blue`。\n```python\ncolors = [\"red\", \"green\", \"blue\"]\nwith open(\"colors.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(____.join(colors))\nwith open(\"colors.txt\", \"r\", encoding=\"utf-8\") as f:\n    data = f.read().____(\",\")\n```\n第一空填 ____，第二空填 ____。",
+    "answer_steps": "`str.join(seq)` 用调用者作为分隔符拼接序列，要得到 `red,green,blue`，分隔符应为 `\",\"`。读回后用字符串方法 `split(\",\")` 切成列表。另外 `with open(...) as f:` 会自动关闭文件，`encoding=\"utf-8\"` 避免中文乱码。",
+    "common_mistake": "把 join 的主客体写反（如 `colors.join(\",\")`）；第二空填 `replace` 或 `find`；忘记 join 只能用于字符串元素。",
+    "score_points": [
+      "第一空填 `\",\"`（单双引号均可）",
+      "第二空填 split",
+      "说明 with open 自动关闭文件"
+    ]
+  },
+  {
+    "id": "py_file_io_003",
+    "subject": "python",
+    "topic": "py-file-io",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写程序：读取当前目录下的文件 `scores.txt`，每行一个整数（可能包含空行；保证至少有一行非空数据），忽略空行后统计：非空行个数、总和、平均值（保留两位小数），输出格式为 `人数=3 总分=240 平均=80.00`。",
+    "answer_steps": "参考实现：\n```python\nnums = []\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        line = line.strip()\n        if line:\n            nums.append(int(line))\ntotal = sum(nums)\navg = total / len(nums)\nprint(f\"人数={len(nums)} 总分={total} 平均={avg:.2f}\")\n```\n踩分点：使用 `with open(\"scores.txt\", \"r\", encoding=\"utf-8\")` 打开文件；逐行读取并用 `strip()` 去掉换行符与空白；跳过空行后 `int()` 转换；求和、计数并求平均值（`/` 返回 float）；用 `:.2f` 保留两位小数并严格按模板输出。",
+    "common_mistake": "忘记 `strip()` 导致空行或 `int(\"\\n\")` 报错；忘记 `encoding=\"utf-8\"`；用 `//` 求平均丢失小数；输出标签或空格与要求不一致。",
+    "score_points": [
+      "用 with open 并指定 encoding",
+      "逐行 strip 并跳过空行",
+      "正确求和、计数、求平均",
+      "按 `人数=… 总分=… 平均=…` 格式输出两位小数"
+    ]
+  },
+  {
+    "id": "py_module_main_001",
+    "subject": "python",
+    "topic": "py-module-main",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "关于 `if __name__ == \"__main__\":`，下列说法正确的是？\nA. `import` 一个模块时，模块顶层的普通代码不会执行\nB. 该语句块只在模块被 `import` 时执行\nC. 直接运行脚本时，`__name__` 的值是脚本文件名\nD. 模块被其他文件 `import` 时，该语句块内的代码不会执行",
+    "answer_steps": "模块被导入时 `__name__` 等于模块名，不等于 `\"__main__\"`，所以 `if __name__ == \"__main__\":` 内的代码不执行（D 对、B 错）。直接运行脚本时 `__name__` 的值是 `\"__main__\"` 而不是文件名（C 错）。`import` 时会执行模块顶层代码一次，包括 `def` 定义与赋值（A 错）。故选 D。",
+    "common_mistake": "把 `__name__` 当成文件名，或以为被 import 时模块顶层代码完全不执行。",
+    "score_points": [
+      "选项 D",
+      "说明被导入时 __name__ 为模块名",
+      "说明 import 会执行顶层代码一次"
+    ]
+  },
+  {
+    "id": "py_module_main_002",
+    "subject": "python",
+    "topic": "py-module-main",
+    "frequency": "medium",
+    "type": "true_false",
+    "stem": "判断正误：文件 `tools.py` 被另一个脚本用 `import tools` 导入时，`tools.py` 中的 `print(__name__)` 会输出 `__main__`。",
+    "answer_steps": "被其他文件 `import tools` 时，`tools` 模块的 `__name__` 是模块名 `\"tools\"`，不是 `\"__main__\"`。只有直接运行 `python tools.py` 时，`__name__` 才是 `\"__main__\"`。原说法错误。",
+    "common_mistake": "把直接运行脚本时的 `__main__` 套用到被导入的场景。",
+    "score_points": [
+      "判断为错误",
+      "说明被导入时 __name__ 为 tools",
+      "说明直接运行时才为 __main__"
+    ]
+  },
+  {
+    "id": "py_module_main_003",
+    "subject": "python",
+    "topic": "py-module-main",
+    "frequency": "medium",
+    "type": "short_answer",
+    "stem": "简答：已知模块 `math` 中有函数 `sqrt`。写出 `from math import *` 与 `import math` 两种方式调用 `sqrt(4)` 的写法区别，并说明 `from ... import *` 的一个缺点。",
+    "answer_steps": "`from math import *` 把 `math` 中的公开名字全部导入当前命名空间，可直接写 `sqrt(4)`，返回 `2.0`；`import math` 只导入模块对象，必须通过模块名限定调用 `math.sqrt(4)`。`from ... import *` 的缺点：会导入大量名字，污染当前命名空间，可能覆盖同名的变量或函数（如 `pow`、`log` 等），且阅读代码时不容易看出名字来源。",
+    "common_mistake": "只写两种写法不说明命名空间差异；或不知道 `import math` 必须用 `math.sqrt` 而不能直接 `sqrt`。",
+    "score_points": [
+      "写出 `from math import *` 后可直接 `sqrt(4)` 得 2.0",
+      "写出 `import math` 后需 `math.sqrt(4)`",
+      "说明 `import *` 污染命名空间、可能覆盖同名名字"
+    ]
+  },
+  {
+    "id": "py_stdlib_001",
+    "subject": "python",
+    "topic": "py-stdlib",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "下列表达式中，返回值落在区间 `[0, 1)` 内的是？\nA. `random.randint(0, 1)`\nB. `random.random()`\nC. `random.choice([0, 1])`\nD. `random.uniform(1, 5)`",
+    "answer_steps": "`random.randint(a, b)` 返回 `[a, b]` 闭区间内的整数，可能是 0 或 1（A 错）。`random.random()` 返回 `[0.0, 1.0)` 内的浮点数，且不会取到 1（B 对）。`choice` 从列表元素中选一个，可能是 1（C 错）。`random.uniform(1, 5)` 返回 `[1, 5]` 范围内的浮点数（D 错）。故选 B。",
+    "common_mistake": "把 `random.random()` 当成整数或包含 1；把 `randint(0, 1)` 当成 [0, 1) 的浮点数。",
+    "score_points": [
+      "选项 B",
+      "说明 random() 范围为 [0.0, 1.0)",
+      "说明 randint 含两端且返回 int"
+    ]
+  },
+  {
+    "id": "py_stdlib_002",
+    "subject": "python",
+    "topic": "py-stdlib",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nimport math\nimport random\n\nprint(math.floor(-2.5), math.ceil(-2.5))\nprint(round(2.5), round(3.5))\nrandom.seed(1)\na = random.randint(1, 6)\nrandom.seed(1)\nprint(a == random.randint(1, 6))\n```",
+    "answer_steps": "`math.floor` 向下取整：`floor(-2.5)` 为 `-3`；`math.ceil` 向上取整：`ceil(-2.5)` 为 `-2`，输出 `-3 -2`。`round` 遇到恰好等于 0.5 时采用“向偶数舍入”，`round(2.5)` 为 `2`，`round(3.5)` 为 `4`，输出 `2 4`。用同一个种子 `random.seed(1)` 重新初始化后，随机数序列从头开始，第二次 `randint(1, 6)` 与第一次结果相同，所以比较输出 `True`。",
+    "common_mistake": "把 `floor(-2.5)` 写成 `-2`（按向零截断）；以为 `round(2.5)` 是 3（四舍五入）；以为重新 `seed` 后仍接着之前的序列继续生成。",
+    "score_points": [
+      "输出 -3 -2",
+      "输出 2 4",
+      "输出 True"
+    ]
+  },
+  {
+    "id": "py_stdlib_003",
+    "subject": "python",
+    "topic": "py-stdlib",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写程序：从键盘读入一行三个整数（空格分隔），输出它们的最大值、最小值，以及平均值向上取整后的结果（使用 `math.ceil`），格式如 `最大值=9 最小值=2 平均上取整=6`。",
+    "answer_steps": "参考实现：\n```python\nimport math\n\na, b, c = map(int, input().split())\nprint(f\"最大值={max(a, b, c)} 最小值={min(a, b, c)} 平均上取整={math.ceil((a + b + c) / 3)}\")\n```\n踩分点：`import math`；用 `map(int, input().split())` 解包三个整数；用内置 `max`/`min` 求最值；平均值用 `/` 得 float 后再 `math.ceil` 向上取整（注意 `math.ceil(16/3)` 为 6）；输出标签与空格严格一致。",
+    "common_mistake": "用 `int()` 或 `round()` 代替 `math.ceil`（`int(5.33)` 得 5 而非 6）；用 `//` 先整除再取整丢失小数部分导致上取整错误；忘记 `import math`。",
+    "score_points": [
+      "正确导入 math 并解析输入",
+      "max/min 计算正确",
+      "math.ceil 上取整正确",
+      "输出格式一致"
+    ]
+  },
+  {
+    "id": "py_recursion_001",
+    "subject": "python",
+    "topic": "py-recursion",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\n\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fact(4))\nprint(fib(6))\n```",
+    "answer_steps": "`fact(4) = 4 * fact(3) = 4 * 3 * 2 * 1 * fact(0) = 4 * 3 * 2 * 1 * 1 = 24`。`fib` 满足 `fib(0)=0`、`fib(1)=1`，依次 `fib(2)=1`、`fib(3)=2`、`fib(4)=3`、`fib(5)=5`、`fib(6)=8`。输出 `24` 和 `8`。",
+    "common_mistake": "`fact` 漏乘基准值写成 0；误把 `fib(6)` 算成 13。",
+    "score_points": [
+      "输出 24",
+      "输出 8"
+    ]
+  },
+  {
+    "id": "py_recursion_002",
+    "subject": "python",
+    "topic": "py-recursion",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "填空：补全下列递归函数，使 `rev(\"abc\")` 返回 `cba`。\n```python\ndef rev(s):\n    if len(s) <= 1:\n        return s\n    return ____ + s[0]\n```\n空格处填 ____，程序输出 `rev(\"abc\")` 的结果是 ____。",
+    "answer_steps": "递归思路：把首字符挪到末尾，先递归反转剩余子串 `s[1:]`。因此空格填 `rev(s[1:])`。`rev(\"abc\") = rev(\"bc\") + \"a\" = (rev(\"c\") + \"b\") + \"a\" = \"c\" + \"b\" + \"a\" = \"cba\"`。",
+    "common_mistake": "填 `rev(s[:-1])`（对 `\"abc\"` 会得到 `\"aba\"`，字符错位，并非反转）；忘记基准情况 `len(s) <= 1` 的作用。",
+    "score_points": [
+      "第一空填 rev(s[1:])",
+      "第二空填 cba"
+    ]
+  },
+  {
+    "id": "py_recursion_003",
+    "subject": "python",
+    "topic": "py-recursion",
+    "frequency": "medium",
+    "type": "coding_template",
+    "stem": "编写递归函数 `digit_sum(n)` 求非负整数 `n` 的各位数字之和，并读入一个整数输出结果。例如输入 `2048`，输出 `14`。",
+    "answer_steps": "参考实现：\n```python\ndef digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n\nn = int(input())\nprint(digit_sum(n))\n```\n踩分点：递归基准 `n < 10` 时返回 `n` 本身；递推式用 `n % 10` 取个位、`n // 10` 去掉个位并递归；递归调用结果要 `return`；读入整数并输出结果。",
+    "common_mistake": "忘记基准情况导致 RecursionError；用 `n / 10`（float）递归会得到错误浮点结果（如 `digit_sum(2048)` 约 15.328）；忘记 `return` 递归结果输出 None。",
+    "score_points": [
+      "定义递归函数且基准正确",
+      "用 %10 与 //10 拆分",
+      "读入整数并输出正确结果"
+    ]
+  },
+  {
+    "id": "py_oop_basics_001",
+    "subject": "python",
+    "topic": "py-oop-basics",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "写出下列程序的输出结果：\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        return self.name + \" 汪汪\"\n\nd = Dog(\"小黑\")\nprint(d.bark())\n```\nA. 报错：`bark()` 缺少参数\nB. `Dog 汪汪`\nC. `小黑 汪汪`\nD. `None`",
+    "answer_steps": "`Dog(\"小黑\")` 实例化时自动调用 `__init__`，把 `\"小黑\"` 绑定到实例属性 `self.name`。`d.bark()` 调用方法时 Python 自动把实例 `d` 传给 `self`，所以不需要手动传参；返回 `\"小黑 汪汪\"`。故选 C。",
+    "common_mistake": "以为调用实例方法还要手动传 `self` 而选 A；或把 `self.name` 当成类名 `Dog`。",
+    "score_points": [
+      "选项 C",
+      "说明 __init__ 实例化时自动调用",
+      "说明 self 自动绑定实例"
+    ]
+  },
+  {
+    "id": "py_oop_basics_002",
+    "subject": "python",
+    "topic": "py-oop-basics",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nclass Counter:\n    count = 0\n    def __init__(self):\n        Counter.count += 1\n        self.id = Counter.count\n\na = Counter()\nb = Counter()\na.count = 10\nprint(a.count, b.count, Counter.count)\nprint(a.id, b.id)\n```",
+    "answer_steps": "`Counter.count` 是类属性，两次实例化后变为 2；`a.id = 1`、`b.id = 2` 是各自的实例属性。`a.count = 10` 在实例 `a` 上创建实例属性 `count`，遮蔽类属性，但不修改类属性，也不影响 `b`。所以 `a.count` 为 10，`b.count` 与 `Counter.count` 都是 2；输出 `10 2 2` 和 `1 2`。",
+    "common_mistake": "以为 `a.count = 10` 会修改类属性，把 `b.count` 或 `Counter.count` 也写成 10。",
+    "score_points": [
+      "第一行输出 10 2 2",
+      "第二行输出 1 2",
+      "说明实例属性遮蔽类属性"
+    ]
+  },
+  {
+    "id": "py_oop_basics_003",
+    "subject": "python",
+    "topic": "py-oop-basics",
+    "frequency": "medium",
+    "type": "debug",
+    "stem": "下面程序希望在创建 `GradStudent` 后能调用 `average()` 输出 `90.0`，但实际报错：\n```python\nclass Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    def average(self):\n        return sum(self.scores) / len(self.scores)\n\nclass GradStudent(Student):\n    def __init__(self, name, scores, advisor):\n        self.advisor = advisor\n\ng = GradStudent(\"小刚\", [85, 95], \"王老师\")\nprint(g.average())\n```\n请指出问题、原因，并给出最小修改。",
+    "answer_steps": "定位 `GradStudent.__init__`。子类重写了 `__init__`，但没有调用父类的初始化，`self.scores` 从未被赋值，调用 `g.average()` 时访问 `self.scores` 抛出 `AttributeError`。最小修改：在 `GradStudent.__init__` 最前面补上 `super().__init__(name, scores)`（或 `Student.__init__(self, name, scores)`）。修改后 `average()` 返回 `(85 + 95) / 2` 即 `90.0`。",
+    "common_mistake": "以为继承会自动执行父类 `__init__`；或把 `super().__init__()` 写成 `super().__init__`（忘记调用）或漏传参数。",
+    "score_points": [
+      "定位 GradStudent.__init__ 缺少父类初始化",
+      "说明 self.scores 未赋值导致 AttributeError",
+      "最小修改为添加 super().__init__(name, scores)"
+    ]
+  },
+  {
+    "id": "py_iter_tools_001",
+    "subject": "python",
+    "topic": "py-iter-tools",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nnums = [10, 20, 30]\nfor i, v in enumerate(nums, start=1):\n    print(i, v)\nprint(list(zip([1, 2, 3], \"ab\")))\nprint(list(reversed(nums)))\n```",
+    "answer_steps": "`enumerate(nums, start=1)` 从 1 开始编号，依次输出 `1 10`、`2 20`、`3 30`。`zip` 把两个序列按位置配对，以较短者为准：`[1, 2, 3]` 与 `\"ab\"` 配对得到 `[(1, 'a'), (2, 'b')]`。`reversed(nums)` 返回反向迭代器，`list` 后为 `[30, 20, 10]`。",
+    "common_mistake": "把 `start=1` 写成从 0 开始；以为 `zip` 长度取较长者得到 3 对；以为 `reversed` 返回列表且原 `nums` 被修改。",
+    "score_points": [
+      "输出 1 10 / 2 20 / 3 30",
+      "输出 [(1, 'a'), (2, 'b')]",
+      "输出 [30, 20, 10]"
+    ]
+  },
+  {
+    "id": "py_iter_tools_002",
+    "subject": "python",
+    "topic": "py-iter-tools",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "执行下列代码后，输出结果是？\n```python\nit = iter([1, 2, 3])\nprint(list(it))\nprint(list(it))\n```\nA. 两行都是 `[1, 2, 3]`\nB. 第一行 `[1, 2, 3]`，第二行再次输出 `[1, 2, 3]`\nC. 第一行 `[1, 2, 3]`，第二行 `[]`\nD. 第二行抛出 `StopIteration`",
+    "answer_steps": "迭代器只能遍历一次。第一次 `list(it)` 把元素全部取完，迭代器耗尽；再次 `list(it)` 不会报错，直接得到空列表 `[]`。`StopIteration` 是 `next(it)` 在耗尽时抛出的，`list()` 会自行处理并返回 `[]`。故选 C。",
+    "common_mistake": "以为 `list(it)` 可重复读取（像列表一样）；或以为第二次会抛 `StopIteration`。",
+    "score_points": [
+      "选项 C",
+      "说明迭代器只能遍历一次",
+      "说明耗尽后 list() 得到空列表"
+    ]
+  },
+  {
+    "id": "py_iter_tools_003",
+    "subject": "python",
+    "topic": "py-iter-tools",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "填空：执行下列程序后，第一行输出 ____，第二行输出 ____。\n```python\ndef gen(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n\ng = gen(5)\nprint(list(g))\nprint(next(g, \"结束\"))\n```",
+    "answer_steps": "`gen(5)` 只产出偶数 0、2、4，`list(g)` 为 `[0, 2, 4]`。此时生成器已耗尽，`next(g, \"结束\")` 不会再抛 `StopIteration`，而是返回提供的默认值 `\"结束\"`。",
+    "common_mistake": "以为 `yield` 产出所有 0~4，写成 `[0, 1, 2, 3, 4]`；以为生成器耗尽后 `next` 默认返回 None 或报错，写成 `None`。",
+    "score_points": [
+      "第一空填 [0, 2, 4]",
+      "第二空填 结束",
+      "说明 next 的默认值在耗尽时返回"
+    ]
+  },
+  {
+    "id": "py_encoding_regex_turtle_001",
+    "subject": "python",
+    "topic": "py-encoding-regex-turtle",
+    "frequency": "medium",
+    "type": "single_choice",
+    "stem": "关于字符串编码，下列说法正确的是？\nA. `\"中\".encode(\"utf-8\")` 的结果类型是 `str`\nB. `decode()` 的作用是把 `str` 转换成 `bytes`\nC. 汉字 `\"中\"` 用 utf-8 编码后长度为 1 个字节\nD. `b\"abc\".decode(\"utf-8\")` 的结果是 `\"abc\"`",
+    "answer_steps": "`encode` 把 `str` 转成 `bytes`（A 错），`\"中\"` 用 utf-8 编码占 3 个字节（C 错）。`decode` 把 `bytes` 转回 `str`，`b\"abc\".decode(\"utf-8\")` 得到 `\"abc\"`（D 对）。`decode` 是 bytes 解码为 str，方向与 B 相反（B 错）。故选 D。",
+    "common_mistake": "把 `encode` 与 `decode` 的方向弄反；以为一个汉字在 utf-8 下只占 1 个字节。",
+    "score_points": [
+      "选项 D",
+      "说明 encode 返回 bytes、decode 返回 str",
+      "说明 utf-8 汉字占 3 字节"
+    ]
+  },
+  {
+    "id": "py_encoding_regex_turtle_002",
+    "subject": "python",
+    "topic": "py-encoding-regex-turtle",
+    "frequency": "medium",
+    "type": "blank_fill",
+    "stem": "填空：已知 `import re`，`re.findall(r\"\\d+\", \"a12b345c\")` 的值是 ____；`re.match(r\"\\d+\", \"a12b345\")` 的值是 ____；`re.search(r\"\\d+\", \"a12b345\").group()` 的值是 ____。",
+    "answer_steps": "`findall` 返回所有匹配到的子串列表：`['12', '345']`。`re.match` 只从字符串开头匹配，开头是 `'a'` 不是数字，匹配失败返回 `None`。`re.search` 从任意位置查找第一个匹配，`\\d+` 匹配到 `'12'`，`.group()` 返回 `'12'`。",
+    "common_mistake": "以为 `re.match` 和 `re.search` 一样可从任意位置匹配，把第二空写成匹配结果；把 `findall` 的返回值写成整数。",
+    "score_points": [
+      "第一空填 ['12', '345']（单双引号均可）",
+      "第二空填 None",
+      "第三空填 '12'（单双引号均可）"
+    ]
+  },
+  {
+    "id": "py_encoding_regex_turtle_003",
+    "subject": "python",
+    "topic": "py-encoding-regex-turtle",
+    "frequency": "medium",
+    "type": "code_trace",
+    "stem": "写出下列程序的输出结果：\n```python\nimport re\n\ns = \"A1B22C333\"\nprint(re.findall(r\"\\d+\", s))\nprint(len(\"中\".encode(\"utf-8\")))\nprint(b\"hello\".decode(\"utf-8\").upper())\nwords = [w for w in re.split(r\"[0-9]+\", s) if w]\nprint(words)\n```",
+    "answer_steps": "`re.findall(r\"\\d+\", s)` 找出连续数字，输出 `['1', '22', '333']`。`\"中\"` 的 utf-8 编码为 3 个字节，`len` 输出 `3`。`b\"hello\".decode(\"utf-8\")` 得到 `\"hello\"`，`.upper()` 得到 `\"HELLO\"`。`re.split(r\"[0-9]+\", s)` 按连续数字切分为 `['A', 'B', 'C', '']`，列表推导式过滤掉空串，输出 `['A', 'B', 'C']`。",
+    "common_mistake": "把汉字字节数写成 1 或 2；忽略 `re.split` 末尾空串，把 `words` 写成含 `''` 的列表。",
+    "score_points": [
+      "输出 ['1', '22', '333']",
+      "输出 3",
+      "输出 HELLO",
+      "输出 ['A', 'B', 'C']"
+    ]
+  }
+]
