@@ -1,9 +1,9 @@
 # qzz-skills
 
-[![GitHub stars](https://img.shields.io/github/stars/qinzhaiz/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaiz/qzz-skills/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/qinzhaiz/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaiz/qzz-skills/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/qinzhaiz/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaiz/qzz-skills/issues)
-[![GitHub last commit](https://img.shields.io/github/last-commit/qinzhaiz/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaiz/qzz-skills/commits/main)
+[![GitHub stars](https://img.shields.io/github/stars/qinzhaizhai/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaizhai/qzz-skills/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/qinzhaizhai/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaizhai/qzz-skills/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/qinzhaizhai/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaizhai/qzz-skills/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/qinzhaizhai/qzz-skills?style=flat-square&logo=github)](https://github.com/qinzhaizhai/qzz-skills/commits/main)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)
 
 ## qzz-skills 是什么
@@ -25,7 +25,7 @@ Skill 是一套写给 Agent 的做事方法，遵循 [agentskills.io](https://ag
 直接把下面这句话发给支持执行命令的 Agent（如 Claude Code、Codex）：
 
 ```text
-请帮我安装 https://github.com/qinzhaiz/qzz-skills 中的 qzz-c-exam 技能
+请帮我安装 https://github.com/qinzhaizhai/qzz-skills 中的 qzz-c-exam 技能
 ```
 
 安装 Python 技能时，把上面句子中的 `qzz-c-exam` 换成 `qzz-python-exam` 即可。
@@ -33,7 +33,7 @@ Skill 是一套写给 Agent 的做事方法，遵循 [agentskills.io](https://ag
 ### 方式二：通用命令（Claude Code / Codex）
 
 ```bash
-npx -y skills add qinzhaiz/qzz-skills
+npx -y skills add qinzhaizhai/qzz-skills
 ```
 
 ### 方式三：手动导入
@@ -93,7 +93,7 @@ npx -y skills add qinzhaiz/qzz-skills
 
 ## 帮助
 
-- 问题反馈与勘误：[GitHub Issues](https://github.com/qinzhaiz/qzz-skills/issues)
+- 问题反馈与勘误：[GitHub Issues](https://github.com/qinzhaizhai/qzz-skills/issues)
 - 作者：@秦翟翟 · [小红书](https://xhslink.com/o/4ro52j1sMvY)
 
 ## 许可证
@@ -102,4 +102,4 @@ npx -y skills add qinzhaiz/qzz-skills
 
 - 允许个人学习、研究及非商业分享与改编（需保留署名、注明修改并附许可链接）。
 - 未经授权不得用于商业用途，包括但不限于直接售卖、整合进付费课程/题库产品或与付费服务捆绑。
-- 如需商业授权，请通过 [GitHub Issues](https://github.com/qinzhaiz/qzz-skills/issues) 或[小红书](https://xhslink.com/o/4ro52j1sMvY)联系。
+- 如需商业授权，请通过 [GitHub Issues](https://github.com/qinzhaizhai/qzz-skills/issues) 或[小红书](https://xhslink.com/o/4ro52j1sMvY)联系。
